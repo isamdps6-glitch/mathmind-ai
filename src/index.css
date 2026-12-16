@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-canvas text-charcoal font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  /* Numeric figures line up in tables and stats. */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum';
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent-400/70 ring-offset-2 ring-offset-white;
+  }
+
+  ::selection {
+    @apply bg-accent-100 text-accent-900;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-line rounded-xl shadow-card;
+  }
+
+  /* Editorial eyebrow label used above section titles. */
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-charcoal-faint;
+  }
+
+  .heading {
+    @apply font-display tracking-tight text-charcoal;
+  }
+
+  .nav-link {
+    @apply relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-charcoal-muted
+      transition-colors hover:bg-ink-50 hover:text-charcoal;
+  }
+
+  .nav-link-active {
+    @apply bg-accent-50/70 text-accent-700 hover:bg-accent-50/70 hover:text-accent-700;
+  }
+
+  .nav-link-active::before {
+    content: '';
+    @apply absolute inset-y-1.5 left-0 w-0.5 rounded-full bg-accent-500;
+  }
+
+  /* Simple divider list rows share one rhythm across pages. */
+  .row {
+    @apply flex items-center justify-between gap-3 border border-line rounded-lg px-3 py-2.5;
+  }
+}
+
+/* ---- Recharts: one calm, consistent treatment everywhere ---------------- */
+.recharts-cartesian-axis-tick-value {
+  font-size: 11px;
+  fill: #9096a1;
+}
+
+.recharts-default-tooltip {
+  border-radius: 10px !important;
+  border: 1px solid #ececef !important;
+  box-shadow: 0 8px 20px -8px rgba(16, 24, 40, 0.14) !important;
+  padding: 8px 12px !important;
+}
+
+.recharts-tooltip-label {
+  color: #6b7280 !important;
+  font-size: 11px !important;
+  margin-bottom: 2px !important;
+}
+
+.recharts-tooltip-item {
+  font-size: 12px !important;
+  padding: 1px 0 !important;
+}
+
+.recharts-cartesian-grid line {
+  stroke: #eef0f3;
+}
+
+.recharts-legend-item-text {
+  color: #6b7280 !important;
+  font-size: 12px !important;
+}
