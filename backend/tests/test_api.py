@@ -1,0 +1,129 @@
+from fastapi.testclient import TestClient
+from app.main import app
+from uuid import uuid4
+
+def test_api_flow():
+    with TestClient(app) as client:
+        assert client.get('/api/health').status_code == 200
+        qs=client.get('/api/questions').json()
+        assert len(qs) >= 12
+        q=client.get('/api/next-question/stu_test').json()
+        assert q['id'] and q['options']
+        selected=qs[0]
+        student_id=f'stu_test_attempt_{uuid4().hex}'
+        payload={'studentId':student_id,'questionId':selected['id'],'selectedOptionId':selected['correctOptionId'],'timeSpentSeconds':30}
+        response=client.post('/api/attempts',json=payload)
+        assert response.status_code == 200, response.text
+        assert response.json()['attempt']['isCorrect'] is True
+        data=client.get(f'/api/dashboard/{student_id}').json()
+        assert data['questionsCompleted'] == 1
+        assert data['overallAccuracy'] == 1
+
+
+def test_next_question_skips_already_attempted_question():
+    with TestClient(app) as client:
+        student_id = f"stu_repeat_{uuid4().hex}"
+        response = client.post('/api/attempts', json={
+            'studentId': student_id,
+            'questionId': 'alg_001',
+            'selectedOptionId': 'b',
+            'timeSpentSeconds': 25,
+        })
+        assert response.status_code == 200, response.text
+        next_q = client.get(f'/api/next-question/{student_id}?topic=algebra').json()
+        assert next_q['id'] != 'alg_001'
+        assert next_q['topic'] == 'algebra'
+
+
+def test_next_question_honours_session_exclusions():
+    with TestClient(app) as client:
+        student_id = f"stu_exclude_{uuid4().hex}"
+        next_q = client.get(f'/api/next-question/{student_id}?topic=algebra&exclude=alg_001').json()
+        assert next_q['id'] != 'alg_001'
+        assert next_q['topic'] == 'algebra'
+
+
+def test_wrong_answer_is_classified_from_authored_distractor_metadata():
+    # alg_001 correct option is 'a'; distractor 'c' is tagged "conceptual".
+    with TestClient(app) as client:
+        student_id = f"stu_cls_{uuid4().hex}"
+        res = client.post('/api/attempts', json={
+            'studentId': student_id,
+            'questionId': 'alg_001',
+            'selectedOptionId': 'c',
+            'timeSpentSeconds': 40,
+        })
+        assert res.status_code == 200, res.text
+        body = res.json()
+        assert body['attempt']['isCorrect'] is False
+        assert body['attempt']['errorCategory'] == 'conceptual'
+        assert body['classificationMethod'] == 'authored_distractor_metadata'
+
+
+def test_correct_answer_has_no_error_category():
+    with TestClient(app) as client:
+        student_id = f"stu_correct_{uuid4().hex}"
+        res = client.post('/api/attempts', json={
+            'studentId': student_id,
+            'questionId': 'alg_001',
+            'selectedOptionId': 'a',
+            'timeSpentSeconds': 30,
+        }).json()
+        assert res['attempt']['isCorrect'] is True
+        assert res['attempt']['errorCategory'] is None
+        assert res['classificationMethod'] == 'unclassified'
+
+
+def test_mastery_updates_and_persists_across_requests():
+    with TestClient(app) as client:
+        student_id = f"stu_mastery_{uuid4().hex}"
+        before = client.get(f'/api/dashboard/{student_id}').json()
+        algebra_before = next(m for m in before['masteryByTopic'] if m['topic'] == 'algebra')
+
+        correct = client.post('/api/attempts', json={
+            'studentId': student_id,
+            'questionId': 'alg_001',
+            'selectedOptionId': 'a',
+            'timeSpentSeconds': 30,
+        }).json()
+        assert correct['updatedMastery']['mastery'] > algebra_before['mastery']
+
+        # The updated estimate is read back from SQLite on the next request.
+        after = client.get(f'/api/dashboard/{student_id}').json()
+        algebra_after = next(m for m in after['masteryByTopic'] if m['topic'] == 'algebra')
+        assert algebra_after['mastery'] == correct['updatedMastery']['mastery']
+        assert algebra_after['questionsAttempted'] == 1
+
+
+def test_insights_counts_only_classified_errors():
+    with TestClient(app) as client:
+        student_id = f"stu_insights_{uuid4().hex}"
+        client.post('/api/attempts', json={
+            'studentId': student_id,
+            'questionId': 'alg_001',
+            'selectedOptionId': 'c',  # conceptual distractor
+            'timeSpentSeconds': 40,
+        })
+        insights = client.get(f'/api/insights/{student_id}').json()
+        assert insights['errorBreakdown']['conceptual'] >= 1
+        assert any(m['errorCategory'] == 'conceptual' for m in insights['misconceptions'])
+
+
+def test_research_reports_no_study_data():
+    with TestClient(app) as client:
+        research = client.get('/api/research').json()
+        assert research['summary']['participants'] == 0
+        assert research['prePostComparison'] == []
+        assert 'dataStatus' in research and research['dataStatus']
+
+
+def test_invalid_option_is_rejected():
+    with TestClient(app) as client:
+        student_id = f"stu_badopt_{uuid4().hex}"
+        res = client.post('/api/attempts', json={
+            'studentId': student_id,
+            'questionId': 'alg_001',
+            'selectedOptionId': 'zzz',
+            'timeSpentSeconds': 10,
+        })
+        assert res.status_code == 422

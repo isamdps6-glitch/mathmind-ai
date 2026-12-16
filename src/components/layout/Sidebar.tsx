@@ -1,0 +1,83 @@
+import { NavLink } from 'react-router-dom'
+import { X } from 'lucide-react'
+import { cx } from '@/lib/format'
+import { isMockMode } from '@/services/api'
+import { NAV_ITEMS } from './navigation'
+
+interface SidebarProps {
+  open: boolean
+  onClose: () => void
+}
+
+export function Sidebar({ open, onClose }: SidebarProps) {
+  return (
+    <>
+      {/* Mobile backdrop */}
+      {open && (
+        <div
+          className="fixed inset-0 z-30 bg-charcoal/20 backdrop-blur-sm lg:hidden"
+          onClick={onClose}
+          aria-hidden
+        />
+      )}
+
+      <aside
+        className={cx(
+          'fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-line bg-white',
+          'transition-transform duration-200 lg:translate-x-0',
+          open ? 'translate-x-0' : '-translate-x-full',
+        )}
+      >
+        <div className="flex h-16 items-center justify-between px-5">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-600 font-display text-base font-semibold text-white">
+              M
+            </div>
+            <div className="leading-tight">
+              <div className="heading text-[15px] font-semibold">MathMind AI</div>
+              <div className="text-[11px] text-charcoal-muted">Adaptive learning</div>
+            </div>
+          </div>
+          <button
+            className="rounded-md p-1 text-charcoal-muted hover:bg-ink-50 lg:hidden"
+            onClick={onClose}
+            aria-label="Close navigation"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <nav className="flex-1 space-y-0.5 px-3 py-2">
+          {NAV_ITEMS.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              onClick={onClose}
+              className={({ isActive }) =>
+                cx('nav-link', isActive && 'nav-link-active')
+              }
+            >
+              <item.icon className="h-[18px] w-[18px]" strokeWidth={1.9} />
+              <span>{item.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="p-3">
+          <div className="rounded-lg border border-line bg-ink-50/60 p-3">
+            <p className="flex items-center gap-1.5 text-[11px] font-semibold text-charcoal">
+              <span className={cx('h-1.5 w-1.5 rounded-full', isMockMode ? 'bg-amber-500' : 'bg-emerald-500')} />
+              Research build
+            </p>
+            <p className="mt-1.5 text-[11px] leading-relaxed text-charcoal-muted">
+              {isMockMode
+                ? 'No backend is connected, so the interface runs on labelled demonstration data.'
+                : 'Connected to the API. Mastery uses Bayesian Knowledge Tracing; error categories use authored distractor metadata — not a trained ML model.'}
+            </p>
+          </div>
+        </div>
+      </aside>
+    </>
+  )
+}
