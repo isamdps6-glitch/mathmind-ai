@@ -128,3 +128,29 @@ The root `.env` is configured with `VITE_USE_MOCK_DATA=false` and points to `htt
 Backend API documentation: http://127.0.0.1:8000/docs
 
 See `backend/README.md` for endpoint details, model limitations and research caveats.
+
+## Deployment
+
+Production deploys to Render (frontend → Static Site, backend → Web Service,
+PostgreSQL in production, SQLite locally). See [`DEPLOYMENT.md`](DEPLOYMENT.md)
+for the blueprint (`render.yaml`) and exact step-by-step dashboard instructions,
+including how to enable per-student data isolation before real participants.
+
+## Research & project-integrity rules (Part C)
+
+The `research/` directory contains tooling for **synthetic** study data only.
+These rules are mandatory:
+
+- **Synthetic data is never inserted into the live application database.** The
+  analysis pipeline reads CSVs from `research/synthetic_data/` and writes only
+  to `research/analysis/outputs/`; it never touches `mathmind.db` or Postgres.
+- **Synthetic and (future) real research data are kept completely separate.**
+- **Simulated results are never presented as genuine findings.** Every output
+  is labelled `SYNTHETIC — NOT REAL RESEARCH DATA`.
+- **Existing database records are never deleted or reset.**
+- **Do not deploy with real participant data** until the data-isolation gate
+  (`MATHMIND_REQUIRE_AUTH=true` + per-student tokens) is enabled — see
+  `DEPLOYMENT.md` §4.
+
+See [`research/analysis/README.md`](research/analysis/README.md) to run the
+synthetic analysis.
