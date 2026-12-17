@@ -64,7 +64,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response
   try {
     res = await fetch(url, {
-      headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
+      headers: {
+        'Content-Type': 'application/json',
+        // Only present when the backend enforces per-student auth.
+        ...(config.studentToken ? { 'X-Student-Token': config.studentToken } : {}),
+        ...(init?.headers ?? {}),
+      },
       ...init,
     })
   } catch (err) {

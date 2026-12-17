@@ -52,6 +52,13 @@ def record_attempt(payload: dict):
             attempt_id,student_id,q["id"],q["topic"],q["difficulty"],selected,int(correct),
             max(0,int(payload.get("timeSpentSeconds",0))),category,now))
         m=db.execute("SELECT * FROM mastery WHERE student_id=? AND topic=?",(student_id,q["topic"])).fetchone()
+        if m is None:
+            # Defensive fallback: a question's topic may not yet have a mastery
+            # row (e.g. a topic outside the seeded set). Initialise it at p_init
+            # rather than failing on a missing row.
+            db.execute("INSERT OR IGNORE INTO mastery(student_id,topic,probability,previous_probability,observations) VALUES (?,?,?,?,0)",
+                       (student_id,q["topic"],PARAMS.p_init,PARAMS.p_init))
+            m=db.execute("SELECT * FROM mastery WHERE student_id=? AND topic=?",(student_id,q["topic"])).fetchone()
         prior=float(m["probability"])
         updated=update_mastery(prior,correct)
         db.execute("UPDATE mastery SET previous_probability=?, probability=?, observations=observations+1 WHERE student_id=? AND topic=?",
