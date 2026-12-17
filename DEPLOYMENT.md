@@ -15,35 +15,61 @@ This repo is configured for Render with a Blueprint (`render.yaml`):
 
 ---
 
-## 0. Prerequisites
+## 0. Repository layout (read this — it explains the earlier error)
 
-- The code is committed on branch **`deploy/render-postgres`** and must be
-  pushed to GitHub (`isamdps6-glitch/mathmind-ai`):
+**The GitHub repo root *is* the app root.** `render.yaml`, `backend/`,
+`package.json`, `src/` all live directly at the top of the repo
+(`isamdps6-glitch/mathmind-ai`). There is **no `mathmind_ai_full/` folder inside
+the repo** — that name is only the local working-directory on one machine.
 
-  ```bash
-  cd mathmind_ai_full
-  git push -u origin deploy/render-postgres
-  ```
+Therefore **every Root Directory field in Render must be left BLANK** (repo
+root). `render.yaml` already points each service at the right subpath:
 
-  Open a PR into `main` (or deploy the branch directly — Render can target any
-  branch). Nothing secret is committed; secrets are set in the Render dashboard.
+| Service        | `render.yaml` `rootDir` | resolves to (in repo)          |
+|----------------|-------------------------|--------------------------------|
+| `mathmind-api` | `backend`               | `<repo>/backend` ✅            |
+| `mathmind-web` | `.`                     | `<repo>/` (frontend) ✅        |
+
+> ### ⚠️ Cause of `Root directory "backend" does not exist` / `mathmind_ai_full/backend`
+> A **Root Directory override of `mathmind_ai_full`** was set in the Render UI
+> (an earlier version of this guide wrongly instructed that). Render then
+> prepends it to the blueprint's `rootDir: backend`, producing the nonexistent
+> path `mathmind_ai_full/backend`. **Fix = remove that override** (see §1B).
+
+- The code is committed on branch **`deploy/render-postgres`** and pushed to
+  GitHub. Nothing secret is committed; secrets are set in the Render dashboard.
 
 ---
 
-## 1. Create the Blueprint
+## 1A. Create the Blueprint (fresh setup)
 
 1. Render Dashboard → **New +** → **Blueprint**.
-2. Connect the GitHub repo `isamdps6-glitch/mathmind-ai`.
-3. Set **Root Directory** to `mathmind_ai_full` (the blueprint lives at
-   `mathmind_ai_full/render.yaml`). Render will detect three resources:
-   `mathmind-db`, `mathmind-api`, `mathmind-web`.
-4. Click **Apply**. Render provisions the Postgres DB, the web service and the
-   static site. The DB connection string is injected into the backend
-   automatically (`MATHMIND_DATABASE_URL` ← `mathmind-db.connectionString`).
+2. Connect the GitHub repo `isamdps6-glitch/mathmind-ai`, branch
+   `deploy/render-postgres`.
+3. **Leave Root Directory BLANK.** `render.yaml` is at the repo root, which is
+   where Render requires it. Do **not** type `mathmind_ai_full` anywhere.
+4. Render detects three resources: `mathmind-db`, `mathmind-api`,
+   `mathmind-web`. Click **Apply**. The DB connection string is injected into
+   the backend automatically (`MATHMIND_DATABASE_URL` ← `mathmind-db`).
 
 The backend creates its tables and seeds questions automatically on first boot
 (FastAPI lifespan → `init_db()` + `seed_questions()`), so no manual migration
 is required.
+
+## 1B. Fix an EXISTING blueprint that shows `mathmind_ai_full/backend`
+
+If you already created the blueprint/services with the bad root directory, do
+**one** of these:
+
+- **Recommended — recreate cleanly:** delete the existing Blueprint and its
+  three services (Settings → Delete), then follow §1A leaving Root Directory
+  blank. This clears the stored override for good.
+- **Or edit in place:** for each service, Settings → **Root Directory**:
+  - `mathmind-api` → set to `backend` (exactly; no `mathmind_ai_full` prefix)
+  - `mathmind-web` → clear it (blank)
+  Then **Manual Deploy → Clear build cache & deploy**. If a blueprint re-sync
+  keeps re-adding the prefix, the override is stored at the Blueprint level —
+  use the recreate option above.
 
 ---
 
