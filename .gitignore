@@ -4,6 +4,14 @@ dist-ssr
 *.local
 .vite
 
+# Local env files. NEVER commit .env: Vite loads it in every build, so a
+# committed localhost VITE_API_BASE_URL silently poisons production builds
+# (the deployed site tries to call http://localhost:8000). Use .env.example
+# as the template and set real values in the Render dashboard.
+.env
+.env.*
+!.env.example
+
 # Editor
 .vscode/*
 !.vscode/extensions.json
