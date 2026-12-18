@@ -133,7 +133,8 @@ To enable it for real participants:
      (`generateValue: true`). Keep it secret; never commit it.
 2. Mint one token per participant (run where the secret is available):
    ```bash
-   cd mathmind_ai_full/backend
+   # from the repo root (there is no mathmind_ai_full/ folder in the repo)
+   cd backend
    MATHMIND_SECRET_KEY=<the production secret> python -m scripts.mint_student_token stu_001
    ```
 3. Give each student's client their token. For the shared frontend build you can
