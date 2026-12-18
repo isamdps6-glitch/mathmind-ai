@@ -20,6 +20,13 @@ export const config = {
   useMockData: rawUseMock === 'true' || rawBaseUrl === '',
 
   defaultStudentId: import.meta.env.VITE_DEFAULT_STUDENT_ID?.trim() || 'stu_001',
+
+  /**
+   * Per-student access token sent as the `X-Student-Token` header. Only needed
+   * when the backend runs with MATHMIND_REQUIRE_AUTH=true (real participant
+   * data). Left empty for the public demo / mock mode.
+   */
+  studentToken: import.meta.env.VITE_STUDENT_TOKEN?.trim() || '',
 } as const
 
 export type AppConfig = typeof config

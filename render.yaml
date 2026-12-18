@@ -1,0 +1,68 @@
+# Render Blueprint for MathMind AI
+# ---------------------------------
+# Provisions three resources:
+#   1. mathmind-db   - managed PostgreSQL (production persistence)
+#   2. mathmind-api  - FastAPI backend (Web Service)
+#   3. mathmind-web  - React + Vite frontend (Static Site)
+#
+# After the first deploy you must fill in the two cross-URL env vars that are
+# marked `sync: false` (they are unknown until the services get their URLs):
+#   * mathmind-api -> MATHMIND_CORS_ORIGINS  = https://<mathmind-web URL>
+#   * mathmind-web -> VITE_API_BASE_URL      = https://<mathmind-api URL>
+#
+# SECURITY: MATHMIND_REQUIRE_AUTH is "false" so the deploy starts as a demo with
+# NO real student data. Before collecting real participant data, set it to
+# "true" (the secret key is auto-generated) and distribute per-student tokens
+# with backend/scripts/mint_student_token.py.
+
+databases:
+  - name: mathmind-db
+    databaseName: mathmind
+    user: mathmind
+    plan: free
+
+services:
+  # ----- Backend: FastAPI Web Service -----
+  - type: web
+    name: mathmind-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+      - key: MATHMIND_DATABASE_URL
+        fromDatabase:
+          name: mathmind-db
+          property: connectionString
+      - key: MATHMIND_CORS_ORIGINS
+        sync: false            # set to the mathmind-web URL after first deploy
+      - key: MATHMIND_REQUIRE_AUTH
+        value: "false"         # flip to "true" before real participant data
+      - key: MATHMIND_SECRET_KEY
+        generateValue: true    # used to sign per-student tokens
+      - key: MATHMIND_DEFAULT_STUDENT_ID
+        value: stu_001
+
+  # ----- Frontend: React + Vite Static Site -----
+  - type: web
+    name: mathmind-web
+    runtime: static
+    rootDir: .
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false            # set to the mathmind-api URL after first deploy
+      - key: VITE_USE_MOCK_DATA
+        value: "false"
+      - key: VITE_DEFAULT_STUDENT_ID
+        value: stu_001
+    routes:
+      # SPA fallback so client-side routes resolve to index.html.
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -1,9 +1,10 @@
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Depends, Header
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from app.core.config import CORS_ORIGINS, DEFAULT_STUDENT_ID
+from app.core.auth import require_student, authorize_student
 from app.db.database import init_db, connect
 from app.services.questions import seed_questions
 from app.services.learning import dashboard, ensure_student, insights, record_attempt, choose_question
@@ -33,10 +34,14 @@ def root():
 
 @app.get("/api/health")
 def health():
-    return {"status":"ok","service":"mathmind-ai-api","database":"sqlite","models":{"bkt":"configured_defaults_unvalidated","error_classifier":"metadata_baseline_only","adaptive_selector":"bkt_mastery_heuristic"}}
+    from app.core.config import REQUIRE_AUTH
+    from app.db.database import IS_POSTGRES
+    return {"status":"ok","service":"mathmind-ai-api","database":"postgres" if IS_POSTGRES else "sqlite",
+            "studentAuth":"enforced" if REQUIRE_AUTH else "disabled_demo_mode",
+            "models":{"bkt":"configured_defaults_unvalidated","error_classifier":"metadata_baseline_only","adaptive_selector":"bkt_mastery_heuristic"}}
 
 @app.get("/api/dashboard/{student_id}")
-def get_dashboard(student_id: str):
+def get_dashboard(student_id: str = Depends(require_student)):
     return dashboard(student_id)
 
 @app.get("/api/questions")
@@ -48,7 +53,7 @@ def get_questions(count: int | None = Query(default=None,ge=1,le=100)):
     return questions[:count] if count else questions
 
 @app.get("/api/next-question/{student_id}")
-def next_question(student_id: str, topic: str | None = None, exclude: str | None = None):
+def next_question(topic: str | None = None, exclude: str | None = None, student_id: str = Depends(require_student)):
     allowed={"algebra","advanced-math","data-analysis","geometry-trig"}
     if topic and topic not in allowed:
         raise HTTPException(422,"Unknown topic")
@@ -58,18 +63,19 @@ def next_question(student_id: str, topic: str | None = None, exclude: str | None
         raise HTTPException(500,str(exc))
 
 @app.post("/api/attempts")
-def create_attempt(payload: AttemptPayload):
+def create_attempt(payload: AttemptPayload, x_student_token: str | None = Header(default=None)):
+    authorize_student(payload.studentId, x_student_token)
     try:
         return record_attempt(payload.model_dump())
     except ValueError as exc:
         raise HTTPException(404 if "Unknown question" in str(exc) else 422,str(exc))
 
 @app.get("/api/insights/{student_id}")
-def get_insights(student_id: str):
+def get_insights(student_id: str = Depends(require_student)):
     return insights(student_id)
 
 @app.get("/api/sessions/{student_id}")
-def get_sessions(student_id: str):
+def get_sessions(student_id: str = Depends(require_student)):
     ensure_student(student_id)
     # The current frontend does not submit session boundaries. Returning an
     # empty list is more honest than inventing session groupings from attempts.
