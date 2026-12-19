@@ -44,7 +44,7 @@ export function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
         )}
 
         {/* Notifications */}
-        <div className="relative">
+        {isMockMode && <div className="relative">
           <button
             className="relative rounded-lg p-2 text-charcoal-muted hover:bg-ink-50"
             onClick={() => {
@@ -74,7 +74,7 @@ export function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
               </div>
             </>
           )}
-        </div>
+        </div>}
 
         {/* Profile menu */}
         <div className="relative">

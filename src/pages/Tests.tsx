@@ -13,7 +13,7 @@ import { MathText } from '@/components/ui/MathText'
 import { config } from '@/config/env'
 import { TOPICS, topicName } from '@/config/topics'
 import { cx, mmss, pct } from '@/lib/format'
-import { isMockMode } from '@/services/api'
+import { ApiError, isMockMode } from '@/services/api'
 import { loadTest, saveTest, startTest, type TestConfig, type TestMode, type TestResult, type TestSession } from '@/services/tests'
 import type { TopicId } from '@/types'
 import { request } from '@/services/api'
@@ -28,7 +28,7 @@ const MODES: { id: TestMode; title: string; detail: string }[] = [
 ]
 
 export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
-  const [params] = useSearchParams()
+  const [params,setParams] = useSearchParams()
   const requested = params.get('mode')
   const requestedSession = params.get('session')
   const researchMode = requested === 'research-pre' || requested === 'research-post' ? requested : null
@@ -62,19 +62,25 @@ export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
     setCurrent(0); setConfirm(false)
     try { setFlags(JSON.parse(localStorage.getItem(`mathmind.flags.${next.id}.${next.moduleIndex}`) || '{}')) } catch { setFlags({}) }
     if (changed) setModuleNotice(true)
-    localStorage.setItem(STORAGE, next.id)
+    if (next.status==='completed') localStorage.removeItem(STORAGE)
+    else localStorage.setItem(STORAGE, next.id)
     setRemaining(next.deadline ? Math.max(0, Math.ceil((Date.parse(next.deadline) - Date.parse(next.serverNow)) / 1000)) : null)
   }
 
   useEffect(() => {
     let live = true
-    const id = requestedSession || localStorage.getItem(STORAGE)
+    const id = requestedSession || (!requested ? localStorage.getItem(STORAGE) : null)
     if (!id || isMockMode) { setLoading(false); return }
+    if (active.current?.id===id) { setLoading(false); return }
     loadTest(id).then((s) => { if (live && (!researchMode || s.mode === researchMode)) adopt(s) }).catch((e: Error) => {
-      if (live) setError(`Could not resume your saved test: ${e.message}. Retry when the connection returns.`)
+      if (!live) return
+      if (e instanceof ApiError && e.status===404) {
+        localStorage.removeItem(STORAGE)
+        if (requestedSession) setError('This test is no longer available for this participant. You can start a new test below.')
+      } else setError(`Could not resume your saved test: ${e.message}. Your saved session has been kept; try again when connected.`)
     }).finally(() => { if (live) setLoading(false) })
     return () => { live = false }
-  }, [researchMode, requestedSession])
+  }, [researchMode, requestedSession, requested])
 
   useEffect(() => {
     if (!isMockMode) request<Skill[]>(`/api/skills/${config.defaultStudentId}`).then(setSkills).catch(() => undefined)
@@ -121,7 +127,7 @@ export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
 
   async function begin() {
     setBusy(true); setError(null)
-    try { adopt(await startTest(settings)) } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
+    try { const next=await startTest(settings); adopt(next); setParams({session:next.id},{replace:true}) } catch (e) { setError((e as Error).message) } finally { setBusy(false) }
   }
 
   async function finish(expired = false) {
@@ -138,6 +144,8 @@ export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
 
   function reset() {
     localStorage.removeItem(STORAGE); setSession(null); setAnswers({}); times.current = {}; setRemaining(null); setConfirm(false); setError(null)
+    if (settings.mode.startsWith('research-')) setSettings({mode:'sat',count:12,timed:false,durationSeconds:1140})
+    setParams({},{replace:true})
   }
 
   if (loading) return <div className="flex items-center gap-3 p-6"><Loader2 className="h-5 w-5 animate-spin" /> Restoring your test…</div>

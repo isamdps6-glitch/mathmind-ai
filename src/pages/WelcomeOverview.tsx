@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Check, Clock, Target, BookOpen, CalendarDays } from 'lucide-react'
 import { Card } from '@/components/ui/Card'
+import { LoadingState } from '@/components/ui/States'
 import { Button } from '@/components/ui/Button'
 import { ParticipantConnection } from '@/components/ParticipantConnection'
 import { useAsync } from '@/hooks/useAsync'
@@ -33,7 +34,7 @@ export function Overview() {
   function begin() { setEditing(true); setStep(0); setNotice('') }
   async function generate() {
     setBusy(true); setNotice('')
-    try { await saveIntroduction(settings,preferences); setEditing(false); reload(); setNotice('Your study plan is ready. Start with your first session below.') }
+    try { await saveIntroduction(settings,preferences); try { sessionStorage.removeItem(draftKey) } catch { /* optional draft */ } setEditing(false); reload(); setNotice('Your study plan is ready. Start with your first session below.') }
     catch(e) { setNotice((e as Error).message) } finally { setBusy(false) }
   }
   const draftKey = `mathmind.introduction.${config.defaultStudentId}`
@@ -42,13 +43,14 @@ export function Overview() {
     try { const raw=sessionStorage.getItem(draftKey); if(raw) { const draft=JSON.parse(raw); if(!Array.isArray(draft.settings?.studyDays) || !Array.isArray(draft.preferences?.focusTopics)) throw new Error('Invalid draft'); setSettings(draft.settings); setPreferences(draft.preferences); setStep(Math.min(2,Math.max(0,Number(draft.step)||0))); setEditing(true); return } } catch { /* invalid draft */ }
     begin()
   }
+  if (loading) return <LoadingState label="Loading your overview…" />
   return <div className="space-y-7">
-    <section className="relative overflow-hidden rounded-2xl border border-accent-100 bg-white px-6 py-9 sm:px-10 sm:py-12">
+    <section className={editing ? 'hidden' : 'relative overflow-hidden rounded-2xl border border-accent-100 bg-white px-6 py-9 sm:px-10 sm:py-12'}>
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent-100/50 blur-3xl" aria-hidden="true" />
       <div className="relative max-w-2xl"><p className="eyebrow text-accent-600">YOUR SAT MATH JOURNEY</p>
         <h2 className="mt-4 font-display text-4xl font-semibold leading-tight tracking-tight text-charcoal sm:text-5xl">{ready ? 'A clear next step. Every study day.' : 'Your goal. Your pace. A clearer way to prepare.'}</h2>
         <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal-muted">{ready ? 'Your routine brings together the skills you want to strengthen, the time you have and what you learn along the way.' : 'Tell us where you are starting and what you want to improve. We’ll turn it into a practical SAT Math study plan that fits your week.'}</p>
-        {!editing && <div className="mt-7 flex flex-wrap gap-3"><Button size="lg" disabled={loading || busy || !!error || isMockMode} onClick={ready ? begin : resumeDraft}>{ready ? 'Adjust my goals' : 'Build my study plan'}<ArrowRight className="h-4 w-4" /></Button><Link className="inline-flex items-center px-2 text-sm font-medium text-accent-700 underline underline-offset-4" to={ready ? '/study' : '/tests?mode=diagnostic&count=12'}>{ready ? 'View my full plan' : 'Start with a diagnostic'}</Link></div>}
+        {!editing && <div className="mt-7 flex flex-wrap gap-3"><Button size="lg" disabled={loading || busy || !!error || isMockMode} onClick={resumeDraft}>{ready ? 'Adjust my goals' : 'Build my study plan'}<ArrowRight className="h-4 w-4" /></Button><Link className="inline-flex items-center px-2 text-sm font-medium text-accent-700 underline underline-offset-4" to={ready ? '/study' : '/tests?mode=diagnostic&count=12'}>{ready ? 'View my full plan' : 'Start with a diagnostic'}</Link></div>}
         <p className="mt-6 text-xs text-charcoal-muted">960 practice questions · 19 Math skills · lessons, explanations and spaced review</p>
       </div>
     </section>
