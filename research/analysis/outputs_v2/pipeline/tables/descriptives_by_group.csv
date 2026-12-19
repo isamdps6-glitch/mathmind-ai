@@ -1,0 +1,3 @@
+group,n,pre_mean,pre_sd,post_mean,post_sd,gain_mean,gain_sd,gain_median,attempts_mean
+adaptive,30,42.0,14.716,57.5,12.509,15.5,15.885,20.0,60.0
+control,30,44.833,15.34,59.0,15.166,14.167,15.761,20.0,60.0

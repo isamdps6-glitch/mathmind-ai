@@ -1,0 +1,9 @@
+group,topic,pre_mean,post_mean,gain_mean,gain_sd,n
+Adaptive,Algebra,1.9,2.833,0.933,1.337,30
+Adaptive,Geometry,2.467,2.467,0.0,1.414,30
+Adaptive,Number Theory,2.233,3.3,1.067,1.507,30
+Adaptive,Probability,1.8,2.9,1.1,1.826,30
+Conventional,Algebra,1.9,2.867,0.967,1.712,30
+Conventional,Geometry,2.4,3.2,0.8,1.375,30
+Conventional,Number Theory,2.567,2.933,0.367,1.671,30
+Conventional,Probability,2.1,2.8,0.7,1.512,30

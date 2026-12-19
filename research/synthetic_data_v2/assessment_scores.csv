@@ -1,0 +1,481 @@
+student_id,group,assessment,topic,questions,correct,score_percent,total_score_out_of_20
+SYN001,Conventional,pre,Algebra,5,2,40.0,10
+SYN001,Conventional,pre,Geometry,5,3,60.0,10
+SYN001,Conventional,pre,Number Theory,5,2,40.0,10
+SYN001,Conventional,pre,Probability,5,3,60.0,10
+SYN001,Conventional,post,Algebra,5,5,100.0,16
+SYN001,Conventional,post,Geometry,5,4,80.0,16
+SYN001,Conventional,post,Number Theory,5,3,60.0,16
+SYN001,Conventional,post,Probability,5,4,80.0,16
+SYN002,Conventional,pre,Algebra,5,0,0.0,10
+SYN002,Conventional,pre,Geometry,5,4,80.0,10
+SYN002,Conventional,pre,Number Theory,5,2,40.0,10
+SYN002,Conventional,pre,Probability,5,4,80.0,10
+SYN002,Conventional,post,Algebra,5,3,60.0,13
+SYN002,Conventional,post,Geometry,5,5,100.0,13
+SYN002,Conventional,post,Number Theory,5,2,40.0,13
+SYN002,Conventional,post,Probability,5,3,60.0,13
+SYN003,Conventional,pre,Algebra,5,0,0.0,4
+SYN003,Conventional,pre,Geometry,5,1,20.0,4
+SYN003,Conventional,pre,Number Theory,5,1,20.0,4
+SYN003,Conventional,pre,Probability,5,2,40.0,4
+SYN003,Conventional,post,Algebra,5,4,80.0,12
+SYN003,Conventional,post,Geometry,5,3,60.0,12
+SYN003,Conventional,post,Number Theory,5,3,60.0,12
+SYN003,Conventional,post,Probability,5,2,40.0,12
+SYN004,Adaptive,pre,Algebra,5,3,60.0,7
+SYN004,Adaptive,pre,Geometry,5,2,40.0,7
+SYN004,Adaptive,pre,Number Theory,5,2,40.0,7
+SYN004,Adaptive,pre,Probability,5,0,0.0,7
+SYN004,Adaptive,post,Algebra,5,2,40.0,10
+SYN004,Adaptive,post,Geometry,5,2,40.0,10
+SYN004,Adaptive,post,Number Theory,5,3,60.0,10
+SYN004,Adaptive,post,Probability,5,3,60.0,10
+SYN005,Conventional,pre,Algebra,5,4,80.0,10
+SYN005,Conventional,pre,Geometry,5,1,20.0,10
+SYN005,Conventional,pre,Number Theory,5,4,80.0,10
+SYN005,Conventional,pre,Probability,5,1,20.0,10
+SYN005,Conventional,post,Algebra,5,3,60.0,12
+SYN005,Conventional,post,Geometry,5,3,60.0,12
+SYN005,Conventional,post,Number Theory,5,2,40.0,12
+SYN005,Conventional,post,Probability,5,4,80.0,12
+SYN006,Adaptive,pre,Algebra,5,1,20.0,4
+SYN006,Adaptive,pre,Geometry,5,2,40.0,4
+SYN006,Adaptive,pre,Number Theory,5,1,20.0,4
+SYN006,Adaptive,pre,Probability,5,0,0.0,4
+SYN006,Adaptive,post,Algebra,5,2,40.0,8
+SYN006,Adaptive,post,Geometry,5,2,40.0,8
+SYN006,Adaptive,post,Number Theory,5,1,20.0,8
+SYN006,Adaptive,post,Probability,5,3,60.0,8
+SYN007,Conventional,pre,Algebra,5,2,40.0,8
+SYN007,Conventional,pre,Geometry,5,2,40.0,8
+SYN007,Conventional,pre,Number Theory,5,3,60.0,8
+SYN007,Conventional,pre,Probability,5,1,20.0,8
+SYN007,Conventional,post,Algebra,5,3,60.0,9
+SYN007,Conventional,post,Geometry,5,2,40.0,9
+SYN007,Conventional,post,Number Theory,5,2,40.0,9
+SYN007,Conventional,post,Probability,5,2,40.0,9
+SYN008,Conventional,pre,Algebra,5,3,60.0,10
+SYN008,Conventional,pre,Geometry,5,2,40.0,10
+SYN008,Conventional,pre,Number Theory,5,2,40.0,10
+SYN008,Conventional,pre,Probability,5,3,60.0,10
+SYN008,Conventional,post,Algebra,5,1,20.0,9
+SYN008,Conventional,post,Geometry,5,3,60.0,9
+SYN008,Conventional,post,Number Theory,5,3,60.0,9
+SYN008,Conventional,post,Probability,5,2,40.0,9
+SYN009,Adaptive,pre,Algebra,5,2,40.0,4
+SYN009,Adaptive,pre,Geometry,5,1,20.0,4
+SYN009,Adaptive,pre,Number Theory,5,0,0.0,4
+SYN009,Adaptive,pre,Probability,5,1,20.0,4
+SYN009,Adaptive,post,Algebra,5,3,60.0,11
+SYN009,Adaptive,post,Geometry,5,2,40.0,11
+SYN009,Adaptive,post,Number Theory,5,3,60.0,11
+SYN009,Adaptive,post,Probability,5,3,60.0,11
+SYN010,Conventional,pre,Algebra,5,3,60.0,10
+SYN010,Conventional,pre,Geometry,5,4,80.0,10
+SYN010,Conventional,pre,Number Theory,5,2,40.0,10
+SYN010,Conventional,pre,Probability,5,1,20.0,10
+SYN010,Conventional,post,Algebra,5,1,20.0,10
+SYN010,Conventional,post,Geometry,5,3,60.0,10
+SYN010,Conventional,post,Number Theory,5,3,60.0,10
+SYN010,Conventional,post,Probability,5,3,60.0,10
+SYN011,Adaptive,pre,Algebra,5,2,40.0,6
+SYN011,Adaptive,pre,Geometry,5,2,40.0,6
+SYN011,Adaptive,pre,Number Theory,5,2,40.0,6
+SYN011,Adaptive,pre,Probability,5,0,0.0,6
+SYN011,Adaptive,post,Algebra,5,3,60.0,13
+SYN011,Adaptive,post,Geometry,5,3,60.0,13
+SYN011,Adaptive,post,Number Theory,5,4,80.0,13
+SYN011,Adaptive,post,Probability,5,3,60.0,13
+SYN012,Conventional,pre,Algebra,5,0,0.0,7
+SYN012,Conventional,pre,Geometry,5,2,40.0,7
+SYN012,Conventional,pre,Number Theory,5,3,60.0,7
+SYN012,Conventional,pre,Probability,5,2,40.0,7
+SYN012,Conventional,post,Algebra,5,1,20.0,7
+SYN012,Conventional,post,Geometry,5,3,60.0,7
+SYN012,Conventional,post,Number Theory,5,2,40.0,7
+SYN012,Conventional,post,Probability,5,1,20.0,7
+SYN013,Conventional,pre,Algebra,5,2,40.0,11
+SYN013,Conventional,pre,Geometry,5,4,80.0,11
+SYN013,Conventional,pre,Number Theory,5,2,40.0,11
+SYN013,Conventional,pre,Probability,5,3,60.0,11
+SYN013,Conventional,post,Algebra,5,4,80.0,16
+SYN013,Conventional,post,Geometry,5,4,80.0,16
+SYN013,Conventional,post,Number Theory,5,4,80.0,16
+SYN013,Conventional,post,Probability,5,4,80.0,16
+SYN014,Conventional,pre,Algebra,5,1,20.0,10
+SYN014,Conventional,pre,Geometry,5,3,60.0,10
+SYN014,Conventional,pre,Number Theory,5,3,60.0,10
+SYN014,Conventional,pre,Probability,5,3,60.0,10
+SYN014,Conventional,post,Algebra,5,2,40.0,14
+SYN014,Conventional,post,Geometry,5,5,100.0,14
+SYN014,Conventional,post,Number Theory,5,3,60.0,14
+SYN014,Conventional,post,Probability,5,4,80.0,14
+SYN015,Adaptive,pre,Algebra,5,3,60.0,11
+SYN015,Adaptive,pre,Geometry,5,4,80.0,11
+SYN015,Adaptive,pre,Number Theory,5,3,60.0,11
+SYN015,Adaptive,pre,Probability,5,1,20.0,11
+SYN015,Adaptive,post,Algebra,5,3,60.0,14
+SYN015,Adaptive,post,Geometry,5,4,80.0,14
+SYN015,Adaptive,post,Number Theory,5,3,60.0,14
+SYN015,Adaptive,post,Probability,5,4,80.0,14
+SYN016,Adaptive,pre,Algebra,5,0,0.0,5
+SYN016,Adaptive,pre,Geometry,5,2,40.0,5
+SYN016,Adaptive,pre,Number Theory,5,2,40.0,5
+SYN016,Adaptive,pre,Probability,5,1,20.0,5
+SYN016,Adaptive,post,Algebra,5,2,40.0,7
+SYN016,Adaptive,post,Geometry,5,0,0.0,7
+SYN016,Adaptive,post,Number Theory,5,4,80.0,7
+SYN016,Adaptive,post,Probability,5,1,20.0,7
+SYN017,Conventional,pre,Algebra,5,1,20.0,11
+SYN017,Conventional,pre,Geometry,5,5,100.0,11
+SYN017,Conventional,pre,Number Theory,5,2,40.0,11
+SYN017,Conventional,pre,Probability,5,3,60.0,11
+SYN017,Conventional,post,Algebra,5,2,40.0,10
+SYN017,Conventional,post,Geometry,5,4,80.0,10
+SYN017,Conventional,post,Number Theory,5,1,20.0,10
+SYN017,Conventional,post,Probability,5,3,60.0,10
+SYN018,Adaptive,pre,Algebra,5,1,20.0,9
+SYN018,Adaptive,pre,Geometry,5,3,60.0,9
+SYN018,Adaptive,pre,Number Theory,5,3,60.0,9
+SYN018,Adaptive,pre,Probability,5,2,40.0,9
+SYN018,Adaptive,post,Algebra,5,3,60.0,13
+SYN018,Adaptive,post,Geometry,5,3,60.0,13
+SYN018,Adaptive,post,Number Theory,5,4,80.0,13
+SYN018,Adaptive,post,Probability,5,3,60.0,13
+SYN019,Adaptive,pre,Algebra,5,1,20.0,5
+SYN019,Adaptive,pre,Geometry,5,3,60.0,5
+SYN019,Adaptive,pre,Number Theory,5,1,20.0,5
+SYN019,Adaptive,pre,Probability,5,0,0.0,5
+SYN019,Adaptive,post,Algebra,5,2,40.0,13
+SYN019,Adaptive,post,Geometry,5,3,60.0,13
+SYN019,Adaptive,post,Number Theory,5,4,80.0,13
+SYN019,Adaptive,post,Probability,5,4,80.0,13
+SYN020,Adaptive,pre,Algebra,5,3,60.0,12
+SYN020,Adaptive,pre,Geometry,5,3,60.0,12
+SYN020,Adaptive,pre,Number Theory,5,3,60.0,12
+SYN020,Adaptive,pre,Probability,5,3,60.0,12
+SYN020,Adaptive,post,Algebra,5,1,20.0,8
+SYN020,Adaptive,post,Geometry,5,0,0.0,8
+SYN020,Adaptive,post,Number Theory,5,4,80.0,8
+SYN020,Adaptive,post,Probability,5,3,60.0,8
+SYN021,Conventional,pre,Algebra,5,1,20.0,8
+SYN021,Conventional,pre,Geometry,5,3,60.0,8
+SYN021,Conventional,pre,Number Theory,5,4,80.0,8
+SYN021,Conventional,pre,Probability,5,0,0.0,8
+SYN021,Conventional,post,Algebra,5,2,40.0,10
+SYN021,Conventional,post,Geometry,5,1,20.0,10
+SYN021,Conventional,post,Number Theory,5,3,60.0,10
+SYN021,Conventional,post,Probability,5,4,80.0,10
+SYN022,Adaptive,pre,Algebra,5,2,40.0,12
+SYN022,Adaptive,pre,Geometry,5,3,60.0,12
+SYN022,Adaptive,pre,Number Theory,5,2,40.0,12
+SYN022,Adaptive,pre,Probability,5,5,100.0,12
+SYN022,Adaptive,post,Algebra,5,2,40.0,12
+SYN022,Adaptive,post,Geometry,5,3,60.0,12
+SYN022,Adaptive,post,Number Theory,5,4,80.0,12
+SYN022,Adaptive,post,Probability,5,3,60.0,12
+SYN023,Conventional,pre,Algebra,5,3,60.0,8
+SYN023,Conventional,pre,Geometry,5,3,60.0,8
+SYN023,Conventional,pre,Number Theory,5,2,40.0,8
+SYN023,Conventional,pre,Probability,5,0,0.0,8
+SYN023,Conventional,post,Algebra,5,3,60.0,12
+SYN023,Conventional,post,Geometry,5,2,40.0,12
+SYN023,Conventional,post,Number Theory,5,4,80.0,12
+SYN023,Conventional,post,Probability,5,3,60.0,12
+SYN024,Adaptive,pre,Algebra,5,2,40.0,10
+SYN024,Adaptive,pre,Geometry,5,4,80.0,10
+SYN024,Adaptive,pre,Number Theory,5,3,60.0,10
+SYN024,Adaptive,pre,Probability,5,1,20.0,10
+SYN024,Adaptive,post,Algebra,5,3,60.0,13
+SYN024,Adaptive,post,Geometry,5,4,80.0,13
+SYN024,Adaptive,post,Number Theory,5,3,60.0,13
+SYN024,Adaptive,post,Probability,5,3,60.0,13
+SYN025,Conventional,pre,Algebra,5,3,60.0,9
+SYN025,Conventional,pre,Geometry,5,4,80.0,9
+SYN025,Conventional,pre,Number Theory,5,1,20.0,9
+SYN025,Conventional,pre,Probability,5,1,20.0,9
+SYN025,Conventional,post,Algebra,5,4,80.0,14
+SYN025,Conventional,post,Geometry,5,3,60.0,14
+SYN025,Conventional,post,Number Theory,5,3,60.0,14
+SYN025,Conventional,post,Probability,5,4,80.0,14
+SYN026,Adaptive,pre,Algebra,5,2,40.0,9
+SYN026,Adaptive,pre,Geometry,5,3,60.0,9
+SYN026,Adaptive,pre,Number Theory,5,1,20.0,9
+SYN026,Adaptive,pre,Probability,5,3,60.0,9
+SYN026,Adaptive,post,Algebra,5,5,100.0,17
+SYN026,Adaptive,post,Geometry,5,4,80.0,17
+SYN026,Adaptive,post,Number Theory,5,4,80.0,17
+SYN026,Adaptive,post,Probability,5,4,80.0,17
+SYN027,Adaptive,pre,Algebra,5,1,20.0,15
+SYN027,Adaptive,pre,Geometry,5,4,80.0,15
+SYN027,Adaptive,pre,Number Theory,5,5,100.0,15
+SYN027,Adaptive,pre,Probability,5,5,100.0,15
+SYN027,Adaptive,post,Algebra,5,4,80.0,12
+SYN027,Adaptive,post,Geometry,5,2,40.0,12
+SYN027,Adaptive,post,Number Theory,5,3,60.0,12
+SYN027,Adaptive,post,Probability,5,3,60.0,12
+SYN028,Conventional,pre,Algebra,5,3,60.0,13
+SYN028,Conventional,pre,Geometry,5,3,60.0,13
+SYN028,Conventional,pre,Number Theory,5,5,100.0,13
+SYN028,Conventional,pre,Probability,5,2,40.0,13
+SYN028,Conventional,post,Algebra,5,4,80.0,11
+SYN028,Conventional,post,Geometry,5,2,40.0,11
+SYN028,Conventional,post,Number Theory,5,4,80.0,11
+SYN028,Conventional,post,Probability,5,1,20.0,11
+SYN029,Conventional,pre,Algebra,5,3,60.0,7
+SYN029,Conventional,pre,Geometry,5,1,20.0,7
+SYN029,Conventional,pre,Number Theory,5,1,20.0,7
+SYN029,Conventional,pre,Probability,5,2,40.0,7
+SYN029,Conventional,post,Algebra,5,4,80.0,14
+SYN029,Conventional,post,Geometry,5,3,60.0,14
+SYN029,Conventional,post,Number Theory,5,5,100.0,14
+SYN029,Conventional,post,Probability,5,2,40.0,14
+SYN030,Adaptive,pre,Algebra,5,3,60.0,10
+SYN030,Adaptive,pre,Geometry,5,3,60.0,10
+SYN030,Adaptive,pre,Number Theory,5,0,0.0,10
+SYN030,Adaptive,pre,Probability,5,4,80.0,10
+SYN030,Adaptive,post,Algebra,5,3,60.0,14
+SYN030,Adaptive,post,Geometry,5,4,80.0,14
+SYN030,Adaptive,post,Number Theory,5,4,80.0,14
+SYN030,Adaptive,post,Probability,5,3,60.0,14
+SYN031,Adaptive,pre,Algebra,5,3,60.0,9
+SYN031,Adaptive,pre,Geometry,5,1,20.0,9
+SYN031,Adaptive,pre,Number Theory,5,3,60.0,9
+SYN031,Adaptive,pre,Probability,5,2,40.0,9
+SYN031,Adaptive,post,Algebra,5,4,80.0,13
+SYN031,Adaptive,post,Geometry,5,2,40.0,13
+SYN031,Adaptive,post,Number Theory,5,4,80.0,13
+SYN031,Adaptive,post,Probability,5,3,60.0,13
+SYN032,Adaptive,pre,Algebra,5,1,20.0,6
+SYN032,Adaptive,pre,Geometry,5,2,40.0,6
+SYN032,Adaptive,pre,Number Theory,5,2,40.0,6
+SYN032,Adaptive,pre,Probability,5,1,20.0,6
+SYN032,Adaptive,post,Algebra,5,2,40.0,8
+SYN032,Adaptive,post,Geometry,5,3,60.0,8
+SYN032,Adaptive,post,Number Theory,5,1,20.0,8
+SYN032,Adaptive,post,Probability,5,2,40.0,8
+SYN033,Conventional,pre,Algebra,5,1,20.0,8
+SYN033,Conventional,pre,Geometry,5,2,40.0,8
+SYN033,Conventional,pre,Number Theory,5,3,60.0,8
+SYN033,Conventional,pre,Probability,5,2,40.0,8
+SYN033,Conventional,post,Algebra,5,2,40.0,15
+SYN033,Conventional,post,Geometry,5,5,100.0,15
+SYN033,Conventional,post,Number Theory,5,4,80.0,15
+SYN033,Conventional,post,Probability,5,4,80.0,15
+SYN034,Conventional,pre,Algebra,5,0,0.0,1
+SYN034,Conventional,pre,Geometry,5,1,20.0,1
+SYN034,Conventional,pre,Number Theory,5,0,0.0,1
+SYN034,Conventional,pre,Probability,5,0,0.0,1
+SYN034,Conventional,post,Algebra,5,2,40.0,6
+SYN034,Conventional,post,Geometry,5,2,40.0,6
+SYN034,Conventional,post,Number Theory,5,1,20.0,6
+SYN034,Conventional,post,Probability,5,1,20.0,6
+SYN035,Adaptive,pre,Algebra,5,3,60.0,13
+SYN035,Adaptive,pre,Geometry,5,4,80.0,13
+SYN035,Adaptive,pre,Number Theory,5,4,80.0,13
+SYN035,Adaptive,pre,Probability,5,2,40.0,13
+SYN035,Adaptive,post,Algebra,5,4,80.0,10
+SYN035,Adaptive,post,Geometry,5,1,20.0,10
+SYN035,Adaptive,post,Number Theory,5,1,20.0,10
+SYN035,Adaptive,post,Probability,5,4,80.0,10
+SYN036,Conventional,pre,Algebra,5,0,0.0,4
+SYN036,Conventional,pre,Geometry,5,1,20.0,4
+SYN036,Conventional,pre,Number Theory,5,2,40.0,4
+SYN036,Conventional,pre,Probability,5,1,20.0,4
+SYN036,Conventional,post,Algebra,5,3,60.0,9
+SYN036,Conventional,post,Geometry,5,4,80.0,9
+SYN036,Conventional,post,Number Theory,5,1,20.0,9
+SYN036,Conventional,post,Probability,5,1,20.0,9
+SYN037,Conventional,pre,Algebra,5,3,60.0,13
+SYN037,Conventional,pre,Geometry,5,3,60.0,13
+SYN037,Conventional,pre,Number Theory,5,4,80.0,13
+SYN037,Conventional,pre,Probability,5,3,60.0,13
+SYN037,Conventional,post,Algebra,5,3,60.0,7
+SYN037,Conventional,post,Geometry,5,2,40.0,7
+SYN037,Conventional,post,Number Theory,5,2,40.0,7
+SYN037,Conventional,post,Probability,5,0,0.0,7
+SYN038,Adaptive,pre,Algebra,5,3,60.0,10
+SYN038,Adaptive,pre,Geometry,5,3,60.0,10
+SYN038,Adaptive,pre,Number Theory,5,3,60.0,10
+SYN038,Adaptive,pre,Probability,5,1,20.0,10
+SYN038,Adaptive,post,Algebra,5,4,80.0,16
+SYN038,Adaptive,post,Geometry,5,3,60.0,16
+SYN038,Adaptive,post,Number Theory,5,5,100.0,16
+SYN038,Adaptive,post,Probability,5,4,80.0,16
+SYN039,Conventional,pre,Algebra,5,2,40.0,7
+SYN039,Conventional,pre,Geometry,5,0,0.0,7
+SYN039,Conventional,pre,Number Theory,5,2,40.0,7
+SYN039,Conventional,pre,Probability,5,3,60.0,7
+SYN039,Conventional,post,Algebra,5,2,40.0,13
+SYN039,Conventional,post,Geometry,5,3,60.0,13
+SYN039,Conventional,post,Number Theory,5,5,100.0,13
+SYN039,Conventional,post,Probability,5,3,60.0,13
+SYN040,Adaptive,pre,Algebra,5,1,20.0,8
+SYN040,Adaptive,pre,Geometry,5,3,60.0,8
+SYN040,Adaptive,pre,Number Theory,5,1,20.0,8
+SYN040,Adaptive,pre,Probability,5,3,60.0,8
+SYN040,Adaptive,post,Algebra,5,2,40.0,9
+SYN040,Adaptive,post,Geometry,5,2,40.0,9
+SYN040,Adaptive,post,Number Theory,5,2,40.0,9
+SYN040,Adaptive,post,Probability,5,3,60.0,9
+SYN041,Adaptive,pre,Algebra,5,2,40.0,11
+SYN041,Adaptive,pre,Geometry,5,4,80.0,11
+SYN041,Adaptive,pre,Number Theory,5,3,60.0,11
+SYN041,Adaptive,pre,Probability,5,2,40.0,11
+SYN041,Adaptive,post,Algebra,5,1,20.0,12
+SYN041,Adaptive,post,Geometry,5,4,80.0,12
+SYN041,Adaptive,post,Number Theory,5,4,80.0,12
+SYN041,Adaptive,post,Probability,5,3,60.0,12
+SYN042,Adaptive,pre,Algebra,5,3,60.0,9
+SYN042,Adaptive,pre,Geometry,5,2,40.0,9
+SYN042,Adaptive,pre,Number Theory,5,2,40.0,9
+SYN042,Adaptive,pre,Probability,5,2,40.0,9
+SYN042,Adaptive,post,Algebra,5,2,40.0,8
+SYN042,Adaptive,post,Geometry,5,2,40.0,8
+SYN042,Adaptive,post,Number Theory,5,3,60.0,8
+SYN042,Adaptive,post,Probability,5,1,20.0,8
+SYN043,Conventional,pre,Algebra,5,1,20.0,9
+SYN043,Conventional,pre,Geometry,5,3,60.0,9
+SYN043,Conventional,pre,Number Theory,5,3,60.0,9
+SYN043,Conventional,pre,Probability,5,2,40.0,9
+SYN043,Conventional,post,Algebra,5,2,40.0,12
+SYN043,Conventional,post,Geometry,5,3,60.0,12
+SYN043,Conventional,post,Number Theory,5,3,60.0,12
+SYN043,Conventional,post,Probability,5,4,80.0,12
+SYN044,Adaptive,pre,Algebra,5,2,40.0,9
+SYN044,Adaptive,pre,Geometry,5,4,80.0,9
+SYN044,Adaptive,pre,Number Theory,5,2,40.0,9
+SYN044,Adaptive,pre,Probability,5,1,20.0,9
+SYN044,Adaptive,post,Algebra,5,2,40.0,13
+SYN044,Adaptive,post,Geometry,5,4,80.0,13
+SYN044,Adaptive,post,Number Theory,5,4,80.0,13
+SYN044,Adaptive,post,Probability,5,3,60.0,13
+SYN045,Adaptive,pre,Algebra,5,3,60.0,9
+SYN045,Adaptive,pre,Geometry,5,3,60.0,9
+SYN045,Adaptive,pre,Number Theory,5,2,40.0,9
+SYN045,Adaptive,pre,Probability,5,1,20.0,9
+SYN045,Adaptive,post,Algebra,5,5,100.0,14
+SYN045,Adaptive,post,Geometry,5,1,20.0,14
+SYN045,Adaptive,post,Number Theory,5,3,60.0,14
+SYN045,Adaptive,post,Probability,5,5,100.0,14
+SYN046,Adaptive,pre,Algebra,5,1,20.0,6
+SYN046,Adaptive,pre,Geometry,5,0,0.0,6
+SYN046,Adaptive,pre,Number Theory,5,2,40.0,6
+SYN046,Adaptive,pre,Probability,5,3,60.0,6
+SYN046,Adaptive,post,Algebra,5,4,80.0,12
+SYN046,Adaptive,post,Geometry,5,3,60.0,12
+SYN046,Adaptive,post,Number Theory,5,3,60.0,12
+SYN046,Adaptive,post,Probability,5,2,40.0,12
+SYN047,Conventional,pre,Algebra,5,3,60.0,12
+SYN047,Conventional,pre,Geometry,5,2,40.0,12
+SYN047,Conventional,pre,Number Theory,5,4,80.0,12
+SYN047,Conventional,pre,Probability,5,3,60.0,12
+SYN047,Conventional,post,Algebra,5,4,80.0,16
+SYN047,Conventional,post,Geometry,5,4,80.0,16
+SYN047,Conventional,post,Number Theory,5,5,100.0,16
+SYN047,Conventional,post,Probability,5,3,60.0,16
+SYN048,Conventional,pre,Algebra,5,0,0.0,8
+SYN048,Conventional,pre,Geometry,5,2,40.0,8
+SYN048,Conventional,pre,Number Theory,5,4,80.0,8
+SYN048,Conventional,pre,Probability,5,2,40.0,8
+SYN048,Conventional,post,Algebra,5,4,80.0,12
+SYN048,Conventional,post,Geometry,5,3,60.0,12
+SYN048,Conventional,post,Number Theory,5,1,20.0,12
+SYN048,Conventional,post,Probability,5,4,80.0,12
+SYN049,Adaptive,pre,Algebra,5,2,40.0,6
+SYN049,Adaptive,pre,Geometry,5,2,40.0,6
+SYN049,Adaptive,pre,Number Theory,5,1,20.0,6
+SYN049,Adaptive,pre,Probability,5,1,20.0,6
+SYN049,Adaptive,post,Algebra,5,4,80.0,10
+SYN049,Adaptive,post,Geometry,5,2,40.0,10
+SYN049,Adaptive,post,Number Theory,5,3,60.0,10
+SYN049,Adaptive,post,Probability,5,1,20.0,10
+SYN050,Conventional,pre,Algebra,5,4,80.0,12
+SYN050,Conventional,pre,Geometry,5,2,40.0,12
+SYN050,Conventional,pre,Number Theory,5,3,60.0,12
+SYN050,Conventional,pre,Probability,5,3,60.0,12
+SYN050,Conventional,post,Algebra,5,2,40.0,12
+SYN050,Conventional,post,Geometry,5,3,60.0,12
+SYN050,Conventional,post,Number Theory,5,3,60.0,12
+SYN050,Conventional,post,Probability,5,4,80.0,12
+SYN051,Adaptive,pre,Algebra,5,0,0.0,4
+SYN051,Adaptive,pre,Geometry,5,3,60.0,4
+SYN051,Adaptive,pre,Number Theory,5,1,20.0,4
+SYN051,Adaptive,pre,Probability,5,0,0.0,4
+SYN051,Adaptive,post,Algebra,5,3,60.0,11
+SYN051,Adaptive,post,Geometry,5,2,40.0,11
+SYN051,Adaptive,post,Number Theory,5,3,60.0,11
+SYN051,Adaptive,post,Probability,5,3,60.0,11
+SYN052,Adaptive,pre,Algebra,5,3,60.0,11
+SYN052,Adaptive,pre,Geometry,5,2,40.0,11
+SYN052,Adaptive,pre,Number Theory,5,4,80.0,11
+SYN052,Adaptive,pre,Probability,5,2,40.0,11
+SYN052,Adaptive,post,Algebra,5,3,60.0,11
+SYN052,Adaptive,post,Geometry,5,2,40.0,11
+SYN052,Adaptive,post,Number Theory,5,3,60.0,11
+SYN052,Adaptive,post,Probability,5,3,60.0,11
+SYN053,Adaptive,pre,Algebra,5,1,20.0,11
+SYN053,Adaptive,pre,Geometry,5,1,20.0,11
+SYN053,Adaptive,pre,Number Theory,5,4,80.0,11
+SYN053,Adaptive,pre,Probability,5,5,100.0,11
+SYN053,Adaptive,post,Algebra,5,4,80.0,14
+SYN053,Adaptive,post,Geometry,5,4,80.0,14
+SYN053,Adaptive,post,Number Theory,5,4,80.0,14
+SYN053,Adaptive,post,Probability,5,2,40.0,14
+SYN054,Adaptive,pre,Algebra,5,1,20.0,5
+SYN054,Adaptive,pre,Geometry,5,1,20.0,5
+SYN054,Adaptive,pre,Number Theory,5,2,40.0,5
+SYN054,Adaptive,pre,Probability,5,1,20.0,5
+SYN054,Adaptive,post,Algebra,5,1,20.0,9
+SYN054,Adaptive,post,Geometry,5,2,40.0,9
+SYN054,Adaptive,post,Number Theory,5,4,80.0,9
+SYN054,Adaptive,post,Probability,5,2,40.0,9
+SYN055,Adaptive,pre,Algebra,5,2,40.0,6
+SYN055,Adaptive,pre,Geometry,5,0,0.0,6
+SYN055,Adaptive,pre,Number Theory,5,3,60.0,6
+SYN055,Adaptive,pre,Probability,5,1,20.0,6
+SYN055,Adaptive,post,Algebra,5,2,40.0,10
+SYN055,Adaptive,post,Geometry,5,1,20.0,10
+SYN055,Adaptive,post,Number Theory,5,4,80.0,10
+SYN055,Adaptive,post,Probability,5,3,60.0,10
+SYN056,Conventional,pre,Algebra,5,1,20.0,3
+SYN056,Conventional,pre,Geometry,5,1,20.0,3
+SYN056,Conventional,pre,Number Theory,5,0,0.0,3
+SYN056,Conventional,pre,Probability,5,1,20.0,3
+SYN056,Conventional,post,Algebra,5,2,40.0,8
+SYN056,Conventional,post,Geometry,5,3,60.0,8
+SYN056,Conventional,post,Number Theory,5,1,20.0,8
+SYN056,Conventional,post,Probability,5,2,40.0,8
+SYN057,Conventional,pre,Algebra,5,3,60.0,12
+SYN057,Conventional,pre,Geometry,5,1,20.0,12
+SYN057,Conventional,pre,Number Theory,5,4,80.0,12
+SYN057,Conventional,pre,Probability,5,4,80.0,12
+SYN057,Conventional,post,Algebra,5,1,20.0,11
+SYN057,Conventional,post,Geometry,5,2,40.0,11
+SYN057,Conventional,post,Number Theory,5,4,80.0,11
+SYN057,Conventional,post,Probability,5,4,80.0,11
+SYN058,Conventional,pre,Algebra,5,0,0.0,8
+SYN058,Conventional,pre,Geometry,5,3,60.0,8
+SYN058,Conventional,pre,Number Theory,5,3,60.0,8
+SYN058,Conventional,pre,Probability,5,2,40.0,8
+SYN058,Conventional,post,Algebra,5,4,80.0,10
+SYN058,Conventional,post,Geometry,5,3,60.0,10
+SYN058,Conventional,post,Number Theory,5,1,20.0,10
+SYN058,Conventional,post,Probability,5,2,40.0,10
+SYN059,Conventional,pre,Algebra,5,3,60.0,13
+SYN059,Conventional,pre,Geometry,5,4,80.0,13
+SYN059,Conventional,pre,Number Theory,5,4,80.0,13
+SYN059,Conventional,pre,Probability,5,2,40.0,13
+SYN059,Conventional,post,Algebra,5,4,80.0,17
+SYN059,Conventional,post,Geometry,5,5,100.0,17
+SYN059,Conventional,post,Number Theory,5,5,100.0,17
+SYN059,Conventional,post,Probability,5,3,60.0,17
+SYN060,Conventional,pre,Algebra,5,5,100.0,13
+SYN060,Conventional,pre,Geometry,5,2,40.0,13
+SYN060,Conventional,pre,Number Theory,5,2,40.0,13
+SYN060,Conventional,pre,Probability,5,4,80.0,13
+SYN060,Conventional,post,Algebra,5,5,100.0,17
+SYN060,Conventional,post,Geometry,5,4,80.0,17
+SYN060,Conventional,post,Number Theory,5,5,100.0,17
+SYN060,Conventional,post,Probability,5,3,60.0,17

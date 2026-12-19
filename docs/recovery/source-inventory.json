@@ -1,0 +1,537 @@
+[
+  {
+    "path": ".env",
+    "bytes": 181,
+    "sha256": "7693559913ac6dbd32f31a0508fb1b13f427b5ffecb9753e1c645f7a74912692"
+  },
+  {
+    "path": ".env.example",
+    "bytes": 663,
+    "sha256": "43dbba77e74ee2e9a184929c3e0a80a9ea0b9a4a4fc00297d3c0b80f691fc569"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 471,
+    "sha256": "7ac79ce43b23a98a089d8dc3895fda455883042b0af4386d30f60f919847cd1c"
+  },
+  {
+    "path": "DEPLOYMENT.md",
+    "bytes": 7045,
+    "sha256": "c87ea7671f1af8c379d1706286b44c5bff0738409b7158eb20759f6446e27b16"
+  },
+  {
+    "path": "index.html",
+    "bytes": 397,
+    "sha256": "c3b4f9b570d50a6922ce74a9dfd748cce032f21afc46da16a6b80d01a7664f5f"
+  },
+  {
+    "path": "package-lock.json",
+    "bytes": 110275,
+    "sha256": "370c241faa318b3ff8f0e3e73b8d0b35b9524aa5a18a07f70de13d1da4f84731"
+  },
+  {
+    "path": "package.json",
+    "bytes": 731,
+    "sha256": "93c39b157aa402eea2fbaebd7ad42293eef2b8ae0ea8ac7bfd5fe2a6daac28a2"
+  },
+  {
+    "path": "postcss.config.js",
+    "bytes": 80,
+    "sha256": "190c877db466995bf1482f4a16abd06e04a89ede3119341e2a86ff96e1737b27"
+  },
+  {
+    "path": "README.md",
+    "bytes": 6792,
+    "sha256": "a3ffe378740b54af340f17c725f8b38410ce3228ba6ebd57f6827a0d9fd6b87b"
+  },
+  {
+    "path": "render.yaml",
+    "bytes": 2828,
+    "sha256": "0838c04e206f3cafeed61dec84153a00851b074952f4226e72444a66f3e54997"
+  },
+  {
+    "path": "tailwind.config.js",
+    "bytes": 1510,
+    "sha256": "8636d233be0dfc89a49f1ba54b55b0e5c41df5b21984ade0e5eedb0178b25c53"
+  },
+  {
+    "path": "tsconfig.json",
+    "bytes": 595,
+    "sha256": "1aa89198e417450dd78099b1d9fab98b03a9fc65e7d0801009dd9f9de03e1295"
+  },
+  {
+    "path": "vite.config.ts",
+    "bytes": 356,
+    "sha256": "84ea0717e9c3fea1528b59f37e6cd589bcc2762731c96a317eea38be55769e02"
+  },
+  {
+    "path": "backend/.env.example",
+    "bytes": 794,
+    "sha256": "25840aaaf574e22ba531082b6b65c33dc355fd25dae823dbe989c65ab2b3c92c"
+  },
+  {
+    "path": "backend/.gitignore",
+    "bytes": 62,
+    "sha256": "9efd8100a88dcce054d67fc91f2e8ec545caa229ebca1ddf993f4e3fa084576b"
+  },
+  {
+    "path": "backend/mathmind.db",
+    "bytes": 53248,
+    "sha256": "240b6972fb5f207d9b850d047ef7acc43ff00f6ae477aef1cdd0152d40c131d7"
+  },
+  {
+    "path": "backend/README.md",
+    "bytes": 3632,
+    "sha256": "e173dbbd502ffb43fae05d4571d6bb166b3c378d5c4e2d4586f1a5dba1b4ce2b"
+  },
+  {
+    "path": "backend/requirements.txt",
+    "bytes": 270,
+    "sha256": "b5d1e66ef82d0b00cacab2d24849c0d256e2de3b16badc32408dbfa35c1730eb"
+  },
+  {
+    "path": "public/favicon.svg",
+    "bytes": 223,
+    "sha256": "b27ef7f76a9d2f93d6ab343e1ab8a55cbc4e3c3fb9fb06c2df2a06211fa2b749"
+  },
+  {
+    "path": "research/.gitignore",
+    "bytes": 139,
+    "sha256": "0c5147bdb59f1852ec4bb7d1afbd29248753cbde981fe3956c3b7881744f3d74"
+  },
+  {
+    "path": "src/App.tsx",
+    "bytes": 907,
+    "sha256": "479f987644f70f956b9d654ba8543219a530ce9b6773d1d72836869ccf48384a"
+  },
+  {
+    "path": "src/index.css",
+    "bytes": 2394,
+    "sha256": "854838b2c11fbf6e5ec96b99f493ecd58c986ce0c1c15bd55ae7f57fa33a516d"
+  },
+  {
+    "path": "src/main.tsx",
+    "bytes": 434,
+    "sha256": "48f045e5e56955977474d6a8b2db50f49c9c55dbc3a0692acf811508cec84171"
+  },
+  {
+    "path": "src/vite-env.d.ts",
+    "bytes": 244,
+    "sha256": "876ce697cd7286e9740824e025c903cfe40bebf08fb07eeb650b72bcc214ac17"
+  },
+  {
+    "path": "src/config/env.ts",
+    "bytes": 1159,
+    "sha256": "bd2ae7feff5469e28e48914b938a274b6bf8cb38d334b5f1b2a3971605e0cf18"
+  },
+  {
+    "path": "src/config/topics.ts",
+    "bytes": 1633,
+    "sha256": "2755936ceeb9f292b9106f807146dc073380aeb3f9b5820e1ef97d471725488a"
+  },
+  {
+    "path": "src/context/StudentContext.tsx",
+    "bytes": 2522,
+    "sha256": "246d17178632596c818a0701f1850846bb331db38b112544f62fd6a4bc656ecf"
+  },
+  {
+    "path": "src/hooks/useAsync.ts",
+    "bytes": 1286,
+    "sha256": "407b11eb947b20099ae2599ace251d2432e8a250b61f273588334aa9f834c8fe"
+  },
+  {
+    "path": "src/lib/format.ts",
+    "bytes": 1187,
+    "sha256": "56c89336b99687c20a70f40c1f1691ac7381f35982dedf12c49d9776e74d9356"
+  },
+  {
+    "path": "src/pages/Diagnostic.tsx",
+    "bytes": 23039,
+    "sha256": "d69fff8139d876e95225d9b1c421e37b46709a95b0f4a076edaa16a538f017ee"
+  },
+  {
+    "path": "src/pages/Insights.tsx",
+    "bytes": 10793,
+    "sha256": "b15d064db6f970564b1d45577915cbd8285466a1847ba34c87446b85fee32077"
+  },
+  {
+    "path": "src/pages/Overview.tsx",
+    "bytes": 10863,
+    "sha256": "e6edd2239370c67fe56a4b8ff929d363092c1ba58b1732ff2f21c681d5b45527"
+  },
+  {
+    "path": "src/pages/Practice.tsx",
+    "bytes": 14181,
+    "sha256": "42d211c2c01275cb54719b57db3a2f7d652592475c322ca18a1526140f570f0f"
+  },
+  {
+    "path": "src/pages/Progress.tsx",
+    "bytes": 13036,
+    "sha256": "f663f2b173948a0b297452e3910518c1f0a10de1c7f9a09af90510932ce430e0"
+  },
+  {
+    "path": "src/pages/Research.tsx",
+    "bytes": 11572,
+    "sha256": "2d091cbcd03d4c1823486b91fffa0a45e38a4f0ca7136d7833addd959d4a8a59"
+  },
+  {
+    "path": "src/services/api.ts",
+    "bytes": 8975,
+    "sha256": "b03b8269276e4392eef29071966b35d465edf2d8cf8b925fee401c92cae52306"
+  },
+  {
+    "path": "src/services/mockData.ts",
+    "bytes": 16695,
+    "sha256": "06e385ee253dd147599337c0eadac55e21a33fad2c564a3e524c35bb5ab7cd50"
+  },
+  {
+    "path": "src/types/index.ts",
+    "bytes": 7615,
+    "sha256": "45f5bfdad72b3bcb7f35629251a605f2dcdd28d5e91b524acedd3ea988cc65b7"
+  },
+  {
+    "path": "src/components/charts/chart.ts",
+    "bytes": 1016,
+    "sha256": "151dbbc7a646a38906aa5b3b089b5ce9cfbfd870b29f09511ca24c61030c1cb1"
+  },
+  {
+    "path": "src/components/layout/Layout.tsx",
+    "bytes": 589,
+    "sha256": "a07ca7255f7aaef7536422e6166b9741e803b23acf72ea1a0695ce597d8724f0"
+  },
+  {
+    "path": "src/components/layout/navigation.ts",
+    "bytes": 1426,
+    "sha256": "f5d12412f852754d617f029e5e661e954fe79a787eabb71d65296d83c40a0af5"
+  },
+  {
+    "path": "src/components/layout/Sidebar.tsx",
+    "bytes": 2979,
+    "sha256": "de861d837b5aacbd9e9ab960b86598962b250904425de8f19ef5ca207b157267"
+  },
+  {
+    "path": "src/components/layout/Topbar.tsx",
+    "bytes": 6562,
+    "sha256": "cf2608720934147eb4638cb9f5b6d64f8457980435e73063fa32176fd841140e"
+  },
+  {
+    "path": "src/components/profile/ProfileDialog.tsx",
+    "bytes": 5817,
+    "sha256": "893a713cae006ed16e89d756091bf66dd20564d710b994a9ae848cda702e4be5"
+  },
+  {
+    "path": "src/components/ui/Badge.tsx",
+    "bytes": 1693,
+    "sha256": "69088700ac7fd370bac3281951c843df8bf9a97a7a59b00ffbd2fa4e707b148a"
+  },
+  {
+    "path": "src/components/ui/Button.tsx",
+    "bytes": 1318,
+    "sha256": "5d3028258dfcfa69c147bdada0561f2bdaaa0c6648372a7681a492035f57ecac"
+  },
+  {
+    "path": "src/components/ui/Card.tsx",
+    "bytes": 1337,
+    "sha256": "9b46283174a5fceaa61788dd17b66cfee2c00f83b6867eb221da6e728d8fbc84"
+  },
+  {
+    "path": "src/components/ui/DataBadge.tsx",
+    "bytes": 1459,
+    "sha256": "77a56ba98d4dd20bc66a87b2cf961af266bf5570a24e0b238d3e939022292f52"
+  },
+  {
+    "path": "src/components/ui/DemoBadge.tsx",
+    "bytes": 310,
+    "sha256": "b79f440b0f274fca9bc67b69d1ce06af753eba019ee96c0cdee6e65eb92d5054"
+  },
+  {
+    "path": "src/components/ui/InfoNote.tsx",
+    "bytes": 1467,
+    "sha256": "de4f5bb6c19b518100787396bc39f5ad30328b14a1bd36695854c5f891f06704"
+  },
+  {
+    "path": "src/components/ui/ProgressBar.tsx",
+    "bytes": 821,
+    "sha256": "5ddb2e6999e0448ed70dba9b16b059da70f40428ff957299630c89efddbef8cf"
+  },
+  {
+    "path": "src/components/ui/StatCard.tsx",
+    "bytes": 1298,
+    "sha256": "2fe6f732c4e83c3aef16bf8a5c6a732317c825ab617e9031bda808e7b6539231"
+  },
+  {
+    "path": "src/components/ui/States.tsx",
+    "bytes": 1597,
+    "sha256": "335eec959fc3c3d8b81d4a437189bb8ddb81ee1ef4841ec5bd287d5108c8a490"
+  },
+  {
+    "path": "research/analysis/analyze.py",
+    "bytes": 18809,
+    "sha256": "71f21ce0b7a00301932b13191f6800cd58d304b8bf4f4f5b770cf836a4366bf6"
+  },
+  {
+    "path": "research/analysis/analyze_study_v2.py",
+    "bytes": 14172,
+    "sha256": "0b5ffc3de8cdab23abe1bfa82bfc881fd3ab088fb4a13fa123c0a44ff43e010e"
+  },
+  {
+    "path": "research/analysis/make_sample_data.py",
+    "bytes": 2344,
+    "sha256": "ab2cd707ca5a9391a82b642933cb78722e9721c83103400fafb63cbc3fdf125a"
+  },
+  {
+    "path": "research/analysis/README.md",
+    "bytes": 3904,
+    "sha256": "541954db64bcb6a753a61af46b53dec8ff141bdbd8dd4082b4abc29b2c222c73"
+  },
+  {
+    "path": "research/analysis/requirements.txt",
+    "bytes": 169,
+    "sha256": "c417bccf76b7511454a45ae4da096130e989470a975ed3e6282835da11ea2805"
+  },
+  {
+    "path": "research/analysis/robustness.py",
+    "bytes": 5363,
+    "sha256": "e62ff4196847b00fdc3492959c652b2c8268a1f83fb22d0ec6cbb54207ff31eb"
+  },
+  {
+    "path": "research/analysis/simulate_study.py",
+    "bytes": 18728,
+    "sha256": "45be199d7a3f3480c994ee3cd8d21936763b3746c47603c21d98bc2d37d23f40"
+  },
+  {
+    "path": "research/synthetic_data/.gitkeep",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/synthetic_data/README.md",
+    "bytes": 1459,
+    "sha256": "0bee0f857c0266ebddccdfa494c08907d53f7da6377e39ea8d1f719ed7f29abf"
+  },
+  {
+    "path": "research/synthetic_data_v2/assessments.csv",
+    "bytes": 1815,
+    "sha256": "2424ffe8e426e2788566dffa6c3e42eedf14a0e465c519dc51209ca79f24621f"
+  },
+  {
+    "path": "research/synthetic_data_v2/assessment_scores.csv",
+    "bytes": 22092,
+    "sha256": "695b3f1adcc87a8c5f850da2d931ef2c56a955d0e065028a1f346dda9d1860b4"
+  },
+  {
+    "path": "research/synthetic_data_v2/participant_summary.csv",
+    "bytes": 2291,
+    "sha256": "9a2143a70d872ab7a775c86b3301945ee2c6b17f9091c439ee79d29c6ebbd28c"
+  },
+  {
+    "path": "research/synthetic_data_v2/practice_attempts.csv",
+    "bytes": 281216,
+    "sha256": "8e023fbe9e6342315bb02c44fbc1acc65a9f93e95efd71655694410d88d2bb53"
+  },
+  {
+    "path": "research/synthetic_data_v2/README_SYNTHETIC_DATA.md",
+    "bytes": 6367,
+    "sha256": "adcef928fdfe9fddd9dd5ee2fa9a93569764cffbb643c4d928a040fa8e61cb67"
+  },
+  {
+    "path": "research/synthetic_data_v2/students.csv",
+    "bytes": 6786,
+    "sha256": "9cccfc8e945ceba354e1ac6a603eabf7e6339d92e9d8c209102aa71acbc7f6a2"
+  },
+  {
+    "path": "research/analysis/outputs/.gitkeep",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "research/analysis/outputs_v2/ANALYSIS_REPORT.md",
+    "bytes": 9239,
+    "sha256": "15b67e567a62878a71b5045d0c0f5ef449a029a0cb51c9ae1066526c826aee95"
+  },
+  {
+    "path": "research/analysis/outputs_v2/VERIFICATION_REPORT.md",
+    "bytes": 6742,
+    "sha256": "74fd5e09877f60a13603956f2fa085d292b8ca948894df29c8318c7c061ef228"
+  },
+  {
+    "path": "research/analysis/outputs_v2/extended/validation.txt",
+    "bytes": 888,
+    "sha256": "6729b09e840aa532e484dfc6b488bfbe4b01225449ac72cdbec877a299304a1c"
+  },
+  {
+    "path": "research/analysis/outputs_v2/pipeline/REPORT.md",
+    "bytes": 4340,
+    "sha256": "8b0dc8ba33bfd7f8a0d2a8c7f97d2ef9a480d468eea0308b6273f98bff7eebc3"
+  },
+  {
+    "path": "research/analysis/outputs_v2/robustness/figE_sensitivity.png",
+    "bytes": 64298,
+    "sha256": "a71ddac975d307f38763275c177bbef68f1d2493788fd0b70ee720d208ad151d"
+  },
+  {
+    "path": "research/analysis/outputs_v2/robustness/robustness_per_run.csv",
+    "bytes": 238868,
+    "sha256": "21d460286f2365a94ef14ee84f04521493eb6d70975dced78f3f0bdfe621dfa8"
+  },
+  {
+    "path": "research/analysis/outputs_v2/robustness/robustness_summary.csv",
+    "bytes": 747,
+    "sha256": "764c3c8aa25ad28a1272bdccc9c0437c34ad207bcbaac38b6509b401d9fc10a9"
+  },
+  {
+    "path": "research/analysis/outputs_v2/pipeline/figures/fig1_pre_post_means.png",
+    "bytes": 21580,
+    "sha256": "d63ac2340273f2d32b2241bf4d16816cb18d11364d8555f4e01c4371c2766ff0"
+  },
+  {
+    "path": "research/analysis/outputs_v2/pipeline/figures/fig2_gain_distribution.png",
+    "bytes": 29910,
+    "sha256": "c1e3b92f54746bad74789f97d6d273b3d24966668b27190d0b4debcd62cbf47e"
+  },
+  {
+    "path": "research/analysis/outputs_v2/pipeline/figures/fig3_post_vs_pre.png",
+    "bytes": 47166,
+    "sha256": "7452a0865dbc2c88875b045926bb79634c3a3f6d61b25efd074177ba1f3494c8"
+  },
+  {
+    "path": "research/analysis/outputs_v2/pipeline/tables/ancova_primary.csv",
+    "bytes": 211,
+    "sha256": "2608cf45c72913f4424be9d35287953953b34b4425e12bd751cf965f9def0ec3"
+  },
+  {
+    "path": "research/analysis/outputs_v2/pipeline/tables/descriptives_by_group.csv",
+    "bytes": 207,
+    "sha256": "b7e139e2acec29a6ccb85c14a361526c00609b817d6a1708418b4db7f02bd7ca"
+  },
+  {
+    "path": "research/analysis/outputs_v2/pipeline/tables/gain_comparison_secondary.csv",
+    "bytes": 216,
+    "sha256": "76a6c3c379829ce459041b07461560253378cb5abd484c66e59bae2b90af0c2f"
+  },
+  {
+    "path": "research/analysis/outputs_v2/pipeline/tables/individual_improvement.csv",
+    "bytes": 2107,
+    "sha256": "40043dc9223ed44346b02621c4a089358b12861c53ea9d0243b76345c9359262"
+  },
+  {
+    "path": "research/analysis/outputs_v2/pipeline/tables/within_group_prepost.csv",
+    "bytes": 119,
+    "sha256": "171a382640665e33fb89827471a1c197d0f9925d9a58761d1ff8ec10511d6fe5"
+  },
+  {
+    "path": "research/analysis/outputs_v2/extended/figures/figA_topic_gain.png",
+    "bytes": 31359,
+    "sha256": "1239686d0daae653368b81c0e98dfa6a2a96e0e2a7b7acc5cd3ba397c360938b"
+  },
+  {
+    "path": "research/analysis/outputs_v2/extended/figures/figB_practice_allocation.png",
+    "bytes": 36231,
+    "sha256": "aee17992ae3c9ee61236ab3d60dc609dafee774c658d0d6ccd3d9ad87e973bc3"
+  },
+  {
+    "path": "research/analysis/outputs_v2/extended/figures/figC_difficulty_distribution.png",
+    "bytes": 24228,
+    "sha256": "201ad847a83578401a352352d75b420e3b33accbee9016712195c0bbdfbf06cd"
+  },
+  {
+    "path": "research/analysis/outputs_v2/extended/figures/figD_bkt_trajectory.png",
+    "bytes": 47994,
+    "sha256": "29c1b33082379e2d2cbc25c8088f6e1f366be09013fe0e6f2903bb80ffaa6da9"
+  },
+  {
+    "path": "research/analysis/outputs_v2/extended/tables/bkt_mastery_change.csv",
+    "bytes": 453,
+    "sha256": "ab4eadc4d95c2fa1564e92e74f16ba5b6d781135566e85bf74d99e06f1abe3b0"
+  },
+  {
+    "path": "research/analysis/outputs_v2/extended/tables/difficulty_distribution.csv",
+    "bytes": 75,
+    "sha256": "2cbf6f154bfabfafa5621cc6ea0621678d9994ffcad45af095b70de793e14cfe"
+  },
+  {
+    "path": "research/analysis/outputs_v2/extended/tables/practice_allocation.csv",
+    "bytes": 122,
+    "sha256": "5f67315d227b039faed123e5f1a1b8d1fe13344fdcd001cac3e5f137fb3c571e"
+  },
+  {
+    "path": "research/analysis/outputs_v2/extended/tables/topic_level_gain.csv",
+    "bytes": 424,
+    "sha256": "2e74137375de4497caffa60ea2aa62eeebec291bc00562843cbf5c3dd06c5ca8"
+  },
+  {
+    "path": "research/analysis/outputs_v2/extended/tables/weak_topic_targeting.csv",
+    "bytes": 101,
+    "sha256": "68832ae153fb15dea5bec10128fa49677878b94a23e439a1a508698e1946f08d"
+  },
+  {
+    "path": "backend/app/main.py",
+    "bytes": 5088,
+    "sha256": "0a1418fd2e90f65a5f1135d12b5a906b024cc8f99fd52b2d251c45cda8bba047"
+  },
+  {
+    "path": "backend/app/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "backend/data/questions.json",
+    "bytes": 32884,
+    "sha256": "d7c8cbf100c924f6ff141969616d68255ddaac4746431c909145c46bf018761d"
+  },
+  {
+    "path": "backend/scripts/mint_student_token.py",
+    "bytes": 987,
+    "sha256": "779015cf24a174865a1d27b00af1e2ad4e2239ec20736d3f73415730d6668f0b"
+  },
+  {
+    "path": "backend/tests/conftest.py",
+    "bytes": 543,
+    "sha256": "70bafcc764abdddbecf53c76ed170e2ec2e9e05e2b7d736617fc79dc108fd39a"
+  },
+  {
+    "path": "backend/tests/test_api.py",
+    "bytes": 5322,
+    "sha256": "ba097afa6ad275d517492752645a8bf43d0db387041e6cae7eefb698da0753a5"
+  },
+  {
+    "path": "backend/tests/test_auth.py",
+    "bytes": 2439,
+    "sha256": "d2628e1f5a10b38cc069f95f78c72c5ff6f7450d7247a6c09ceae121c6d4f23b"
+  },
+  {
+    "path": "backend/tests/test_bkt.py",
+    "bytes": 2470,
+    "sha256": "9d8c70783dbc677edf6f3a0bcc3eec5fa973ff96fccc2b8bbda7d07038b8ff2e"
+  },
+  {
+    "path": "backend/app/core/auth.py",
+    "bytes": 2161,
+    "sha256": "396230d73347aa6610af2aa6fc01ab022c36694dcf8a590473ec09d5308baaf6"
+  },
+  {
+    "path": "backend/app/core/config.py",
+    "bytes": 1317,
+    "sha256": "ee861ad060b9b2777f901ebd19c489cb2a0d2d900dea43fb5898391b4a66a192"
+  },
+  {
+    "path": "backend/app/db/database.py",
+    "bytes": 5071,
+    "sha256": "0e9b596f437ab2712d38a4a661660d95d58cda356b7cd78c57e7208b7472abdc"
+  },
+  {
+    "path": "backend/app/services/bkt.py",
+    "bytes": 1017,
+    "sha256": "d0b234fb97b4e1b355774b5a18f240cfdeda7fb7c810a8c614531f9e26d78a13"
+  },
+  {
+    "path": "backend/app/services/learning.py",
+    "bytes": 10868,
+    "sha256": "808ba7a2c8d13f8c70c676e5bd206de4d519bec9942146cc11fb357f20dc2b18"
+  },
+  {
+    "path": "backend/app/services/questions.py",
+    "bytes": 1242,
+    "sha256": "17cc4f374313b5abfc0d2917e79b2cdc73317909a41bcc59e27755ac827428fa"
+  }
+]

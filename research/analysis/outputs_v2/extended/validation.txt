@@ -1,0 +1,20 @@
+PASS: 60 students (got 60)
+PASS: 3600 practice attempts (got 3600)
+PASS: 480 assessment rows (got 480)
+PASS: 30 per group (got {'Conventional': 30, 'Adaptive': 30})
+PASS: unique student_ids
+PASS: unique attempt_ids
+PASS: no missing values in students
+PASS: no missing values in assessment_scores
+PASS: no missing values in practice_attempts
+PASS: no missing values in participant_summary
+PASS: topic correct in [0,5]
+PASS: pre/post totals in [0,20]
+PASS: attempt correctness in {0,1}
+PASS: 60 attempts per student
+PASS: BKT posterior column reproducible from prior+correct
+PASS: BKT post-transition column reproducible
+PASS: every topic's first BKT prior == P(L0)=0.25
+PASS: score_change == post - pre
+INFO: baseline pre-test — Adaptive 8.40±2.94 vs Conventional 8.97±3.07; Welch t=-0.73, p=0.468
+PASS: no significant baseline pre-test difference (comparable start)

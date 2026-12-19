@@ -1,0 +1,9 @@
+group,topic,start_bkt,final_bkt_mean,final_bkt_sd,n,bkt_change
+Adaptive,Algebra,0.25,0.945,0.075,30,0.695
+Adaptive,Geometry,0.25,0.881,0.193,30,0.631
+Adaptive,Number Theory,0.25,0.951,0.144,30,0.701
+Adaptive,Probability,0.25,0.872,0.176,30,0.622
+Conventional,Algebra,0.25,0.726,0.324,30,0.476
+Conventional,Geometry,0.25,0.678,0.332,30,0.428
+Conventional,Number Theory,0.25,0.779,0.299,30,0.529
+Conventional,Probability,0.25,0.704,0.34,30,0.454
