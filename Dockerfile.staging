@@ -5,6 +5,7 @@ RUN npm ci --no-audit --no-fund
 COPY index.html tsconfig.json vite.config.ts tailwind.config.js postcss.config.js ./
 COPY public ./public
 COPY src ./src
+COPY backend/data/lessons.json backend/data/official_sources.json ./backend/data/
 ENV VITE_USE_MOCK_DATA=false
 ENV VITE_DEFAULT_STUDENT_ID=staging_review
 RUN npm run build
@@ -19,4 +20,4 @@ COPY --from=frontend /app/dist /app/dist
 ENV MATHMIND_DATABASE_URL=sqlite:////tmp/mathmind-staging.db
 ENV MATHMIND_DEFAULT_STUDENT_ID=staging_review
 EXPOSE 10000
-CMD ["sh", "-c", "python -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]
+CMD ["sh", "-c", "exec python -m uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]
