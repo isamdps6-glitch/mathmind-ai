@@ -25,7 +25,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         className={cx(
           'fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-line bg-white',
           'transition-transform duration-200 lg:translate-x-0',
-          open ? 'translate-x-0' : '-translate-x-full',
+          open ? 'visible translate-x-0' : 'invisible -translate-x-full lg:visible',
         )}
       >
         <div className="flex h-16 items-center justify-between px-5">

@@ -14,7 +14,7 @@ from app.routes_tests import router as testing_router
 from pathlib import Path
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from app.services.learning import dashboard, ensure_student, insights, record_attempt, choose_question
+from app.services.learning import dashboard, ensure_student, insights, record_attempt
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -23,7 +23,7 @@ async def lifespan(app: FastAPI):
     ensure_student(DEFAULT_STUDENT_ID)
     yield
 
-app=FastAPI(title="MathMind AI API",version="1.0.0",description="Research-oriented adaptive mathematics learning backend. Initial BKT parameters are uncalibrated; research outputs remain empty until real study data exists.",lifespan=lifespan)
+app=FastAPI(title="MathMind AI API",version="2.0.0",description="Research-oriented adaptive mathematics learning backend. Initial BKT parameters are uncalibrated; research analytics use observed consented activity only.",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 app.include_router(testing_router)
 
@@ -37,7 +37,7 @@ class AttemptPayload(BaseModel):
 @app.get("/")
 def root():
     if DIST.is_dir(): return FileResponse(DIST/'index.html')
-    return {"name":"MathMind AI API","version":"1.0.0","docs":"/docs"}
+    return {"name":"MathMind AI API","version":"2.0.0","docs":"/docs"}
 
 @app.get("/api/health")
 def health():

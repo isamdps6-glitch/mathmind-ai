@@ -6,7 +6,7 @@ from uuid import uuid4
 from fastapi import HTTPException
 from app.db.database import connect, IS_POSTGRES
 from app.core.config import ROOT_DIR
-from app.services.questions import active_rows, public_question, row_to_question
+from app.services.questions import active_rows, public_question
 from app.services.learning import ensure_student, record_attempt_in_transaction, TOPICS
 
 FORMS=json.loads((ROOT_DIR/'data/research_forms.json').read_text(encoding='utf-8'))

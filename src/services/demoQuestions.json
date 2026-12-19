@@ -59,7 +59,7 @@
       "Evaluate:  y = 10 − 3 = 7."
     ],
     "expectedTimeSeconds": 45,
-    "subtopic": "linear-equations"
+    "subtopic": "linear-functions"
   },
   {
     "id": "c65_alg_003",
@@ -154,7 +154,7 @@
       "Total cost:  C = 25 + 15m."
     ],
     "expectedTimeSeconds": 75,
-    "subtopic": "right-triangles"
+    "subtopic": "linear-models"
   },
   {
     "id": "c65_alg_006",
@@ -312,7 +312,7 @@
       "Divide by 4:  a = 5."
     ],
     "expectedTimeSeconds": 70,
-    "subtopic": "linear-equations"
+    "subtopic": "linear-functions"
   },
   {
     "id": "c65_alg_011",
@@ -440,7 +440,7 @@
       "Then 6y = 6, y = 1, and x = y + 3 = 4."
     ],
     "expectedTimeSeconds": 120,
-    "subtopic": "linear-equations"
+    "subtopic": "linear-systems"
   },
   {
     "id": "c65_alg_015",
@@ -472,7 +472,7 @@
       "Divide by 0.20:  m = 140."
     ],
     "expectedTimeSeconds": 110,
-    "subtopic": "right-triangles"
+    "subtopic": "linear-models"
   },
   {
     "id": "c65_alg_016",
@@ -504,7 +504,7 @@
       "The greatest value is x = 10."
     ],
     "expectedTimeSeconds": 80,
-    "subtopic": "linear-equations"
+    "subtopic": "absolute-value"
   },
   {
     "id": "c65_adv_001",
@@ -535,7 +535,7 @@
       "Evaluate:  2 × 9 = 18."
     ],
     "expectedTimeSeconds": 50,
-    "subtopic": "quadratics"
+    "subtopic": "functions"
   },
   {
     "id": "c65_adv_002",
@@ -566,7 +566,7 @@
       "3 + 4 = 7, so the result is x⁷."
     ],
     "expectedTimeSeconds": 45,
-    "subtopic": "expressions"
+    "subtopic": "exponents"
   },
   {
     "id": "c65_adv_003",
@@ -597,7 +597,7 @@
       "Since 12 × 12 = 144, √144 = 12."
     ],
     "expectedTimeSeconds": 40,
-    "subtopic": "expressions"
+    "subtopic": "radicals"
   },
   {
     "id": "c65_adv_004",
@@ -783,7 +783,7 @@
       "Then apply g again:  g(4) = 3(4) − 2 = 10."
     ],
     "expectedTimeSeconds": 85,
-    "subtopic": "expressions"
+    "subtopic": "functions"
   },
   {
     "id": "c65_adv_010",
@@ -911,7 +911,7 @@
       "Subtract 2:  x² + 1/x² = 7."
     ],
     "expectedTimeSeconds": 130,
-    "subtopic": "quadratics"
+    "subtopic": "expressions"
   },
   {
     "id": "c65_adv_014",
@@ -943,7 +943,7 @@
       "So (2x²)³ = 8x⁶."
     ],
     "expectedTimeSeconds": 80,
-    "subtopic": "quadratics"
+    "subtopic": "exponents"
   },
   {
     "id": "c65_adv_015",
@@ -975,7 +975,7 @@
       "Therefore k = 8."
     ],
     "expectedTimeSeconds": 115,
-    "subtopic": "quadratics"
+    "subtopic": "expressions"
   },
   {
     "id": "c65_adv_016",
@@ -1006,7 +1006,7 @@
       "A difference of squares factors as (x − 3)(x + 3)."
     ],
     "expectedTimeSeconds": 55,
-    "subtopic": "quadratics"
+    "subtopic": "expressions"
   },
   {
     "id": "c65_data_001",
@@ -1225,7 +1225,7 @@
       "Multiply:  7 × 25 = 175 km."
     ],
     "expectedTimeSeconds": 70,
-    "subtopic": "similarity"
+    "subtopic": "units"
   },
   {
     "id": "c65_data_008",
@@ -1507,7 +1507,7 @@
       "The third value in sorted order is therefore 7, regardless of whether x is below or above 9."
     ],
     "expectedTimeSeconds": 110,
-    "subtopic": "linear-inequalities"
+    "subtopic": "statistics"
   },
   {
     "id": "c65_geo_001",
@@ -1601,7 +1601,7 @@
       "½ × 10 × 6 = 30."
     ],
     "expectedTimeSeconds": 50,
-    "subtopic": "angles"
+    "subtopic": "area"
   },
   {
     "id": "c65_geo_004",
@@ -1819,7 +1819,7 @@
       "3² = 9, so the ratio of areas is 9 : 1."
     ],
     "expectedTimeSeconds": 85,
-    "subtopic": "ratios-rates"
+    "subtopic": "similarity"
   },
   {
     "id": "c65_geo_011",
@@ -1913,7 +1913,7 @@
       "Therefore w = 6 cm."
     ],
     "expectedTimeSeconds": 90,
-    "subtopic": "angles"
+    "subtopic": "area"
   },
   {
     "id": "c65_geo_014",
@@ -2822,15 +2822,15 @@
       },
       {
         "id": "b",
-        "text": "5/4"
+        "text": "3/4"
       },
       {
         "id": "c",
-        "text": "-3/4"
+        "text": "1/5"
       },
       {
         "id": "d",
-        "text": "13/4"
+        "text": "1/3"
       }
     ],
     "correctOptionId": "a",
@@ -2850,7 +2850,7 @@
     "options": [
       {
         "id": "a",
-        "text": "16/15"
+        "text": "1/3"
       },
       {
         "id": "b",
@@ -2858,11 +2858,11 @@
       },
       {
         "id": "c",
-        "text": "-14/15"
+        "text": "1/9"
       },
       {
         "id": "d",
-        "text": "46/15"
+        "text": "14/15"
       }
     ],
     "correctOptionId": "b",
@@ -3266,11 +3266,11 @@
     "options": [
       {
         "id": "a",
-        "text": "7/4"
+        "text": "4/5"
       },
       {
         "id": "b",
-        "text": "-1/4"
+        "text": "4/3"
       },
       {
         "id": "c",
@@ -3278,7 +3278,7 @@
       },
       {
         "id": "d",
-        "text": "15/4"
+        "text": "3/5"
       }
     ],
     "correctOptionId": "c",
@@ -4102,15 +4102,15 @@
       },
       {
         "id": "b",
-        "text": "5/4"
+        "text": "3/4"
       },
       {
         "id": "c",
-        "text": "-3/4"
+        "text": "1/5"
       },
       {
         "id": "d",
-        "text": "13/4"
+        "text": "1/3"
       }
     ],
     "correctOptionId": "a",
@@ -4130,7 +4130,7 @@
     "options": [
       {
         "id": "a",
-        "text": "22/21"
+        "text": "2/7"
       },
       {
         "id": "b",
@@ -4138,11 +4138,11 @@
       },
       {
         "id": "c",
-        "text": "-20/21"
+        "text": "4/49"
       },
       {
         "id": "d",
-        "text": "64/21"
+        "text": "20/21"
       }
     ],
     "correctOptionId": "b",
@@ -4546,11 +4546,11 @@
     "options": [
       {
         "id": "a",
-        "text": "7/4"
+        "text": "4/5"
       },
       {
         "id": "b",
-        "text": "-1/4"
+        "text": "4/3"
       },
       {
         "id": "c",
@@ -4558,7 +4558,7 @@
       },
       {
         "id": "d",
-        "text": "15/4"
+        "text": "3/5"
       }
     ],
     "correctOptionId": "c",
@@ -5382,15 +5382,15 @@
       },
       {
         "id": "b",
-        "text": "5/4"
+        "text": "3/4"
       },
       {
         "id": "c",
-        "text": "-3/4"
+        "text": "1/5"
       },
       {
         "id": "d",
-        "text": "13/4"
+        "text": "1/3"
       }
     ],
     "correctOptionId": "a",
@@ -5410,7 +5410,7 @@
     "options": [
       {
         "id": "a",
-        "text": "29/28"
+        "text": "1/4"
       },
       {
         "id": "b",
@@ -5418,11 +5418,11 @@
       },
       {
         "id": "c",
-        "text": "-27/28"
+        "text": "1/16"
       },
       {
         "id": "d",
-        "text": "85/28"
+        "text": "27/28"
       }
     ],
     "correctOptionId": "b",
@@ -5826,11 +5826,11 @@
     "options": [
       {
         "id": "a",
-        "text": "7/4"
+        "text": "4/5"
       },
       {
         "id": "b",
-        "text": "-1/4"
+        "text": "4/3"
       },
       {
         "id": "c",
@@ -5838,7 +5838,7 @@
       },
       {
         "id": "d",
-        "text": "15/4"
+        "text": "3/5"
       }
     ],
     "correctOptionId": "c",
@@ -6210,7 +6210,7 @@
     "options": [
       {
         "id": "a",
-        "text": "37/36"
+        "text": "2/9"
       },
       {
         "id": "b",
@@ -6218,11 +6218,11 @@
       },
       {
         "id": "c",
-        "text": "-35/36"
+        "text": "4/81"
       },
       {
         "id": "d",
-        "text": "109/36"
+        "text": "35/36"
       }
     ],
     "correctOptionId": "b",
@@ -6466,11 +6466,11 @@
     "options": [
       {
         "id": "a",
-        "text": "7/4"
+        "text": "4/5"
       },
       {
         "id": "b",
-        "text": "-1/4"
+        "text": "4/3"
       },
       {
         "id": "c",
@@ -6478,7 +6478,7 @@
       },
       {
         "id": "d",
-        "text": "15/4"
+        "text": "3/5"
       }
     ],
     "correctOptionId": "c",
@@ -6850,7 +6850,7 @@
     "options": [
       {
         "id": "a",
-        "text": "46/45"
+        "text": "1/5"
       },
       {
         "id": "b",
@@ -6858,11 +6858,11 @@
       },
       {
         "id": "c",
-        "text": "-44/45"
+        "text": "1/25"
       },
       {
         "id": "d",
-        "text": "136/45"
+        "text": "44/45"
       }
     ],
     "correctOptionId": "b",
@@ -7106,11 +7106,11 @@
     "options": [
       {
         "id": "a",
-        "text": "7/4"
+        "text": "4/5"
       },
       {
         "id": "b",
-        "text": "-1/4"
+        "text": "4/3"
       },
       {
         "id": "c",
@@ -7118,7 +7118,7 @@
       },
       {
         "id": "d",
-        "text": "15/4"
+        "text": "3/5"
       }
     ],
     "correctOptionId": "c",

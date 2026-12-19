@@ -1,4 +1,8 @@
-# MathMind AI Backend v1
+# MathMind AI Backend v2
+
+See [v2 implementation and API notes](../docs/UPGRADE.md). The v1 historical
+architecture below is retained for context; v2 adds 265 active items, persistent
+test/practice sessions, per-skill mastery and consent-scoped research exports.
 
 Python/FastAPI backend designed to connect to the existing MathMind AI React frontend.
 
@@ -17,9 +21,9 @@ Python/FastAPI backend designed to connect to the existing MathMind AI React fro
 
 1. BKT parameters (`p_init`, `p_learn`, `p_guess`, `p_slip`) are initial illustrative defaults, not fitted or validated. They must be calibrated and evaluated using suitable labelled longitudinal data.
 2. Error labels are authored metadata for selected distractors, not predictions from a trained ML classifier. A trained classifier is a later milestone and requires an ethically collected, labelled dataset.
-3. The current frontend does not send practice-session start/end events, so `/api/sessions/{student_id}` honestly returns an empty list.
+3. The frontend now sends explicit practice/test session boundaries. `/api/sessions/{student_id}` returns recorded sessions and persisted result summaries.
 4. `/api/research` reports no participants and no results until an approved study is conducted and data is entered.
-5. The starter question bank is original demonstration content, not official SAT material or a validated assessment instrument.
+5. Question answers are mathematically checked. Difficulty labels and research forms are uncalibrated, and the material is not official SAT content.
 6. This version is a local development backend, not production-ready authentication or multi-user hosting.
 
 ## Setup on Windows (PowerShell)

@@ -59,6 +59,7 @@ def test_original_question_mathematics(q):
     answer=next(o['text'] for o in q['options'] if o['id']==q['correctOptionId'])
     assert answer==str(expected)+v['suffix']
     assert F(v['answer'])==expected
+    if q['subtopic']=='probability': assert all(0<=F(o['text'])<=1 for o in q['options'])
 
 def test_bank_integrity_and_reserved_forms(client):
     validate_bank(BANK)
@@ -80,12 +81,15 @@ def test_sat_routing_results_and_retry(client,correct_first,route):
     sid=student()
     a=client.post(f'/api/tests/{sid}',json={'mode':'sat'}).json()
     assert len(a['questions'])==22 and a['moduleCount']==2
+    from collections import Counter
+    assert Counter(q['topic'] for q in a['questions'])=={'algebra':8,'advanced-math':8,'data-analysis':3,'geometry-trig':3}
     assert all('correctOptionId' not in q and 'explanationSteps' not in q for q in a['questions'])
     seconds=(datetime.fromisoformat(a['deadline'])-datetime.fromisoformat(a['serverNow'])).total_seconds()
     assert 2090<seconds<=2100
     payload={'moduleIndex':0,'answers':{q['id']:key(q['id']) if correct_first else None for q in a['questions']}}
     b=client.post(f'/api/tests/{sid}/{a["id"]}/submit',json=payload).json()
     assert b['route']==route and b['moduleIndex']==1
+    assert sum(q['difficulty']=='hard' for q in b['questions']) >= 12 if correct_first else sum(q['difficulty']=='hard' for q in b['questions']) <= 6
     assert not {q['id'] for q in a['questions']}.intersection(q['id'] for q in b['questions'])
     assert client.post(f'/api/tests/{sid}/{a["id"]}/submit',json=payload).json()['moduleIndex']==1
     done=client.post(f'/api/tests/{sid}/{a["id"]}/submit',json={'moduleIndex':1}).json()
