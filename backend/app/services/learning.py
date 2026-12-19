@@ -1,5 +1,5 @@
 from datetime import datetime, timezone, date
-from app.db.database import connect
+from app.db.database import connect, IS_POSTGRES
 from app.services.bkt import update_mastery, PARAMS
 from app.services.questions import row_to_question
 from uuid import uuid4
@@ -40,6 +40,10 @@ def record_attempt(payload: dict):
 def record_attempt_in_transaction(db, payload: dict, update_bkt=True):
     """Called in the owning session transaction, so retries cannot double-count."""
     student_id=payload['studentId']
+    if IS_POSTGRES:
+        # Different sessions for one learner must apply BKT observations in a
+        # serial order, rather than both updating from the same old prior.
+        db.execute('SELECT id FROM students WHERE id=? FOR UPDATE',(student_id,)).fetchone()
     q=db.execute('SELECT * FROM questions WHERE id=?',(payload['questionId'],)).fetchone()
     if not q: raise ValueError('Unknown question id')
     selected=payload.get('selectedOptionId')
