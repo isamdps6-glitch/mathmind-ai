@@ -1,0 +1,9 @@
+scenario,n_seeds,mean_adj_diff_marks,adj_diff_sd,adj_diff_2.5pct,adj_diff_97.5pct,mean_gain_diff_marks,mean_cohens_d,pct_runs_p<0.05,median_p_value
+primary (adv=0.25),300,0.409,0.655,-0.846,1.634,0.428,0.137,12.0,0.3772
+zero advantage (null),300,0.003,0.643,-1.315,1.175,0.015,0.007,7.0,0.4899
+smaller advantage (0.12),300,0.143,0.64,-1.171,1.306,0.162,0.051,6.0,0.4712
+larger advantage (0.50),300,0.874,0.661,-0.47,2.014,0.895,0.288,31.0,0.1725
+much larger (0.75),300,1.321,0.635,0.049,2.418,1.341,0.434,56.3,0.0295
+lower initial mastery,300,0.517,0.615,-0.636,1.68,0.554,0.185,12.7,0.3582
+higher initial mastery,300,0.367,0.614,-0.861,1.514,0.396,0.129,9.7,0.3897
+wider initial spread,300,0.411,0.68,-1.019,1.685,0.439,0.14,11.7,0.4068

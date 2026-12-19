@@ -1,0 +1,2 @@
+method,mean_gain_adaptive,mean_gain_control,gain_diff,ci_low,ci_high,t_welch,p_value,cohens_d,d_ci_low,d_ci_high
+Welch t-test on raw gain (secondary),15.5,14.167,1.333,-6.845,9.511,0.326,0.74533,0.084,-0.422,0.591

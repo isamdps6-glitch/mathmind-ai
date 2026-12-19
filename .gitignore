@@ -17,6 +17,10 @@ dist-ssr
 !.vscode/extensions.json
 .idea
 .DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tsbuildinfo
 
 # Logs
 npm-debug.log*

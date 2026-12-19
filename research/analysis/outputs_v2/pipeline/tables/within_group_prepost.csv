@@ -1,0 +1,3 @@
+group,n,mean_gain,t_paired,p_value,cohens_dz
+adaptive,30,15.5,5.345,1e-05,0.976
+control,30,14.167,4.923,3e-05,0.899

@@ -1,0 +1,2304 @@
+[
+  {
+    "id": "alg_001",
+    "topic": "algebra",
+    "difficulty": "easy",
+    "prompt": "Solve for x:  3x + 5 = 20.",
+    "options": [
+      {
+        "id": "a",
+        "text": "x = 5"
+      },
+      {
+        "id": "b",
+        "text": "x = 7"
+      },
+      {
+        "id": "c",
+        "text": "x = 15"
+      },
+      {
+        "id": "d",
+        "text": "x = 25"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Subtract 5 from both sides:  3x = 15.",
+      "Divide both sides by 3:  x = 5."
+    ],
+    "expectedTimeSeconds": 50,
+    "distractorLabels": {
+      "b": "calculation",
+      "c": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "alg_002",
+    "topic": "algebra",
+    "difficulty": "easy",
+    "prompt": "If y = 2x − 3, what is the value of y when x = 5?",
+    "options": [
+      {
+        "id": "a",
+        "text": "7"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "13"
+      },
+      {
+        "id": "d",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Substitute x = 5:  y = 2(5) − 3.",
+      "Evaluate:  y = 10 − 3 = 7."
+    ],
+    "expectedTimeSeconds": 45,
+    "distractorLabels": {
+      "b": "conceptual",
+      "c": "calculation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "alg_003",
+    "topic": "algebra",
+    "difficulty": "easy",
+    "prompt": "Solve for x:  5x − 2 = 3x + 8.",
+    "options": [
+      {
+        "id": "a",
+        "text": "x = 5"
+      },
+      {
+        "id": "b",
+        "text": "x = 3"
+      },
+      {
+        "id": "c",
+        "text": "x = 10"
+      },
+      {
+        "id": "d",
+        "text": "x = 1.5"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Subtract 3x from both sides:  2x − 2 = 8.",
+      "Add 2 to both sides:  2x = 10.",
+      "Divide by 2:  x = 5."
+    ],
+    "expectedTimeSeconds": 60,
+    "distractorLabels": {
+      "b": "calculation",
+      "c": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "alg_004",
+    "topic": "algebra",
+    "difficulty": "medium",
+    "prompt": "If 2(x − 3) = 14, what is the value of x?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "10"
+      },
+      {
+        "id": "d",
+        "text": "17"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Divide both sides by 2:  x − 3 = 7.",
+      "Add 3 to both sides:  x = 10."
+    ],
+    "expectedTimeSeconds": 70,
+    "distractorLabels": {
+      "a": "conceptual",
+      "b": "calculation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "alg_005",
+    "topic": "algebra",
+    "difficulty": "medium",
+    "prompt": "A gym charges a $25 sign-up fee plus $15 per month. Which equation gives the total cost C, in dollars, for m months of membership?",
+    "options": [
+      {
+        "id": "a",
+        "text": "C = 15 + 25m"
+      },
+      {
+        "id": "b",
+        "text": "C = 25 + 15m"
+      },
+      {
+        "id": "c",
+        "text": "C = 40m"
+      },
+      {
+        "id": "d",
+        "text": "C = 25m + 15"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The $25 sign-up fee is charged once, so it is a constant.",
+      "The $15 monthly charge depends on the number of months, m.",
+      "Total cost:  C = 25 + 15m."
+    ],
+    "expectedTimeSeconds": 75,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "conceptual",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "alg_006",
+    "topic": "algebra",
+    "difficulty": "medium",
+    "prompt": "What is the solution to the system  x + y = 10  and  x − y = 4 ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "x = 7, y = 3"
+      },
+      {
+        "id": "b",
+        "text": "x = 3, y = 7"
+      },
+      {
+        "id": "c",
+        "text": "x = 6, y = 4"
+      },
+      {
+        "id": "d",
+        "text": "x = 5, y = 5"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Add the two equations:  2x = 14, so x = 7.",
+      "Substitute into x + y = 10:  7 + y = 10, so y = 3."
+    ],
+    "expectedTimeSeconds": 85,
+    "distractorLabels": {
+      "b": "misinterpretation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "alg_007",
+    "topic": "algebra",
+    "difficulty": "medium",
+    "prompt": "If 3x − 7 ≥ 11, what is the least integer value of x that satisfies the inequality?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "7"
+      },
+      {
+        "id": "d",
+        "text": "18"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Add 7 to both sides:  3x ≥ 18.",
+      "Divide by 3:  x ≥ 6.",
+      "The least integer satisfying x ≥ 6 is 6."
+    ],
+    "expectedTimeSeconds": 80,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "conceptual",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "alg_008",
+    "topic": "algebra",
+    "difficulty": "medium",
+    "prompt": "A line has slope 3 and passes through the point (0, −2). What is its equation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "y = 3x + 2"
+      },
+      {
+        "id": "b",
+        "text": "y = −2x + 3"
+      },
+      {
+        "id": "c",
+        "text": "y = 3x − 2"
+      },
+      {
+        "id": "d",
+        "text": "y = −3x − 2"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Slope-intercept form is y = mx + b.",
+      "The slope is m = 3 and the y-intercept is b = −2.",
+      "So the equation is y = 3x − 2."
+    ],
+    "expectedTimeSeconds": 75,
+    "distractorLabels": {
+      "a": "calculation",
+      "b": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "alg_009",
+    "topic": "algebra",
+    "difficulty": "medium",
+    "prompt": "When a number is increased by 40%, the result is 70. What is the original number?",
+    "options": [
+      {
+        "id": "a",
+        "text": "30"
+      },
+      {
+        "id": "b",
+        "text": "42"
+      },
+      {
+        "id": "c",
+        "text": "50"
+      },
+      {
+        "id": "d",
+        "text": "98"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Increasing by 40% means multiplying by 1.4:  1.4n = 70.",
+      "Divide both sides by 1.4:  n = 50."
+    ],
+    "expectedTimeSeconds": 85,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "b": "calculation",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "alg_010",
+    "topic": "algebra",
+    "difficulty": "medium",
+    "prompt": "If f(x) = 4x + 1 and f(a) = 21, what is the value of a?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "5"
+      },
+      {
+        "id": "c",
+        "text": "80"
+      },
+      {
+        "id": "d",
+        "text": "85"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Set the function equal to 21:  4a + 1 = 21.",
+      "Subtract 1:  4a = 20.",
+      "Divide by 4:  a = 5."
+    ],
+    "expectedTimeSeconds": 70,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "conceptual",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "alg_011",
+    "topic": "algebra",
+    "difficulty": "hard",
+    "prompt": "A line passes through the points (2, 3) and (6, 11). Which equation describes the line?",
+    "options": [
+      {
+        "id": "a",
+        "text": "y = 2x − 1"
+      },
+      {
+        "id": "b",
+        "text": "y = 2x + 1"
+      },
+      {
+        "id": "c",
+        "text": "y = x + 1"
+      },
+      {
+        "id": "d",
+        "text": "y = 3x − 3"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Slope = (11 − 3) / (6 − 2) = 8 / 4 = 2.",
+      "Use point-slope with (2, 3):  y − 3 = 2(x − 2).",
+      "Simplify:  y = 2x − 4 + 3 = 2x − 1."
+    ],
+    "expectedTimeSeconds": 110,
+    "distractorLabels": {
+      "b": "calculation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "alg_012",
+    "topic": "algebra",
+    "difficulty": "hard",
+    "prompt": "If 2(x − 4) = 3x + 1, what is the value of x?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−9"
+      },
+      {
+        "id": "b",
+        "text": "−7"
+      },
+      {
+        "id": "c",
+        "text": "7"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Expand the left side:  2x − 8 = 3x + 1.",
+      "Subtract 2x from both sides:  −8 = x + 1.",
+      "Subtract 1 from both sides:  x = −9."
+    ],
+    "expectedTimeSeconds": 100,
+    "distractorLabels": {
+      "b": "calculation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "alg_013",
+    "topic": "algebra",
+    "difficulty": "hard",
+    "prompt": "The sum of three consecutive integers is 72. What is the largest of the three integers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "23"
+      },
+      {
+        "id": "b",
+        "text": "24"
+      },
+      {
+        "id": "c",
+        "text": "25"
+      },
+      {
+        "id": "d",
+        "text": "26"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Let the integers be n, n + 1 and n + 2.",
+      "Their sum is 3n + 3 = 72, so 3n = 69 and n = 23.",
+      "The largest integer is n + 2 = 25."
+    ],
+    "expectedTimeSeconds": 105,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "b": "calculation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "alg_014",
+    "topic": "algebra",
+    "difficulty": "hard",
+    "prompt": "If 4x + 2y = 18 and x − y = 3, what is the value of x?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1"
+      },
+      {
+        "id": "b",
+        "text": "3"
+      },
+      {
+        "id": "c",
+        "text": "4"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "From x − y = 3, write x = y + 3.",
+      "Substitute:  4(y + 3) + 2y = 18, so 6y + 12 = 18.",
+      "Then 6y = 6, y = 1, and x = y + 3 = 4."
+    ],
+    "expectedTimeSeconds": 120,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "b": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "alg_015",
+    "topic": "algebra",
+    "difficulty": "hard",
+    "prompt": "A car rental costs $45 per day plus $0.20 per mile. For a one-day rental the total charge was $73. How many miles were driven?",
+    "options": [
+      {
+        "id": "a",
+        "text": "110"
+      },
+      {
+        "id": "b",
+        "text": "140"
+      },
+      {
+        "id": "c",
+        "text": "365"
+      },
+      {
+        "id": "d",
+        "text": "590"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Set up the equation:  45 + 0.20m = 73.",
+      "Subtract 45:  0.20m = 28.",
+      "Divide by 0.20:  m = 140."
+    ],
+    "expectedTimeSeconds": 110,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "misinterpretation",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "alg_016",
+    "topic": "algebra",
+    "difficulty": "medium",
+    "prompt": "If |x − 3| = 7, what is the greatest possible value of x?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "10"
+      },
+      {
+        "id": "d",
+        "text": "−4"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The equation gives x − 3 = 7 or x − 3 = −7.",
+      "So x = 10 or x = −4.",
+      "The greatest value is x = 10."
+    ],
+    "expectedTimeSeconds": 80,
+    "distractorLabels": {
+      "a": "calculation",
+      "b": "conceptual",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "adv_001",
+    "topic": "advanced-math",
+    "difficulty": "easy",
+    "prompt": "If f(x) = 2x², what is f(3)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12"
+      },
+      {
+        "id": "b",
+        "text": "18"
+      },
+      {
+        "id": "c",
+        "text": "36"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Substitute x = 3:  f(3) = 2(3²).",
+      "Evaluate:  2 × 9 = 18."
+    ],
+    "expectedTimeSeconds": 50,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "adv_002",
+    "topic": "advanced-math",
+    "difficulty": "easy",
+    "prompt": "Simplify:  (x³)(x⁴).",
+    "options": [
+      {
+        "id": "a",
+        "text": "x⁷"
+      },
+      {
+        "id": "b",
+        "text": "x¹²"
+      },
+      {
+        "id": "c",
+        "text": "x¹"
+      },
+      {
+        "id": "d",
+        "text": "2x⁷"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "When multiplying powers with the same base, add the exponents.",
+      "3 + 4 = 7, so the result is x⁷."
+    ],
+    "expectedTimeSeconds": 45,
+    "distractorLabels": {
+      "b": "conceptual",
+      "c": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "adv_003",
+    "topic": "advanced-math",
+    "difficulty": "easy",
+    "prompt": "What is the value of √144 ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12"
+      },
+      {
+        "id": "b",
+        "text": "14"
+      },
+      {
+        "id": "c",
+        "text": "72"
+      },
+      {
+        "id": "d",
+        "text": "24"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Find the number whose square is 144.",
+      "Since 12 × 12 = 144, √144 = 12."
+    ],
+    "expectedTimeSeconds": 40,
+    "distractorLabels": {
+      "b": "calculation",
+      "c": "conceptual",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "adv_004",
+    "topic": "advanced-math",
+    "difficulty": "medium",
+    "prompt": "What are the solutions to  x² − 5x + 6 = 0 ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "x = 1 and x = 6"
+      },
+      {
+        "id": "b",
+        "text": "x = 2 and x = 3"
+      },
+      {
+        "id": "c",
+        "text": "x = −2 and x = −3"
+      },
+      {
+        "id": "d",
+        "text": "x = −1 and x = 6"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Factor the quadratic:  (x − 2)(x − 3) = 0.",
+      "Set each factor to zero:  x = 2 or x = 3."
+    ],
+    "expectedTimeSeconds": 85,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "adv_005",
+    "topic": "advanced-math",
+    "difficulty": "medium",
+    "prompt": "The equation x² − 7x + 12 = 0 has which pair of solutions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "−3 and −4"
+      },
+      {
+        "id": "b",
+        "text": "3 and 4"
+      },
+      {
+        "id": "c",
+        "text": "2 and 6"
+      },
+      {
+        "id": "d",
+        "text": "−2 and −6"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Factor the quadratic:  (x − 3)(x − 4) = 0.",
+      "Set each factor to zero:  x = 3 or x = 4."
+    ],
+    "expectedTimeSeconds": 90,
+    "distractorLabels": {
+      "a": "conceptual",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "adv_006",
+    "topic": "advanced-math",
+    "difficulty": "medium",
+    "prompt": "The graph of y = (x − 3)² + 4 is a parabola. What are the coordinates of its vertex?",
+    "options": [
+      {
+        "id": "a",
+        "text": "(−3, 4)"
+      },
+      {
+        "id": "b",
+        "text": "(3, −4)"
+      },
+      {
+        "id": "c",
+        "text": "(3, 4)"
+      },
+      {
+        "id": "d",
+        "text": "(4, 3)"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Vertex form is y = (x − h)² + k with vertex (h, k).",
+      "Here h = 3 and k = 4, so the vertex is (3, 4)."
+    ],
+    "expectedTimeSeconds": 80,
+    "distractorLabels": {
+      "a": "conceptual",
+      "b": "conceptual",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "adv_007",
+    "topic": "advanced-math",
+    "difficulty": "medium",
+    "prompt": "Which expression is equivalent to (x + 4)(x − 2)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "x² + 2x − 8"
+      },
+      {
+        "id": "b",
+        "text": "x² − 8"
+      },
+      {
+        "id": "c",
+        "text": "x² + 6x − 8"
+      },
+      {
+        "id": "d",
+        "text": "x² + 2x + 8"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Expand:  x·x + x·(−2) + 4·x + 4·(−2).",
+      "Combine like terms:  x² + 2x − 8."
+    ],
+    "expectedTimeSeconds": 85,
+    "distractorLabels": {
+      "b": "conceptual",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "adv_008",
+    "topic": "advanced-math",
+    "difficulty": "medium",
+    "prompt": "Solve for x:  2ˣ = 32.",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "5"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "16"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Write 32 as a power of 2:  32 = 2⁵.",
+      "So 2ˣ = 2⁵, which gives x = 5."
+    ],
+    "expectedTimeSeconds": 75,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "calculation",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "adv_009",
+    "topic": "advanced-math",
+    "difficulty": "medium",
+    "prompt": "If g(x) = 3x − 2, what is g(g(2))?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "16"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "First evaluate the inner function:  g(2) = 3(2) − 2 = 4.",
+      "Then apply g again:  g(4) = 3(4) − 2 = 10."
+    ],
+    "expectedTimeSeconds": 85,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "calculation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "adv_010",
+    "topic": "advanced-math",
+    "difficulty": "hard",
+    "prompt": "If f(x) = 2ˣ, what is f(5) − f(3)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "16"
+      },
+      {
+        "id": "c",
+        "text": "24"
+      },
+      {
+        "id": "d",
+        "text": "32"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Evaluate f(5) = 2⁵ = 32.",
+      "Evaluate f(3) = 2³ = 8.",
+      "Subtract:  32 − 8 = 24."
+    ],
+    "expectedTimeSeconds": 90,
+    "distractorLabels": {
+      "a": "conceptual",
+      "b": "calculation",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "adv_011",
+    "topic": "advanced-math",
+    "difficulty": "hard",
+    "prompt": "A bacterial population starts at 500 and doubles every 3 years. What is the population after 9 years?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1,500"
+      },
+      {
+        "id": "b",
+        "text": "3,000"
+      },
+      {
+        "id": "c",
+        "text": "4,000"
+      },
+      {
+        "id": "d",
+        "text": "9,000"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "In 9 years the population doubles 9 ÷ 3 = 3 times.",
+      "Multiply by 2 three times:  500 × 2³ = 500 × 8.",
+      "The population is 4,000."
+    ],
+    "expectedTimeSeconds": 110,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "b": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "adv_012",
+    "topic": "advanced-math",
+    "difficulty": "hard",
+    "prompt": "For what positive value of b does x² + bx + 9 have exactly one real solution?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "9"
+      },
+      {
+        "id": "d",
+        "text": "18"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "A quadratic has one real solution when the discriminant is zero:  b² − 4ac = 0.",
+      "Here a = 1 and c = 9, so b² − 36 = 0.",
+      "Thus b² = 36 and the positive value is b = 6."
+    ],
+    "expectedTimeSeconds": 125,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "adv_013",
+    "topic": "advanced-math",
+    "difficulty": "hard",
+    "prompt": "If x + 1/x = 3, what is the value of x² + 1/x² ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "9"
+      },
+      {
+        "id": "d",
+        "text": "11"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Square both sides:  (x + 1/x)² = 3² = 9.",
+      "Expand:  x² + 2 + 1/x² = 9.",
+      "Subtract 2:  x² + 1/x² = 7."
+    ],
+    "expectedTimeSeconds": 130,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "misinterpretation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "adv_014",
+    "topic": "advanced-math",
+    "difficulty": "medium",
+    "prompt": "Which expression is equivalent to (2x²)³ ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "2x⁶"
+      },
+      {
+        "id": "b",
+        "text": "6x⁶"
+      },
+      {
+        "id": "c",
+        "text": "8x⁵"
+      },
+      {
+        "id": "d",
+        "text": "8x⁶"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Cube both factors:  2³ · (x²)³.",
+      "2³ = 8 and (x²)³ = x⁶.",
+      "So (2x²)³ = 8x⁶."
+    ],
+    "expectedTimeSeconds": 80,
+    "distractorLabels": {
+      "a": "conceptual",
+      "b": "calculation",
+      "c": "calculation"
+    }
+  },
+  {
+    "id": "adv_015",
+    "topic": "advanced-math",
+    "difficulty": "hard",
+    "prompt": "The trinomial x² + kx + 16 is a perfect square. What is the positive value of k?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "16"
+      },
+      {
+        "id": "d",
+        "text": "32"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "A perfect square has the form (x + a)² = x² + 2ax + a².",
+      "Here a² = 16, so a = 4, and the middle term is 2a = 8.",
+      "Therefore k = 8."
+    ],
+    "expectedTimeSeconds": 115,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "adv_016",
+    "topic": "advanced-math",
+    "difficulty": "easy",
+    "prompt": "Factor completely:  x² − 9.",
+    "options": [
+      {
+        "id": "a",
+        "text": "(x − 3)(x + 3)"
+      },
+      {
+        "id": "b",
+        "text": "(x − 3)²"
+      },
+      {
+        "id": "c",
+        "text": "(x − 9)(x + 1)"
+      },
+      {
+        "id": "d",
+        "text": "(x + 3)²"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Recognise a difference of squares:  x² − 9 = x² − 3².",
+      "A difference of squares factors as (x − 3)(x + 3)."
+    ],
+    "expectedTimeSeconds": 55,
+    "distractorLabels": {
+      "b": "conceptual",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "data_001",
+    "topic": "data-analysis",
+    "difficulty": "easy",
+    "prompt": "Find the mean of 4, 6, 8 and 10.",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "28"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Add the values:  4 + 6 + 8 + 10 = 28.",
+      "Divide by the number of values:  28 ÷ 4 = 7."
+    ],
+    "expectedTimeSeconds": 50,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "data_002",
+    "topic": "data-analysis",
+    "difficulty": "easy",
+    "prompt": "What is 1/4 expressed as a percent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "14%"
+      },
+      {
+        "id": "b",
+        "text": "25%"
+      },
+      {
+        "id": "c",
+        "text": "40%"
+      },
+      {
+        "id": "d",
+        "text": "4%"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Divide 1 by 4 to get 0.25.",
+      "Multiply by 100:  0.25 × 100 = 25%."
+    ],
+    "expectedTimeSeconds": 45,
+    "distractorLabels": {
+      "a": "conceptual",
+      "c": "misinterpretation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "data_003",
+    "topic": "data-analysis",
+    "difficulty": "easy",
+    "prompt": "The mean of 4, 8, 10 and 18 is:",
+    "options": [
+      {
+        "id": "a",
+        "text": "8"
+      },
+      {
+        "id": "b",
+        "text": "9"
+      },
+      {
+        "id": "c",
+        "text": "10"
+      },
+      {
+        "id": "d",
+        "text": "40"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Add the values:  4 + 8 + 10 + 18 = 40.",
+      "Divide by the count (4):  40 ÷ 4 = 10."
+    ],
+    "expectedTimeSeconds": 50,
+    "distractorLabels": {
+      "a": "calculation",
+      "b": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "data_004",
+    "topic": "data-analysis",
+    "difficulty": "medium",
+    "prompt": "A bag has 3 red and 5 blue counters. What is the probability of selecting a red counter at random?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3/5"
+      },
+      {
+        "id": "b",
+        "text": "3/8"
+      },
+      {
+        "id": "c",
+        "text": "5/8"
+      },
+      {
+        "id": "d",
+        "text": "1/3"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "There are 3 red counters out of 8 counters in total.",
+      "Probability = favourable outcomes ÷ total outcomes = 3/8."
+    ],
+    "expectedTimeSeconds": 70,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "misinterpretation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "data_005",
+    "topic": "data-analysis",
+    "difficulty": "medium",
+    "prompt": "A value increases from 40 to 50. What is the percentage increase?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10%"
+      },
+      {
+        "id": "b",
+        "text": "20%"
+      },
+      {
+        "id": "c",
+        "text": "25%"
+      },
+      {
+        "id": "d",
+        "text": "125%"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Find the increase:  50 − 40 = 10.",
+      "Divide by the original value:  10 ÷ 40 = 0.25.",
+      "Convert to a percentage:  25%."
+    ],
+    "expectedTimeSeconds": 75,
+    "distractorLabels": {
+      "a": "calculation",
+      "b": "calculation",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "data_006",
+    "topic": "data-analysis",
+    "difficulty": "medium",
+    "prompt": "A recipe uses 3 cups of flour for every 2 cups of sugar. For 12 cups of flour, how much sugar is needed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6 cups"
+      },
+      {
+        "id": "b",
+        "text": "8 cups"
+      },
+      {
+        "id": "c",
+        "text": "9 cups"
+      },
+      {
+        "id": "d",
+        "text": "18 cups"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Set up the ratio flour : sugar = 3 : 2.",
+      "12 cups of flour is 12 ÷ 3 = 4 times the base amount.",
+      "Multiply sugar accordingly:  2 × 4 = 8 cups."
+    ],
+    "expectedTimeSeconds": 85,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "data_007",
+    "topic": "data-analysis",
+    "difficulty": "medium",
+    "prompt": "On a map, a scale of 1 cm represents 25 km. How many kilometres does a distance of 7 cm represent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "32 km"
+      },
+      {
+        "id": "b",
+        "text": "150 km"
+      },
+      {
+        "id": "c",
+        "text": "175 km"
+      },
+      {
+        "id": "d",
+        "text": "250 km"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Each centimetre represents 25 km.",
+      "Multiply:  7 × 25 = 175 km."
+    ],
+    "expectedTimeSeconds": 70,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "b": "calculation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "data_008",
+    "topic": "data-analysis",
+    "difficulty": "medium",
+    "prompt": "20% of a number is 36. What is the number?",
+    "options": [
+      {
+        "id": "a",
+        "text": "7.2"
+      },
+      {
+        "id": "b",
+        "text": "56"
+      },
+      {
+        "id": "c",
+        "text": "72"
+      },
+      {
+        "id": "d",
+        "text": "180"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Write the relationship:  0.20 × n = 36.",
+      "Divide both sides by 0.20:  n = 36 ÷ 0.20 = 180."
+    ],
+    "expectedTimeSeconds": 75,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "b": "conceptual",
+      "c": "calculation"
+    }
+  },
+  {
+    "id": "data_009",
+    "topic": "data-analysis",
+    "difficulty": "medium",
+    "prompt": "A car travels 150 miles in 3 hours. What is its average speed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "45 mph"
+      },
+      {
+        "id": "b",
+        "text": "50 mph"
+      },
+      {
+        "id": "c",
+        "text": "55 mph"
+      },
+      {
+        "id": "d",
+        "text": "450 mph"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Average speed = distance ÷ time.",
+      "150 ÷ 3 = 50 miles per hour."
+    ],
+    "expectedTimeSeconds": 65,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "data_010",
+    "topic": "data-analysis",
+    "difficulty": "medium",
+    "prompt": "What is the mode of the data set 2, 4, 4, 4, 5, 5, 7, 9?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "5"
+      },
+      {
+        "id": "c",
+        "text": "4.5"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The mode is the value that appears most often.",
+      "The value 4 appears three times, more than any other value.",
+      "So the mode is 4."
+    ],
+    "expectedTimeSeconds": 60,
+    "distractorLabels": {
+      "b": "conceptual",
+      "c": "misinterpretation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "data_011",
+    "topic": "data-analysis",
+    "difficulty": "medium",
+    "prompt": "On a fair six-sided die, what is the probability of rolling a number greater than 4?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1/6"
+      },
+      {
+        "id": "b",
+        "text": "1/3"
+      },
+      {
+        "id": "c",
+        "text": "1/2"
+      },
+      {
+        "id": "d",
+        "text": "2/3"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Numbers greater than 4 are 5 and 6 — that is 2 outcomes.",
+      "Probability = 2 ÷ 6 = 1/3."
+    ],
+    "expectedTimeSeconds": 70,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "data_012",
+    "topic": "data-analysis",
+    "difficulty": "hard",
+    "prompt": "A bag has 5 red and 3 blue marbles. If one marble is drawn at random, what is the probability it is blue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3/8"
+      },
+      {
+        "id": "b",
+        "text": "3/5"
+      },
+      {
+        "id": "c",
+        "text": "5/8"
+      },
+      {
+        "id": "d",
+        "text": "1/3"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Total marbles = 5 + 3 = 8.",
+      "Favourable outcomes (blue) = 3.",
+      "Probability = 3/8."
+    ],
+    "expectedTimeSeconds": 75,
+    "distractorLabels": {
+      "b": "misinterpretation",
+      "c": "misinterpretation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "data_013",
+    "topic": "data-analysis",
+    "difficulty": "hard",
+    "prompt": "The ratio of boys to girls in a class is 3 : 5. If there are 15 boys, how many students are in the class in total?",
+    "options": [
+      {
+        "id": "a",
+        "text": "25"
+      },
+      {
+        "id": "b",
+        "text": "40"
+      },
+      {
+        "id": "c",
+        "text": "45"
+      },
+      {
+        "id": "d",
+        "text": "24"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The 3 parts for boys correspond to 15 boys, so 1 part = 5 students.",
+      "Girls are 5 parts:  5 × 5 = 25 girls.",
+      "Total = 15 + 25 = 40 students."
+    ],
+    "expectedTimeSeconds": 110,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "data_014",
+    "topic": "data-analysis",
+    "difficulty": "hard",
+    "prompt": "In a survey of 200 students, 60% prefer tea. Of those who prefer tea, 25% also like biscuits. How many students prefer tea and also like biscuits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "15"
+      },
+      {
+        "id": "b",
+        "text": "30"
+      },
+      {
+        "id": "c",
+        "text": "50"
+      },
+      {
+        "id": "d",
+        "text": "120"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Students who prefer tea:  200 × 0.60 = 120.",
+      "Of those, 25% like biscuits:  120 × 0.25 = 30."
+    ],
+    "expectedTimeSeconds": 115,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "misinterpretation",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "data_015",
+    "topic": "data-analysis",
+    "difficulty": "hard",
+    "prompt": "A jacket originally priced at $80 is discounted by 15%. An 8% sales tax is then applied to the sale price. What is the final amount paid?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$68.00"
+      },
+      {
+        "id": "b",
+        "text": "$73.44"
+      },
+      {
+        "id": "c",
+        "text": "$74.40"
+      },
+      {
+        "id": "d",
+        "text": "$86.40"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Apply the discount:  80 × (1 − 0.15) = 80 × 0.85 = 68.",
+      "Apply the 8% tax:  68 × 1.08 = 73.44."
+    ],
+    "expectedTimeSeconds": 120,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "calculation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "data_016",
+    "topic": "data-analysis",
+    "difficulty": "hard",
+    "prompt": "The median of the five numbers 2, 4, 7, 9 and x is 7, where x ≥ 7. Which statement must be true?",
+    "options": [
+      {
+        "id": "a",
+        "text": "x = 7"
+      },
+      {
+        "id": "b",
+        "text": "x ≥ 7"
+      },
+      {
+        "id": "c",
+        "text": "x > 9"
+      },
+      {
+        "id": "d",
+        "text": "x can be any real number"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "When x is at least 7, the ordered list is 2, 4, 7, 9, x and the middle value is 7.",
+      "So the condition x ≥ 7 is exactly what keeps the median at 7."
+    ],
+    "expectedTimeSeconds": 110,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "conceptual",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "geo_001",
+    "topic": "geometry-trig",
+    "difficulty": "easy",
+    "prompt": "A triangle has angles of 50° and 60°. What is the measure of the third angle?",
+    "options": [
+      {
+        "id": "a",
+        "text": "60°"
+      },
+      {
+        "id": "b",
+        "text": "70°"
+      },
+      {
+        "id": "c",
+        "text": "80°"
+      },
+      {
+        "id": "d",
+        "text": "90°"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The angles of a triangle sum to 180°.",
+      "180° − 50° − 60° = 70°."
+    ],
+    "expectedTimeSeconds": 50,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "geo_002",
+    "topic": "geometry-trig",
+    "difficulty": "easy",
+    "prompt": "A right triangle has legs of length 3 and 4. What is the length of the hypotenuse?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "7"
+      },
+      {
+        "id": "d",
+        "text": "12"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Apply the Pythagorean theorem:  c² = 3² + 4².",
+      "c² = 9 + 16 = 25.",
+      "c = √25 = 5."
+    ],
+    "expectedTimeSeconds": 55,
+    "distractorLabels": {
+      "b": "calculation",
+      "c": "misinterpretation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "geo_003",
+    "topic": "geometry-trig",
+    "difficulty": "easy",
+    "prompt": "What is the area of a triangle with base 10 and height 6?",
+    "options": [
+      {
+        "id": "a",
+        "text": "16"
+      },
+      {
+        "id": "b",
+        "text": "30"
+      },
+      {
+        "id": "c",
+        "text": "60"
+      },
+      {
+        "id": "d",
+        "text": "32"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Area of a triangle = ½ × base × height.",
+      "½ × 10 × 6 = 30."
+    ],
+    "expectedTimeSeconds": 50,
+    "distractorLabels": {
+      "a": "conceptual",
+      "c": "misinterpretation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "geo_004",
+    "topic": "geometry-trig",
+    "difficulty": "easy",
+    "prompt": "Two angles are supplementary. If one angle measures 110°, what is the measure of the other?",
+    "options": [
+      {
+        "id": "a",
+        "text": "70°"
+      },
+      {
+        "id": "b",
+        "text": "20°"
+      },
+      {
+        "id": "c",
+        "text": "90°"
+      },
+      {
+        "id": "d",
+        "text": "250°"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Supplementary angles sum to 180°.",
+      "180° − 110° = 70°."
+    ],
+    "expectedTimeSeconds": 45,
+    "distractorLabels": {
+      "b": "misinterpretation",
+      "c": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "geo_005",
+    "topic": "geometry-trig",
+    "difficulty": "medium",
+    "prompt": "A right triangle has an opposite side of length 6 and a hypotenuse of length 10. What is sin θ?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3/5"
+      },
+      {
+        "id": "b",
+        "text": "4/5"
+      },
+      {
+        "id": "c",
+        "text": "5/3"
+      },
+      {
+        "id": "d",
+        "text": "2/3"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Sine equals opposite ÷ hypotenuse.",
+      "sin θ = 6/10 = 3/5."
+    ],
+    "expectedTimeSeconds": 70,
+    "distractorLabels": {
+      "b": "misinterpretation",
+      "c": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "geo_006",
+    "topic": "geometry-trig",
+    "difficulty": "medium",
+    "prompt": "A circle has a radius of 4 cm. What is its area?",
+    "options": [
+      {
+        "id": "a",
+        "text": "8π cm²"
+      },
+      {
+        "id": "b",
+        "text": "16π cm²"
+      },
+      {
+        "id": "c",
+        "text": "4π cm²"
+      },
+      {
+        "id": "d",
+        "text": "32π cm²"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Use A = πr².",
+      "A = π(4²) = 16π cm²."
+    ],
+    "expectedTimeSeconds": 65,
+    "distractorLabels": {
+      "a": "conceptual",
+      "c": "calculation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "geo_007",
+    "topic": "geometry-trig",
+    "difficulty": "medium",
+    "prompt": "In a right triangle, if sin(θ) = 0.6 and θ is acute, what is cos(θ)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0.4"
+      },
+      {
+        "id": "b",
+        "text": "0.6"
+      },
+      {
+        "id": "c",
+        "text": "0.8"
+      },
+      {
+        "id": "d",
+        "text": "1.0"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Use the identity sin²θ + cos²θ = 1.",
+      "cos²θ = 1 − 0.36 = 0.64.",
+      "Since θ is acute, cos(θ) = √0.64 = 0.8."
+    ],
+    "expectedTimeSeconds": 95,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "b": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "geo_008",
+    "topic": "geometry-trig",
+    "difficulty": "medium",
+    "prompt": "What is the circumference of a circle with a diameter of 10?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5π"
+      },
+      {
+        "id": "b",
+        "text": "10π"
+      },
+      {
+        "id": "c",
+        "text": "20π"
+      },
+      {
+        "id": "d",
+        "text": "100π"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Circumference = π × diameter.",
+      "C = π × 10 = 10π."
+    ],
+    "expectedTimeSeconds": 65,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "geo_009",
+    "topic": "geometry-trig",
+    "difficulty": "medium",
+    "prompt": "What is the volume of a cube with edge length 4?",
+    "options": [
+      {
+        "id": "a",
+        "text": "12"
+      },
+      {
+        "id": "b",
+        "text": "16"
+      },
+      {
+        "id": "c",
+        "text": "48"
+      },
+      {
+        "id": "d",
+        "text": "64"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Volume of a cube = edge³.",
+      "4³ = 4 × 4 × 4 = 64."
+    ],
+    "expectedTimeSeconds": 60,
+    "distractorLabels": {
+      "a": "conceptual",
+      "b": "misinterpretation",
+      "c": "calculation"
+    }
+  },
+  {
+    "id": "geo_010",
+    "topic": "geometry-trig",
+    "difficulty": "medium",
+    "prompt": "Two triangles are similar with a scale factor of 3. What is the ratio of their areas?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3 : 1"
+      },
+      {
+        "id": "b",
+        "text": "6 : 1"
+      },
+      {
+        "id": "c",
+        "text": "9 : 1"
+      },
+      {
+        "id": "d",
+        "text": "27 : 1"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "For similar figures, the ratio of areas equals the square of the scale factor.",
+      "3² = 9, so the ratio of areas is 9 : 1."
+    ],
+    "expectedTimeSeconds": 85,
+    "distractorLabels": {
+      "a": "conceptual",
+      "b": "calculation",
+      "d": "misinterpretation"
+    }
+  },
+  {
+    "id": "geo_011",
+    "topic": "geometry-trig",
+    "difficulty": "medium",
+    "prompt": "What is the sum of the interior angles of a pentagon?",
+    "options": [
+      {
+        "id": "a",
+        "text": "360°"
+      },
+      {
+        "id": "b",
+        "text": "450°"
+      },
+      {
+        "id": "c",
+        "text": "540°"
+      },
+      {
+        "id": "d",
+        "text": "720°"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The sum of interior angles of an n-sided polygon is (n − 2) × 180°.",
+      "For a pentagon n = 5:  (5 − 2) × 180° = 540°."
+    ],
+    "expectedTimeSeconds": 80,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "b": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "geo_012",
+    "topic": "geometry-trig",
+    "difficulty": "medium",
+    "prompt": "What is the volume of a cylinder with radius 3 and height 5?",
+    "options": [
+      {
+        "id": "a",
+        "text": "15π"
+      },
+      {
+        "id": "b",
+        "text": "30π"
+      },
+      {
+        "id": "c",
+        "text": "45π"
+      },
+      {
+        "id": "d",
+        "text": "75π"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Volume of a cylinder = πr²h.",
+      "V = π(3²)(5) = π(9)(5) = 45π."
+    ],
+    "expectedTimeSeconds": 85,
+    "distractorLabels": {
+      "a": "conceptual",
+      "b": "calculation",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "geo_013",
+    "topic": "geometry-trig",
+    "difficulty": "hard",
+    "prompt": "A rectangle has a perimeter of 30 cm and a length of 9 cm. What is its width?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3 cm"
+      },
+      {
+        "id": "b",
+        "text": "6 cm"
+      },
+      {
+        "id": "c",
+        "text": "12 cm"
+      },
+      {
+        "id": "d",
+        "text": "21 cm"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Perimeter = 2(length + width).",
+      "30 = 2(9 + w), so 15 = 9 + w.",
+      "Therefore w = 6 cm."
+    ],
+    "expectedTimeSeconds": 90,
+    "distractorLabels": {
+      "a": "calculation",
+      "c": "misinterpretation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "geo_014",
+    "topic": "geometry-trig",
+    "difficulty": "hard",
+    "prompt": "A circle has a radius of 6. What is the area of a sector with a central angle of 60°?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6π"
+      },
+      {
+        "id": "b",
+        "text": "9π"
+      },
+      {
+        "id": "c",
+        "text": "12π"
+      },
+      {
+        "id": "d",
+        "text": "36π"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Area of the full circle = πr² = 36π.",
+      "A 60° sector is 60 ÷ 360 = 1/6 of the circle.",
+      "Sector area = 36π × 1/6 = 6π."
+    ],
+    "expectedTimeSeconds": 115,
+    "distractorLabels": {
+      "b": "calculation",
+      "c": "misinterpretation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "geo_015",
+    "topic": "geometry-trig",
+    "difficulty": "hard",
+    "prompt": "A 13-foot ladder leans against a wall with its base 5 feet from the wall. How high up the wall does the ladder reach?",
+    "options": [
+      {
+        "id": "a",
+        "text": "8 ft"
+      },
+      {
+        "id": "b",
+        "text": "12 ft"
+      },
+      {
+        "id": "c",
+        "text": "14 ft"
+      },
+      {
+        "id": "d",
+        "text": "18 ft"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The ladder, wall and ground form a right triangle with hypotenuse 13.",
+      "height² = 13² − 5² = 169 − 25 = 144.",
+      "height = √144 = 12 feet."
+    ],
+    "expectedTimeSeconds": 110,
+    "distractorLabels": {
+      "a": "misinterpretation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  },
+  {
+    "id": "geo_016",
+    "topic": "geometry-trig",
+    "difficulty": "hard",
+    "prompt": "In a right triangle, one acute angle is 30° and the hypotenuse is 12. What is the length of the side opposite the 30° angle?",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "6√3"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The side opposite an angle equals hypotenuse × sin(angle).",
+      "sin 30° = 0.5, so the opposite side = 12 × 0.5 = 6."
+    ],
+    "expectedTimeSeconds": 110,
+    "distractorLabels": {
+      "b": "misinterpretation",
+      "c": "conceptual",
+      "d": "calculation"
+    }
+  },
+  {
+    "id": "geo_017",
+    "topic": "geometry-trig",
+    "difficulty": "hard",
+    "prompt": "What is the distance from the origin to the point (3, 4) in the coordinate plane?",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "√7"
+      },
+      {
+        "id": "d",
+        "text": "12"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Use the distance formula:  d = √(x² + y²).",
+      "d = √(3² + 4²) = √(9 + 16) = √25 = 5."
+    ],
+    "expectedTimeSeconds": 100,
+    "distractorLabels": {
+      "b": "misinterpretation",
+      "c": "calculation",
+      "d": "conceptual"
+    }
+  }
+]

@@ -1,0 +1,2 @@
+method,adjusted_mean_diff_(adaptive_minus_control),ci_low,ci_high,t,p_value,baseline_coef_pre,model_r_squared,n
+ANCOVA: post ~ group + pre (baseline-adjusted),-0.442,-7.104,6.221,-0.133,0.89487,0.374,0.166,60
