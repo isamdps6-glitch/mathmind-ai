@@ -30,6 +30,20 @@ def save_settings(payload:Settings,student_id:str=Depends(require_student)):
     study.settings(student_id,payload.model_dump(mode='json'))
     return study.study_plan(student_id)
 
+class Introduction(Settings):
+    baselineScore: int | None=Field(default=None,ge=200,le=800)
+    priority: Literal['balanced','foundations','pacing']='balanced'
+    focusTopics: list[Literal['algebra','advanced-math','data-analysis','geometry-trig']]=Field(default_factory=list,max_length=4)
+    @model_validator(mode='after')
+    def unique_topics(self):
+        if len(set(self.focusTopics))!=len(self.focusTopics): raise ValueError('Choose each focus area once')
+        return self
+
+@router.put('/api/study/{student_id}/introduction')
+def introduction(payload:Introduction,student_id:str=Depends(require_student)):
+    study.save_introduction(student_id,payload.model_dump(mode='json'))
+    return study.study_plan(student_id)
+
 class OfficialScore(BaseModel):
     score: int=Field(ge=200,le=800)
     date: date

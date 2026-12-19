@@ -1,7 +1,7 @@
 name: Verify MathMind
 on:
   push:
-    branches: [codex/mathmind-upgrade, deploy/render-postgres, main]
+    branches: ['codex/**', deploy/render-postgres, main]
   pull_request:
 jobs:
   backend:

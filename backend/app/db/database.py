@@ -172,6 +172,9 @@ def init_db():
           goal_score INTEGER NOT NULL DEFAULT 700, minutes_per_day INTEGER NOT NULL DEFAULT 25,
           study_days_json TEXT NOT NULL DEFAULT '[0,2,4,6]'
         );
+        CREATE TABLE IF NOT EXISTS study_preferences (
+          student_id TEXT PRIMARY KEY REFERENCES students(id), detail_json TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS official_practice_scores (
           id TEXT PRIMARY KEY, student_id TEXT NOT NULL REFERENCES students(id),
           score INTEGER NOT NULL, taken_on TEXT NOT NULL, source TEXT NOT NULL

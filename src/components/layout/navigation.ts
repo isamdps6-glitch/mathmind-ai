@@ -16,17 +16,18 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { to: '/study', label: 'My study plan', icon: ClipboardCheck, description: 'Daily work, goals and availability' },
-  { to: '/review', label: 'Mistakes & bookmarks', icon: Brain, description: 'Spaced retries and saved questions' },
-  { to: '/lessons', label: 'Skill lessons', icon: Lightbulb, description: 'Concepts, examples and calculator strategies' },
-  { to: '/question-bank', label: 'Question bank & sources', icon: Microscope, description: 'Coverage and official framework alignment' },
-  { to: '/tests', label: 'Tests & SAT simulations', icon: ClipboardCheck, description: 'Varied tests, adaptive modules and answer review' },
   {
     to: '/',
     label: 'Overview',
     icon: LayoutDashboard,
     description: 'Your learning at a glance',
   },
+
+  { to: '/study', label: 'My study plan', icon: ClipboardCheck, description: 'Daily work, goals and availability' },
+  { to: '/review', label: 'Mistakes & bookmarks', icon: Brain, description: 'Spaced retries and saved questions' },
+  { to: '/lessons', label: 'Skill lessons', icon: Lightbulb, description: 'Concepts, examples and calculator strategies' },
+  { to: '/question-bank', label: 'Question bank & sources', icon: Microscope, description: 'Coverage and official framework alignment' },
+  { to: '/tests', label: 'Tests & simulations', icon: ClipboardCheck, description: 'Varied tests, adaptive modules and answer review' },
   {
     to: '/diagnostic',
     label: 'Diagnostic Assessment',

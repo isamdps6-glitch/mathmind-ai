@@ -30,7 +30,7 @@ export function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
             {titleForPath(pathname)}
           </h1>
           <p className="hidden text-xs text-charcoal-muted sm:block">
-            Welcome back, {firstName}
+            {student.name === 'MathMind Student' ? 'Make time for your next step' : `Welcome back, ${firstName}`}
           </p>
         </div>
       </div>

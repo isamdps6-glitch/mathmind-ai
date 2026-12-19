@@ -153,7 +153,8 @@ def build_result(db,row,state):
                          'selectedOptionId':r['selected_option_id'],'isCorrect':bool(r['is_correct']),
                          'timeSpentSeconds':r['time_spent_seconds'],'errorCategory':r['error_category']})
     total=len(rows); correct=sum(r['is_correct'] for r in rows)
-    recommendations=[{'subtopic':skill,'title':'Practise '+skill.replace('-',' '),
+    from app.services.study import skill_name
+    recommendations=[{'subtopic':skill,'title':'Practise '+skill_name(skill),
                       'reason':f'{v["correct"]} of {v["total"]} correct; work through explanations, then try five focused questions.'}
                      for skill,v in sorted(skills.items(),key=lambda x:x[1]['correct']/x[1]['total']) if v['correct']/v['total']<.8][:4]
     return {'totalQuestions':total,'answeredCount':sum(r['selected_option_id'] is not None for r in rows),

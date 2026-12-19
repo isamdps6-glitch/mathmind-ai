@@ -36,6 +36,15 @@ def verify(base, full=False, frontend=None):
         bank=json.loads((Path(__file__).resolve().parents[1]/'data/questions.json').read_text(encoding='utf-8'))
         keys={q['id']:q['correctOptionId'] for q in bank}
         sid='staging_qa_'+uuid4().hex[:12]
+        from datetime import date,timedelta
+        intro={'testDate':(date.today()+timedelta(days=45)).isoformat(),'goalScore':740,'baselineScore':580,
+               'minutesPerDay':30,'studyDays':[0,1,2,3,4,5,6],'priority':'pacing','focusTopics':['geometry-trig']}
+        call(f'/api/study/{sid}/introduction','PUT',intro)
+        plan=call(f'/api/study/{sid}')
+        assert plan['preferences']['completed'] and plan['preferences']['baselineScore']==580
+        assert plan['settings']['goalScore']==740
+        assert any('timed=1' in t['href'] and 'geometry-trig' in t['href'] for t in plan['days'][1]['tasks'])
+        checks.append('Overview setup persists goals, baseline, focus and schedule and changes generated study tasks')
         created=[]
         for perfect,route in [(True,'harder'),(False,'support')]:
             s=call(f'/api/tests/{sid}','POST',{'mode':'sat'})

@@ -2,6 +2,8 @@ import { config } from '@/config/env'
 import { request } from './api'
 export const studentPath = () => encodeURIComponent(config.defaultStudentId)
 export interface StudySettings { testDate: string | null; goalScore: number; minutesPerDay: number; studyDays: number[] }
+export interface StudyPreferences { completed: boolean; priority: 'balanced' | 'foundations' | 'pacing'; focusTopics: string[]; baselineScore: number | null }
+export const saveIntroduction = (settings: StudySettings, preferences: StudyPreferences) => request<StudyPlanData>(`/api/study/${studentPath()}/introduction`, { method:'PUT', body:JSON.stringify({...settings,...preferences}) })
 export interface StudyAnalytics {
   firstAttempts: { answered: number; accuracy: number | null; averageSeconds: number | null }
   retries: { answered: number; accuracy: number | null; averageSeconds: number | null }

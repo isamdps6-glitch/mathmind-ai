@@ -122,9 +122,29 @@ def progress_analytics(student):
             'officialScores':[{'score':r['score'],'date':r['taken_on'],'source':r['source'],'verification':'user-reported'} for r in scores],
             'scoreNotice':'Goals and user-entered official practice scores are shown as external anchors. Practice accuracy is not converted to a SAT score.'}
 
+def preferences(student):
+    with connect() as db: row=db.execute('SELECT detail_json FROM study_preferences WHERE student_id=?',(student,)).fetchone()
+    return json.loads(row['detail_json']) if row else {'completed':False,'priority':'balanced','focusTopics':[],'baselineScore':None}
+
+def save_introduction(student,payload):
+    ensure_student(student)
+    details={k:payload[k] for k in ('priority','focusTopics','baselineScore')}
+    details['completed']=True
+    with connect() as db:
+        db.execute('INSERT INTO study_settings VALUES (?,?,?,?,?) ON CONFLICT(student_id) DO UPDATE SET test_date=excluded.test_date,goal_score=excluded.goal_score,minutes_per_day=excluded.minutes_per_day,study_days_json=excluded.study_days_json',
+            (student,payload['testDate'],payload['goalScore'],payload['minutesPerDay'],json.dumps(payload['studyDays'])))
+        db.execute('INSERT INTO study_preferences VALUES (?,?) ON CONFLICT(student_id) DO UPDATE SET detail_json=excluded.detail_json',(student,json.dumps(details)))
+
+def skill_name(skill):
+    lessons=json.loads((ROOT_DIR/'data/lessons.json').read_text(encoding='utf-8'))
+    return next((l['title'] for l in lessons if l['id']==skill),skill.replace('-',' '))
+
 def study_plan(student):
     cfg=settings(student); estimates=skill_estimates(student); metrics=progress_analytics(student)
     weak=sorted(estimates,key=lambda m:(m['mastery'],m['observations']))
+    prefs=preferences(student)
+    if prefs['focusTopics']:
+        weak=sorted(weak,key=lambda m:m['topic'] not in prefs['focusTopics'])
     due=review_list(student,'due',limit=1)['total']; days=[]; today=date.today()
     cold=metrics['firstAttempts']['answered']<5
     for offset in range(14):
@@ -139,14 +159,17 @@ def study_plan(student):
             minutes=min(budget//2, min(due,5)*2)
             tasks.append({'kind':'review','title':'Review due mistakes','minutes':minutes,'href':'/review?filter=due'}); budget-=minutes
         if target and budget>=5:
-            tasks.append({'kind':'lesson','title':'Refresh '+target['subtopic'].replace('-',' '),'minutes':3,'href':'/lessons?skill='+target['subtopic']}); budget-=3
+            lesson_minutes=min(6,budget-2) if prefs['priority']=='foundations' else 3
+            tasks.append({'kind':'lesson','title':'Learn: '+skill_name(target['subtopic']),'minutes':lesson_minutes,'href':'/lessons?skill='+target['subtopic']}); budget-=lesson_minutes
         if target and budget>=2:
             count=max(1,budget*60//95)
-            tasks.append({'kind':'drill','title':f'Practise {count} questions in '+target['subtopic'].replace('-',' '),'minutes':budget,
-                          'href':f'/practice?topic={target["topic"]}&subtopic={target["subtopic"]}'})
+            pacing=prefs['priority']=='pacing' and budget>=8
+            href=(f'/tests?mode=topic&topic={target["topic"]}&subtopic={target["subtopic"]}&count={max(5,min(12,count))}&timed=1&seconds={budget*60}' if pacing else f'/practice?topic={target["topic"]}&subtopic={target["subtopic"]}')
+            tasks.append({'kind':'drill','title':('Timed practice: ' if pacing else f'Practise {count} '+('question: ' if count==1 else 'questions: '))+skill_name(target['subtopic']),'minutes':budget,
+                          'href':href})
         days.append({'date':day.isoformat(),'tasks':tasks,'plannedMinutes':sum(t['minutes'] for t in tasks)})
         if len(days)==7: break
-    return {'settings':cfg,'days':days,'dueReviews':due,'coldStart':cold,'analytics':metrics,
+    return {'settings':cfg,'preferences':prefs,'days':days,'dueReviews':due,'coldStart':cold,'analytics':metrics,
             'notice':'A flexible heuristic plan based on observed skill evidence and your available time; it is not a prediction of your SAT score.'}
 
 def calibration():

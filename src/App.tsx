@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { Layout } from '@/components/layout/Layout'
-import { Overview } from '@/pages/Overview'
+import { Overview } from '@/pages/WelcomeOverview'
 import { Diagnostic } from '@/pages/Diagnostic'
 import { Practice } from '@/pages/Practice'
 import { Progress } from '@/pages/Progress'
