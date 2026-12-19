@@ -39,8 +39,14 @@ import {
 } from '@/config/topics'
 import { formatDate, formatShortDate, pct } from '@/lib/format'
 import type { SessionMode } from '@/types'
+import { Link } from 'react-router-dom'
 
 const MODE_LABELS: Record<SessionMode, string> = {
+  sat: 'SAT simulation',
+  mixed: 'Mixed test',
+  topic: 'Topic test',
+  'research-pre': 'Research pre-test',
+  'research-post': 'Research post-test',
   diagnostic: 'Diagnostic',
   adaptive: 'Adaptive',
   conventional: 'Conventional',
@@ -285,7 +291,7 @@ export function Progress() {
                   <td className="py-3 pr-4 text-charcoal-light">{formatDate(s.startedAt)}</td>
                   <td className="py-3 pr-4">
                     <Badge tone={s.mode === 'diagnostic' ? 'accent' : 'neutral'}>
-                      {MODE_LABELS[s.mode]}
+                      {s.mode === 'adaptive' || isMockMode ? MODE_LABELS[s.mode] : <Link to={`/tests?session=${s.id}`} className="underline">{MODE_LABELS[s.mode]}</Link>}
                     </Badge>
                   </td>
                   <td className="py-3 pr-4 text-charcoal-light tnum">

@@ -36,6 +36,7 @@ import { useAsync } from '@/hooks/useAsync'
 import { getResearch, isMockMode } from '@/services/api'
 import { topicName } from '@/config/topics'
 import { pct } from '@/lib/format'
+import { ResearchTools } from '@/components/ResearchTools'
 
 const ADAPTIVE = '#7c3aed'
 const CONVENTIONAL = '#94a3b8'
@@ -52,6 +53,7 @@ export function Research() {
   if (!hasStudyData) {
     return (
       <div className="space-y-5">
+        <ResearchTools />
         <InfoNote
           icon={<Microscope className="h-4 w-4" />}
           title="Research dashboard"
@@ -98,6 +100,7 @@ export function Research() {
 
   return (
     <div className="space-y-5">
+      <ResearchTools />
       {/* Methodology note */}
       <InfoNote
         icon={<Microscope className="h-4 w-4" />}

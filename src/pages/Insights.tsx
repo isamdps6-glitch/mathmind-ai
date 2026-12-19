@@ -33,6 +33,7 @@ import { config } from '@/config/env'
 import { ERROR_CATEGORY_COLORS, TOPIC_COLORS, topicName } from '@/config/topics'
 import { deltaPts, pct } from '@/lib/format'
 import { ERROR_CATEGORY_LABELS, type ErrorCategory } from '@/types'
+import { SkillMastery } from '@/components/SkillMastery'
 
 export function Insights() {
   const navigate = useNavigate()
@@ -63,6 +64,7 @@ export function Insights() {
 
   return (
     <div className="space-y-5">
+      <SkillMastery />
       {/* Integration note */}
       <InfoNote
         tone="accent"

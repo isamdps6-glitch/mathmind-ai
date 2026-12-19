@@ -16,6 +16,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
+  { to: '/tests', label: 'Tests & SAT simulations', icon: ClipboardCheck, description: 'Varied tests, adaptive modules and answer review' },
   {
     to: '/',
     label: 'Overview',

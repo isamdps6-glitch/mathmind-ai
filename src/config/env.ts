@@ -17,7 +17,7 @@ export const config = {
    * the backend. Defaults to true when no API base URL is configured, or when
    * VITE_USE_MOCK_DATA is explicitly "true".
    */
-  useMockData: rawUseMock === 'true' || rawBaseUrl === '',
+  useMockData: rawUseMock === 'true' || (rawUseMock !== 'false' && rawBaseUrl === ''),
 
   defaultStudentId: import.meta.env.VITE_DEFAULT_STUDENT_ID?.trim() || 'stu_001',
 

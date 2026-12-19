@@ -7,6 +7,13 @@ from app.core.config import CORS_ORIGINS, DEFAULT_STUDENT_ID
 from app.core.auth import require_student, authorize_student
 from app.db.database import init_db, connect
 from app.services.questions import seed_questions
+from app.services.questions import active_rows
+from app.services.learning import session_history, record_attempt_in_transaction
+from app.services.testing import lock_session
+from app.routes_tests import router as testing_router
+from pathlib import Path
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from app.services.learning import dashboard, ensure_student, insights, record_attempt, choose_question
 
 @asynccontextmanager
@@ -14,29 +21,32 @@ async def lifespan(app: FastAPI):
     init_db()
     seed_questions()
     ensure_student(DEFAULT_STUDENT_ID)
-    with connect() as db:
-        db.execute("UPDATE students SET name=?, email=?, grade_level=? WHERE id=? AND name='MathMind Student'",
-                   ("Arham Aamir", "", "Grade 11", DEFAULT_STUDENT_ID))
     yield
 
 app=FastAPI(title="MathMind AI API",version="1.0.0",description="Research-oriented adaptive mathematics learning backend. Initial BKT parameters are uncalibrated; research outputs remain empty until real study data exists.",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
+app.include_router(testing_router)
 
 class AttemptPayload(BaseModel):
     studentId: str = Field(min_length=1,max_length=100)
     questionId: str = Field(min_length=1,max_length=100)
     selectedOptionId: str | None = None
     timeSpentSeconds: int = Field(ge=0,le=86400)
+    sessionId: str | None = Field(default=None,max_length=100)
 
 @app.get("/")
 def root():
+    if DIST.is_dir(): return FileResponse(DIST/'index.html')
     return {"name":"MathMind AI API","version":"1.0.0","docs":"/docs"}
 
 @app.get("/api/health")
 def health():
     from app.core.config import REQUIRE_AUTH
     from app.db.database import IS_POSTGRES
-    return {"status":"ok","service":"mathmind-ai-api","database":"postgres" if IS_POSTGRES else "sqlite",
+    with connect() as db:
+        db.execute('SELECT 1').fetchone()
+        count=len(active_rows(db))
+    return {"status":"ok","version":"2.0.0","questionCount":count,"service":"mathmind-ai-api","database":"postgres" if IS_POSTGRES else "sqlite",
             "studentAuth":"enforced" if REQUIRE_AUTH else "disabled_demo_mode",
             "models":{"bkt":"configured_defaults_unvalidated","error_classifier":"metadata_baseline_only","adaptive_selector":"bkt_mastery_heuristic"}}
 
@@ -45,27 +55,37 @@ def get_dashboard(student_id: str = Depends(require_student)):
     return dashboard(student_id)
 
 @app.get("/api/questions")
-def get_questions(count: int | None = Query(default=None,ge=1,le=100)):
+def get_questions(count: int | None = Query(default=None,ge=1,le=300)):
     with connect() as db:
-        rows=db.execute("SELECT * FROM questions ORDER BY CASE topic WHEN 'algebra' THEN 1 WHEN 'advanced-math' THEN 2 WHEN 'data-analysis' THEN 3 ELSE 4 END, difficulty").fetchall()
+        rows=active_rows(db)
     from app.services.questions import row_to_question
     questions=[row_to_question(r) for r in rows]
     return questions[:count] if count else questions
 
 @app.get("/api/next-question/{student_id}")
-def next_question(topic: str | None = None, exclude: str | None = None, student_id: str = Depends(require_student)):
+def next_question(topic: str | None = None, subtopic: str | None = None, exclude: str | None = None, student_id: str = Depends(require_student)):
     allowed={"algebra","advanced-math","data-analysis","geometry-trig"}
     if topic and topic not in allowed:
         raise HTTPException(422,"Unknown topic")
     try:
-        return choose_question(student_id,topic,[x for x in (exclude or "").split(",") if x])
-    except Exception as exc:
-        raise HTTPException(500,str(exc))
+        from app.services.learning import choose_skill_question
+        return choose_skill_question(student_id,topic,[x for x in (exclude or "").split(",") if x],subtopic)
+    except ValueError as exc:
+        raise HTTPException(404,str(exc))
 
 @app.post("/api/attempts")
 def create_attempt(payload: AttemptPayload, x_student_token: str | None = Header(default=None)):
     authorize_student(payload.studentId, x_student_token)
     try:
+        with connect() as db:
+            catalog=db.execute('SELECT research_only FROM question_catalog WHERE question_id=?',(payload.questionId,)).fetchone()
+            if catalog and catalog['research_only']: raise HTTPException(422,'Held-out items can only be submitted within a fixed research assessment')
+        if payload.sessionId:
+            with connect() as db:
+                row,state=lock_session(db,payload.sessionId,payload.studentId)
+                if state.get('kind')!='practice' or row['status']!='active': raise HTTPException(409,'Practice session is closed')
+                if payload.questionId not in {r['id'] for r in active_rows(db)}: raise HTTPException(422,'Question is not available for practice')
+                return record_attempt_in_transaction(db,payload.model_dump())
         return record_attempt(payload.model_dump())
     except ValueError as exc:
         raise HTTPException(404 if "Unknown question" in str(exc) else 422,str(exc))
@@ -77,9 +97,7 @@ def get_insights(student_id: str = Depends(require_student)):
 @app.get("/api/sessions/{student_id}")
 def get_sessions(student_id: str = Depends(require_student)):
     ensure_student(student_id)
-    # The current frontend does not submit session boundaries. Returning an
-    # empty list is more honest than inventing session groupings from attempts.
-    return []
+    return session_history(student_id)
 
 @app.get("/api/research")
 def get_research():
@@ -96,3 +114,16 @@ def sample_assessment():
             "totalQuestions":0,"correctCount":0,"accuracy":0,"totalTimeSeconds":0,"topicPerformance":[],
             "strengths":[],"weaknesses":[],"errorBreakdown":{"conceptual":0,"calculation":0,"misinterpretation":0,"time-pressure":0},
             "dataStatus":"No diagnostic assessment has been submitted to the backend yet."}
+
+# Optional single-service staging: an existing dist build is served on the API
+# origin. Separate Render frontend/API services continue to work unchanged.
+DIST=Path(__file__).resolve().parents[2]/'dist'
+if DIST.is_dir():
+    app.mount('/assets',StaticFiles(directory=DIST/'assets'),name='assets')
+    @app.get('/{path:path}',include_in_schema=False)
+    def spa(path:str):
+        if path.startswith('api/') or path in {'api','docs','openapi.json'}:
+            raise HTTPException(404,'Not found')
+        candidate=(DIST/path).resolve()
+        if candidate.is_relative_to(DIST.resolve()) and candidate.is_file(): return FileResponse(candidate)
+        return FileResponse(DIST/'index.html')
