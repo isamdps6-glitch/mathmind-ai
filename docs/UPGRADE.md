@@ -76,6 +76,10 @@ contains review activity only; it never connects to the production PostgreSQL
 database. The normal production frontend remains a Render Static Site and API
 a Python service using the existing PostgreSQL connection.
 
+The frontend build emits index entry files for every client route. This supports
+direct URL reloads even when an existing manually configured Render static site
+has not applied the Blueprint's SPA rewrite.
+
 Production participant authentication retains its existing setting. Before real
 participant collection, enable the existing per-student authentication gate and
 distribute individual tokens. Do not put a research administrator token in any
