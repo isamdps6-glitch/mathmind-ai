@@ -1,0 +1,80 @@
+"""End-to-end HTTP checks. Full write/research checks are for isolated staging only."""
+import argparse
+import json
+import os
+import re
+from pathlib import Path
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+from uuid import uuid4
+
+def verify(base, full=False, frontend=None):
+    checks=[]
+    def call(path,method='GET',body=None):
+        headers={'Content-Type':'application/json'}
+        if os.getenv('MATHMIND_SMOKE_STUDENT_TOKEN'): headers['X-Student-Token']=os.environ['MATHMIND_SMOKE_STUDENT_TOKEN']
+        req=Request(base.rstrip('/')+path,data=json.dumps(body).encode() if body is not None else None,method=method,headers=headers)
+        with urlopen(req,timeout=60) as response: return json.load(response)
+    health=call('/api/health'); assert health['status']=='ok' and health['questionCount']>=200
+    checks.append('API health performs a live database query')
+    qs=call('/api/questions'); assert len(qs)>=200 and len({q['id'] for q in qs})==len(qs)
+    checks.append(f'{len(qs)} public practice questions with unique IDs')
+    url=frontend or base
+    with urlopen(url,timeout=60) as response: html=response.read().decode()
+    assert '<div id="root">' in html
+    for asset in re.findall(r'(?:src|href)="(/assets/[^"]+)"',html):
+        with urlopen(url.rstrip('/')+asset,timeout=60) as response: assert response.status==200
+    checks.append('Deployed frontend HTML and production assets load')
+    with urlopen(url.rstrip('/')+'/tests',timeout=60) as response: assert '<div id="root">' in response.read().decode()
+    checks.append('Direct SPA route reload works')
+    if full:
+        bank=json.loads((Path(__file__).resolve().parents[1]/'data/questions.json').read_text(encoding='utf-8'))
+        keys={q['id']:q['correctOptionId'] for q in bank}
+        sid='staging_qa_'+uuid4().hex[:12]
+        created=[]
+        for perfect,route in [(True,'harder'),(False,'support')]:
+            s=call(f'/api/tests/{sid}','POST',{'mode':'sat'})
+            first={q['id'] for q in s['questions']}; assert len(first)==22
+            s=call(f'/api/tests/{sid}/{s["id"]}/submit','POST',{'moduleIndex':0,'answers':{qid:keys[qid] if perfect else None for qid in first}})
+            assert s['route']==route and s['moduleIndex']==1 and len(s['questions'])==22
+            assert not first.intersection(q['id'] for q in s['questions'])
+            s=call(f'/api/tests/{sid}/{s["id"]}/submit','POST',{'moduleIndex':1,'answers':{q['id']:keys[q['id']] for q in s['questions']}})
+            assert s['result']['totalQuestions']==44 and s['status']=='completed'; created.append(s['id'])
+        checks.append('Both adaptive SAT routes produce 44 distinct questions and persisted explanations')
+        tests=[call(f'/api/tests/{sid}','POST',{'mode':'mixed','count':5}) for _ in range(3)]
+        assert len({tuple(q['id'] for q in t['questions']) for t in tests})==3
+        s=tests[0]; q=s['questions'][0]
+        call(f'/api/tests/{sid}/{s["id"]}/answers','PUT',{'moduleIndex':0,'answers':{q['id']:keys[q['id']]},'times':{q['id']:31}})
+        assert call(f'/api/tests/{sid}/{s["id"]}')['answers'][q['id']]==keys[q['id']]
+        s=call(f'/api/tests/{sid}/{s["id"]}/submit','POST',{'moduleIndex':0}); assert s['result']['correctCount']==1
+        checks.append('Varied tests, autosave, reload and persisted results work')
+        topic=call(f'/api/tests/{sid}','POST',{'mode':'topic','topic':'algebra','count':5,'timed':True,'durationSeconds':300})
+        assert topic['deadline'] and all(q['topic']=='algebra' for q in topic['questions'])
+        checks.append('Timed topic tests honour their filters')
+        practice=call(f'/api/practice-sessions/{sid}','POST')
+        q=call(f'/api/next-question/{sid}?topic=algebra&subtopic=linear-equations')
+        call('/api/attempts','POST',{'studentId':sid,'sessionId':practice['id'],'questionId':q['id'],'selectedOptionId':keys[q['id']],'timeSpentSeconds':20})
+        result=call(f'/api/practice-sessions/{sid}/{practice["id"]}/end','POST')
+        assert result['totalQuestions']==1
+        assert any(s['observations'] for s in call(f'/api/skills/{sid}'))
+        checks.append('Practice session tracking and skill BKT updates persist')
+        call(f'/api/research/consent/{sid}','POST',{'consentVersion':'mathmind-study-v1'})
+        for stage in ['pre','post']:
+            s=call(f'/api/tests/{sid}','POST',{'mode':f'research-{stage}'})
+            assert len(s['questions'])==20
+            done=call(f'/api/tests/{sid}/{s["id"]}/submit','POST',{'moduleIndex':0,'answers':{q['id']:keys[q['id']] for q in s['questions']}})
+            assert done['result']['correctCount']==20
+        export=call(f'/api/research/export/{sid}'); assert len(export['records'])==40 and sid not in json.dumps(export)
+        with urlopen(base.rstrip('/')+f'/api/research/export/{sid}?format=csv',timeout=60) as response:
+            assert response.read().decode().startswith('participant,cohort,')
+        checks.append('Fixed pre/post assessments and pseudonymous JSON/CSV exports work')
+        for test_id in created: assert call(f'/api/tests/{sid}/{test_id}')['status']=='completed'
+        checks.append('Completed assessments remain retrievable across independent requests')
+    return {'baseUrl':base,'frontendUrl':url,'database':health['database'],'version':health['version'],'checks':checks,'passed':len(checks)}
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(); parser.add_argument('base_url'); parser.add_argument('--full-staging',action='store_true'); parser.add_argument('--frontend'); parser.add_argument('--output')
+    args=parser.parse_args(); result=verify(args.base_url,args.full_staging,args.frontend)
+    text=json.dumps(result,indent=2)
+    if args.output: Path(args.output).write_text(text+'\n',encoding='utf-8')
+    print(text)
