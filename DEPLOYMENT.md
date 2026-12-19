@@ -8,10 +8,9 @@ This repo is configured for Render with a Blueprint (`render.yaml`):
   the default locally (no code changes needed to switch — it is driven by the
   `MATHMIND_DATABASE_URL` / `DATABASE_URL` env var).
 
-> I (the assistant) cannot perform the Render dashboard steps for you — they
-> require your Render account, billing confirmation and database provisioning.
-> Everything else (code, config, blueprint, security gate, tests) is done. The
-> steps below are the exact actions for you to take.
+> Existing production services must be updated in place. Preserve the PostgreSQL
+> database, all existing environment values and student records. The isolated
+> staging deployment uses `Dockerfile.staging`; see [v2 deployment notes](docs/UPGRADE.md).
 
 ---
 
@@ -58,18 +57,14 @@ is required.
 
 ## 1B. Fix an EXISTING blueprint that shows `mathmind_ai_full/backend`
 
-If you already created the blueprint/services with the bad root directory, do
-**one** of these:
+Correct the existing services in place under Settings → Root Directory:
 
-- **Recommended — recreate cleanly:** delete the existing Blueprint and its
-  three services (Settings → Delete), then follow §1A leaving Root Directory
-  blank. This clears the stored override for good.
-- **Or edit in place:** for each service, Settings → **Root Directory**:
-  - `mathmind-api` → set to `backend` (exactly; no `mathmind_ai_full` prefix)
-  - `mathmind-web` → clear it (blank)
-  Then **Manual Deploy → Clear build cache & deploy**. If a blueprint re-sync
-  keeps re-adding the prefix, the override is stored at the Blueprint level —
-  use the recreate option above.
+- `mathmind-api`: `backend` (no `mathmind_ai_full` prefix).
+- Frontend static site: blank (repository root).
+
+Redeploy after correcting the paths. If a Blueprint sync restores a bad override,
+correct the Blueprint setting as well. Do not delete/recreate the PostgreSQL
+database or reset student records to fix a build-directory issue.
 
 ---
 

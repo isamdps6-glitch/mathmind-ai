@@ -51,7 +51,8 @@ export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
     const changed = active.current && next.moduleIndex !== active.current.moduleIndex
     setSession(next); setAnswers(next.answers); times.current = next.times
     offset.current = Date.parse(next.serverNow) - Date.now()
-    setCurrent(0); setFlags({}); setConfirm(false)
+    setCurrent(0); setConfirm(false)
+    try { setFlags(JSON.parse(localStorage.getItem(`mathmind.flags.${next.id}.${next.moduleIndex}`) || '{}')) } catch { setFlags({}) }
     if (changed) setModuleNotice(true)
     localStorage.setItem(STORAGE, next.id)
     setRemaining(next.deadline ? Math.max(0, Math.ceil((Date.parse(next.deadline) - Date.parse(next.serverNow)) / 1000)) : null)
@@ -168,7 +169,7 @@ export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
       className={cx('relative h-10 w-10 rounded-lg border text-sm', i === current ? 'border-accent-600 bg-accent-600 text-white' : answers[item.id] ? 'border-accent-200 bg-accent-50' : 'border-line bg-white')}>
       {i + 1}{flags[item.id] && <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-amber-500" />}</button>)}</div>
     <Card className="p-5 sm:p-8"><div className="mb-6 flex flex-wrap items-center justify-between gap-3"><div className="flex gap-2"><TopicBadge topic={q.topic} /><DifficultyBadge difficulty={q.difficulty} /></div>
-      <button className="flex min-h-10 items-center gap-2 text-xs" aria-pressed={!!flags[q.id]} onClick={() => setFlags({ ...flags, [q.id]: !flags[q.id] })}><Flag className={cx('h-4 w-4', flags[q.id] && 'fill-amber-400 text-amber-600')} /> {flags[q.id] ? 'Flagged for review' : 'Mark for review'}</button></div>
+      <button className="flex min-h-10 items-center gap-2 text-xs" aria-pressed={!!flags[q.id]} onClick={() => { const next = { ...flags, [q.id]: !flags[q.id] }; setFlags(next); localStorage.setItem(`mathmind.flags.${session.id}.${session.moduleIndex}`, JSON.stringify(next)) }}><Flag className={cx('h-4 w-4', flags[q.id] && 'fill-amber-400 text-amber-600')} /> {flags[q.id] ? 'Flagged for review' : 'Mark for review'}</button></div>
       <p className="text-lg font-medium leading-loose"><MathText>{q.prompt}</MathText></p>
       <fieldset className="mt-6 space-y-3"><legend className="sr-only">Choose an answer</legend>{q.options.map((o) => <label key={o.id} className={cx('flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition', answers[q.id] === o.id ? 'border-accent-500 bg-accent-50 ring-1 ring-accent-200' : 'border-line hover:bg-ink-50')}>
         <input type="radio" name={q.id} value={o.id} checked={answers[q.id] === o.id} disabled={busy} onChange={() => { const next = { ...answers, [q.id]: o.id }; setAnswers(next); setError(null); persist(next) }} className="h-4 w-4 accent-violet-600" />

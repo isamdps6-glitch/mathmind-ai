@@ -25,18 +25,6 @@ def build():
     for q in claude:
         q['id'] = 'c65_' + q['id']
         q.update(active=True, source='recovered-claude-reviewed')
-        text = q['prompt'].lower()
-        rules = [('system','linear-systems'),('inequality','linear-inequalities'),('≥','linear-inequalities'),
-                 ('line','linear-functions'),('slope','linear-functions'),('mean','statistics'),('median','statistics'),
-                 ('mode','statistics'),('probability','probability'),('percent','percentages'),('%','percentages'),
-                 ('ratio','ratios-rates'),('speed','ratios-rates'),('scale','similarity'),('vertex','quadratics'),
-                 ('quadratic','quadratics'),('x²','quadratics'),('population','exponential-functions'),('2ˣ','exponential-functions'),
-                 ('sin','right-triangles'),('cos','right-triangles'),('ladder','right-triangles'),('hypotenuse','right-triangles'),
-                 ('circle','circles'),('circumference','circles'),('sector','circles'),('volume','volume'),
-                 ('angle','angles'),('triangle','area'),('rectangle','area')]
-        q['subtopic'] = next((skill for word,skill in rules if word in text),
-                            {'algebra':'linear-equations','advanced-math':'expressions',
-                             'data-analysis':'ratios-rates','geometry-trig':'coordinate-geometry'}[q['topic']])
         if q['id'] == 'c65_data_016':
             q['explanationSteps'] = ['Since x ≥ 7, at least three values are at least 7 and exactly two are below 7.',
                                      'The third value in sorted order is therefore 7, regardless of whether x is below or above 9.']
@@ -46,11 +34,26 @@ def build():
         if q['id'] == 'c65_geo_010': q['prompt']='Two similar triangles have corresponding side lengths in the ratio 3 : 1 (larger to smaller). What is their area ratio, larger to smaller?'
         bank.append(q)
 
+    # Explicit reviewed taxonomy avoids substring guesses (e.g. map scales are
+    # unit/rate problems, not geometric similarity).
+    reviewed={
+        'alg':['linear-equations','linear-functions','linear-equations','linear-equations','linear-models','linear-systems','linear-inequalities','linear-functions','percentages','linear-functions','linear-functions','linear-equations','linear-equations','linear-systems','linear-models','absolute-value'],
+        'adv':['functions','exponents','radicals','quadratics','quadratics','quadratics','expressions','exponential-functions','functions','exponential-functions','exponential-functions','quadratics','expressions','exponents','expressions','expressions'],
+        'data':['statistics','percentages','statistics','probability','percentages','ratios-rates','units','percentages','ratios-rates','statistics','probability','probability','ratios-rates','percentages','percentages','statistics'],
+        'geo':['angles','right-triangles','area','angles','right-triangles','circles','right-triangles','circles','volume','similarity','angles','volume','area','circles','right-triangles','right-triangles','coordinate-geometry']}
+    for q in bank:
+        if q['id'].startswith('c65_'):
+            _,prefix,index=q['id'].split('_')
+            q['subtopic']=reviewed[prefix][int(index)-1]
+
     def add(kind, topic, skill, difficulty, prompt, answer, steps, parameters, suffix=''):
         index = sum(q.get('source') == 'original-2026' for q in bank)
         # Numerical distractors are distinct exact values; placement cycles A-D.
         a = Fraction(answer)
         wrong = [a+1, a-1, a+3]
+        if kind=='conditional': wrong=[Fraction(3,4),Fraction(1,5),Fraction(1,3)]
+        if kind=='without': wrong=[Fraction(2,parameters[0]+5),Fraction(4,(parameters[0]+5)**2),1-a]
+        if kind=='tangent': wrong=[Fraction(4,5),Fraction(4,3),Fraction(3,5)]
         position = index % 4
         values = wrong[:]
         values.insert(position,a)

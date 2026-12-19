@@ -1,4 +1,9 @@
-# MathMind AI — Frontend
+# MathMind AI
+
+Version 2 includes 265 active SAT-style questions (225 practice + 40 held-out research items),
+44-question adaptive SAT Maths simulations, persistent tests/results, subtopic BKT,
+and consent-scoped research analytics/exports. See [upgrade details](docs/UPGRADE.md)
+and [recovery record](docs/RECOVERY.md).
 
 An adaptive mathematics learning platform frontend. MathMind AI is a research
 product exploring whether personalised practice can identify mathematical
@@ -13,7 +18,7 @@ error classifier and the research study are separate, future milestones.
 > **Note on data.** With the backend running (the default — see `.env`), every
 > page is computed from recorded attempts in SQLite. If no backend is reachable,
 > the app falls back to clearly labelled synthetic *demonstration data* marked
-> with a **Demonstration data** badge. Demo data does not represent real
+> with a **Demonstration data** badge. Connection failures in live mode are shown as errors, preserving your work. Demo data does not represent real
 > students, trained models or research findings.
 
 ## Tech stack
