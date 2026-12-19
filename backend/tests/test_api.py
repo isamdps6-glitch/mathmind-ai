@@ -8,8 +8,9 @@ def test_api_flow():
         qs=client.get('/api/questions').json()
         assert len(qs) >= 12
         q=client.get('/api/next-question/stu_test').json()
-        assert q['id'] and q['options']
-        selected=qs[0]
+        assert q['id'] and q['responseType'] in {'multiple-choice','student-produced'}
+        assert len(q['options'])==(0 if q['responseType']=='student-produced' else 4)
+        selected=q
         student_id=f'stu_test_attempt_{uuid4().hex}'
         payload={'studentId':student_id,'questionId':selected['id'],'selectedOptionId':selected['correctOptionId'],'timeSpentSeconds':30}
         response=client.post('/api/attempts',json=payload)
