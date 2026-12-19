@@ -127,7 +127,7 @@ def test_subtopic_bkt_isolated_and_exclusions(client):
     client.post('/api/attempts',json={'studentId':sid,'questionId':q['id'],'selectedOptionId':key(q['id']),'timeSpentSeconds':30})
     skills=client.get(f'/api/skills/{sid}').json()
     updated=[m for m in skills if m['observations']]
-    assert len(updated)==1 and updated[0]['subtopic']=='linear-equations'
+    assert len(updated)==1 and updated[0]['subtopic']=='linear-one'
     assert updated[0]['mastery']==pytest.approx(update_mastery(PARAMS.p_init,True))
     excluded=','.join(q['id'] for q in client.get('/api/questions').json() if q['topic']=='algebra')
     assert client.get(f'/api/next-question/{sid}?topic=algebra&exclude={excluded}').status_code==404
@@ -201,8 +201,8 @@ def test_concurrent_observations_preserve_both_bkt_updates(client):
     from concurrent.futures import ThreadPoolExecutor
     sid=student(); client.get(f'/api/dashboard/{sid}')
     def attempt(qid): return client.post('/api/attempts',json={'studentId':sid,'questionId':qid,'selectedOptionId':key(qid),'timeSpentSeconds':20}).status_code
-    with ThreadPoolExecutor(max_workers=2) as pool: assert list(pool.map(attempt,['sat_linear_1','sat_linear_2']))==[200,200]
-    skill=next(s for s in client.get(f'/api/skills/{sid}').json() if s['topic']=='algebra' and s['subtopic']=='linear-equations')
+    with ThreadPoolExecutor(max_workers=2) as pool: assert list(pool.map(attempt,['cbv1_a-two-sides_01','cbv1_a-two-sides_02']))==[200,200]
+    skill=next(s for s in client.get(f'/api/skills/{sid}').json() if s['topic']=='algebra' and s['subtopic']=='linear-one')
     assert skill['observations']==2
     assert skill['mastery']==pytest.approx(update_mastery(update_mastery(PARAMS.p_init,True),True))
 

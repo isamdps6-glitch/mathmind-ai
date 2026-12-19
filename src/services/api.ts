@@ -18,6 +18,7 @@
  *   GET  /api/research
  */
 
+import { equalNumeric } from '@/lib/numeric'
 import { config } from '@/config/env'
 import type {
   AssessmentResult,
@@ -37,7 +38,7 @@ import {
   MOCK_ASSESSMENT_RESULT,
   MOCK_DASHBOARD,
   MOCK_INSIGHTS,
-  MOCK_QUESTIONS,
+  getDemoQuestions,
   MOCK_RESEARCH,
   MOCK_SESSIONS,
 } from './mockData'
@@ -122,6 +123,7 @@ export interface NextQuestionOptions {
   /** Restrict selection to a topic (used by topic-focused practice). */
   topic?: TopicId
   subtopic?: string
+  filter?: string
   /** Ids of questions already seen this session, to avoid immediate repeats. */
   excludeIds?: string[]
   /**
@@ -139,7 +141,8 @@ export interface NextQuestionOptions {
  * and be exposed through GET /api/next-question/{student_id}. The heuristic
  * exists only so the Practice flow behaves plausibly offline.
  */
-function selectNextQuestionLocally(opts: NextQuestionOptions): Question {
+async function selectNextQuestionLocally(opts: NextQuestionOptions): Promise<Question> {
+  const MOCK_QUESTIONS = await getDemoQuestions()
   const excluded = new Set(opts.excludeIds ?? [])
   let pool = MOCK_QUESTIONS.filter((q) => !excluded.has(q.id))
   if (pool.length === 0) pool = MOCK_QUESTIONS
@@ -170,11 +173,12 @@ export async function getNextQuestion(
   opts: NextQuestionOptions = {},
 ): Promise<Question> {
   if (config.useMockData) {
-    return delay(selectNextQuestionLocally(opts), 200)
+    return delay(await selectNextQuestionLocally(opts), 200)
   }
   const params = new URLSearchParams()
   if (opts.topic) params.set('topic', opts.topic)
   if (opts.subtopic) params.set('subtopic', opts.subtopic)
+  if (opts.filter) params.set('filter', opts.filter)
   if (opts.excludeIds?.length) params.set('exclude', opts.excludeIds.join(','))
   const qs = params.toString()
   return request<Question>(
@@ -185,6 +189,7 @@ export async function getNextQuestion(
 /** Fetch a fixed set of questions, e.g. to build a diagnostic assessment. */
 export async function getQuestions(count?: number): Promise<Question[]> {
   if (config.useMockData) {
+    const MOCK_QUESTIONS = await getDemoQuestions()
     const list = count ? MOCK_QUESTIONS.slice(0, count) : MOCK_QUESTIONS
     return delay(list, 200)
   }
@@ -214,9 +219,10 @@ function classifyErrorLocally(
 
 export async function submitAttempt(input: AttemptInput): Promise<AttemptResult> {
   if (config.useMockData) {
+    const MOCK_QUESTIONS = await getDemoQuestions()
     const question =
       MOCK_QUESTIONS.find((q) => q.id === input.questionId) ?? MOCK_QUESTIONS[0]
-    const isCorrect = input.selectedOptionId === question.correctOptionId
+    const isCorrect = question.responseType === 'student-produced' ? equalNumeric(input.selectedOptionId ?? '', question.correctOptionId) : input.selectedOptionId === question.correctOptionId
     const attempt: Attempt = {
       id: `att_${Date.now()}`,
       studentId: input.studentId,

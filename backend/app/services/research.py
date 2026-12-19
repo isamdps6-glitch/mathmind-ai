@@ -34,21 +34,26 @@ def export_records(student=None):
         participants=db.execute('SELECT * FROM research_participants'+(' WHERE student_id=?' if student else ''),(student,) if student else ()).fetchall()
         records=[]
         for p in participants:
-            rows=db.execute('SELECT a.*,sa.session_id,ls.mode FROM attempts a '
+            rows=db.execute('SELECT a.*,sa.session_id,ls.mode,c.subtopic,e.skill_prior,e.skill_posterior,e.predicted_correct,e.first_attempt,e.policy,e.response_type FROM attempts a '
                 'LEFT JOIN session_attempts sa ON sa.attempt_id=a.id LEFT JOIN learning_sessions ls ON ls.id=sa.session_id '
+                'LEFT JOIN question_catalog c ON c.question_id=a.question_id LEFT JOIN attempt_evidence e ON e.attempt_id=a.id '
                 'WHERE a.student_id=? AND a.created_at>=? ORDER BY a.created_at',(p['student_id'],p['enrolled_at'])).fetchall()
             for r in rows:
                 records.append({'participant':pseudo(p['student_id']),'cohort':p['cohort'],'consentVersion':p['consent_version'],
                     'session':pseudo(r['session_id']) if r['session_id'] else '', 'attempt':pseudo(r['id']),
                     'mode':r['mode'] or 'practice','question':r['question_id'],'topic':r['topic'],'difficulty':r['difficulty'],
                     'correct':bool(r['is_correct']),'answered':r['selected_option_id'] is not None,'seconds':r['time_spent_seconds'],
-                    'errorCategory':r['error_category'],'date':r['created_at'][:10]})
+                    'errorCategory':r['error_category'],'date':r['created_at'][:10], 'subtopic':r['subtopic'],
+                    'firstAttempt':bool(r['first_attempt']) if r['first_attempt'] is not None else None,
+                    'masteryPrior':r['skill_prior'],'masteryPosterior':r['skill_posterior'],'predictedCorrect':r['predicted_correct'],
+                    'selectionPolicy':r['policy'],'responseType':r['response_type']})
     return {'schemaVersion':'mathmind-observed-v1','dataStatus':'Observed consented records; pseudonymised, not irreversibly anonymous.',
             'records':records}
 
 def as_csv(data):
     stream=io.StringIO(newline='')
-    fields=['participant','cohort','consentVersion','session','attempt','mode','question','topic','difficulty','correct','answered','seconds','errorCategory','date']
+    fields=['participant','cohort','consentVersion','session','attempt','mode','question','topic','difficulty','correct','answered','seconds','errorCategory','date',
+            'subtopic','firstAttempt','masteryPrior','masteryPosterior','predictedCorrect','selectionPolicy','responseType']
     writer=csv.DictWriter(stream,fieldnames=fields); writer.writeheader(); writer.writerows(data['records'])
     return stream.getvalue()
 

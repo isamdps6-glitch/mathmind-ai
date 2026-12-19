@@ -9,8 +9,10 @@ import {
 } from 'react'
 import type { Student } from '@/types'
 import { MOCK_STUDENT } from '@/services/mockData'
+import { config } from '@/config/env'
 
-const STORAGE_KEY = 'mathmind.student.profile'
+const STORAGE_KEY = `mathmind.student.profile.${config.defaultStudentId}`
+const BASE_STUDENT: Student = { ...MOCK_STUDENT, id: config.defaultStudentId, ...(config.useMockData ? {} : { name: 'MathMind Student', email: '', avatarInitials: 'MS' }) }
 
 /** Derive up-to-two-letter initials from a display name. */
 export function initialsFrom(name: string): string {
@@ -35,15 +37,16 @@ const StudentContext = createContext<StudentContextValue | null>(null)
 
 function loadInitial(): Student {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const legacy = !sessionStorage.getItem('mathmind.participant.id') ? localStorage.getItem('mathmind.student.profile') : null
+    const raw = localStorage.getItem(STORAGE_KEY) || legacy
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<Student>
-      return { ...MOCK_STUDENT, ...parsed, id: MOCK_STUDENT.id }
+      return { ...BASE_STUDENT, ...parsed, id: config.defaultStudentId }
     }
   } catch {
     /* ignore malformed storage and fall back to the default */
   }
-  return MOCK_STUDENT
+  return BASE_STUDENT
 }
 
 export function StudentProvider({ children }: { children: ReactNode }) {
@@ -65,7 +68,7 @@ export function StudentProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  const resetStudent = useCallback(() => setStudent(MOCK_STUDENT), [])
+  const resetStudent = useCallback(() => setStudent(BASE_STUDENT), [])
 
   const value = useMemo(
     () => ({ student, updateStudent, resetStudent }),

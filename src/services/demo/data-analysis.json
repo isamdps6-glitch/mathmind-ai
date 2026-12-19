@@ -1,0 +1,6720 @@
+[
+  {
+    "id": "cbv1_d-unit-rate_01",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "easy",
+    "prompt": "A machine fills 24 bottles in 6 minutes at a constant rate. How many bottles does it fill per minute?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "4"
+      },
+      {
+        "id": "d",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Divide the total number of bottles by the number of minutes.",
+      "24/6 gives the unit rate.",
+      "The answer is 4."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-unit-rate",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-compound-units_01",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "medium",
+    "prompt": "A belt moves 50 centimetres per minute. Using 100 centimetres = 1 metre and 60 minutes = 1 hour, what is the speed in metres per hour?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "31"
+      },
+      {
+        "id": "b",
+        "text": "60"
+      },
+      {
+        "id": "c",
+        "text": "29"
+      },
+      {
+        "id": "d",
+        "text": "30"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Convert to metres per minute: 50/100.",
+      "Multiply by 60 minutes per hour; units cancel to metres per hour.",
+      "The answer is 30."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-compound-units",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-percent-increase_01",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "A price increases from $300 to $315. What is the percentage increase?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "4"
+      },
+      {
+        "id": "d",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The increase is 315 − 300 = 15.",
+      "Divide by the original price, then multiply by 100.",
+      "The answer is 5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-percent-increase",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-discount-tax_01",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "An item costs $100. A 10% discount is applied, followed by 5% tax on the discounted price. What is the final cost in dollars?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "191/2"
+      },
+      {
+        "id": "b",
+        "text": "189"
+      },
+      {
+        "id": "c",
+        "text": "189/2"
+      },
+      {
+        "id": "d",
+        "text": "187/2"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "After the discount, the price is 90.",
+      "Apply tax by multiplying that sale price by 1.05; do not add the two percentages.",
+      "The answer is 189/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-discount-tax",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-reverse-percent_01",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "After a 25% decrease, an account has $300. What was its balance before the decrease?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "400"
+      },
+      {
+        "id": "b",
+        "text": "399"
+      },
+      {
+        "id": "c",
+        "text": "401"
+      },
+      {
+        "id": "d",
+        "text": "800"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The new balance is 75% of the old balance: 0.75B = 300.",
+      "Divide by 0.75.",
+      "The answer is 400."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-reverse-percent",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-frequency-mean_01",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "The table lists data values and their frequencies. What is the mean of the six observations?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "9/2"
+      },
+      {
+        "id": "b",
+        "text": "7/2"
+      },
+      {
+        "id": "c",
+        "text": "9"
+      },
+      {
+        "id": "d",
+        "text": "11/2"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The weighted sum is 2(1) + 3(5) + (10) = 27.",
+      "Divide by the total frequency, 6.",
+      "The answer is 9/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-mean",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          1,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          10,
+          1
+        ]
+      ],
+      "caption": "Frequency distribution of six observations."
+    }
+  },
+  {
+    "id": "cbv1_d-frequency-median_01",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "What is the median of the observations represented in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "3"
+      },
+      {
+        "id": "d",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "There are six values, so average the third and fourth in sorted order.",
+      "Both middle observations equal 3.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-median",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          8,
+          1
+        ]
+      ],
+      "caption": "Six ordered observations represented by frequencies."
+    }
+  },
+  {
+    "id": "cbv1_d-spread-shift_01",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "Data set A is 1, 4, 7. Set B is formed by adding 4 to every value in A. Which comparison is correct?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both the mean and standard deviation increase by 4."
+      },
+      {
+        "id": "b",
+        "text": "The mean stays the same; the standard deviation increases."
+      },
+      {
+        "id": "c",
+        "text": "The mean increases by 4; the standard deviation stays the same."
+      },
+      {
+        "id": "d",
+        "text": "Both the mean and standard deviation stay the same."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Adding one constant shifts every observation equally.",
+      "Distances from the mean do not change, so the standard deviation is unchanged.",
+      "Therefore: The mean increases by 4; the standard deviation stays the same.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-spread-shift",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-scatter-prediction_01",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "A scatterplot and the fitted line y = 2x + 1 are shown. What y-value does the model predict at x = 6?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "12"
+      },
+      {
+        "id": "b",
+        "text": "26"
+      },
+      {
+        "id": "c",
+        "text": "13"
+      },
+      {
+        "id": "d",
+        "text": "14"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "A prediction uses the fitted line, not the nearest observed point.",
+      "Substitute x = 6 into 2x + 1.",
+      "The answer is 13."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-prediction",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          1
+        ]
+      ],
+      "points": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          11
+        ]
+      ],
+      "caption": "Observed points and fitted line y = 2x + 1."
+    }
+  },
+  {
+    "id": "cbv1_d-scatter-residual_01",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "The model is y = 2x + 1. At x = 3, an observation is 10. What is its residual, defined as observed minus predicted?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "3"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The predicted value is 2(3) + 1 = 7.",
+      "Subtract: 10 − 7.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-residual",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          1
+        ]
+      ],
+      "points": [
+        [
+          3,
+          10
+        ]
+      ],
+      "caption": "The marked point is the observation being compared with the fitted line."
+    }
+  },
+  {
+    "id": "cbv1_d-model-comparison_01",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "Which type of model best represents the pattern in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A constant model, because all outputs are equal."
+      },
+      {
+        "id": "b",
+        "text": "Exponential growth, because each equal input step doubles the output."
+      },
+      {
+        "id": "c",
+        "text": "Linear growth, because the output increases by a constant amount."
+      },
+      {
+        "id": "d",
+        "text": "Linear decay, because each output is half the previous output."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "For equal input steps, the output ratios are constant at 2.",
+      "The output differences are not constant, so the pattern is not linear.",
+      "Therefore: Exponential growth, because each equal input step doubles the output.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-model-comparison",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "x",
+        "y"
+      ],
+      "rows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          8
+        ]
+      ],
+      "caption": "Values for equal input steps."
+    }
+  },
+  {
+    "id": "cbv1_d-two-way-conditional_01",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "medium",
+    "prompt": "A member of Club A is selected at random. Using the table, what is the probability the member plays tennis?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "2/3"
+      },
+      {
+        "id": "b",
+        "text": "2/5"
+      },
+      {
+        "id": "c",
+        "text": "3/5"
+      },
+      {
+        "id": "d",
+        "text": "4/19"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Conditioning on Club A restricts the sample space to 10 members.",
+      "Of those, 4 play tennis; divide favourable outcomes by that group total.",
+      "The answer is 2/5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-two-way-conditional",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Group",
+        "Plays tennis",
+        "Does not play tennis"
+      ],
+      "rows": [
+        [
+          "Club A",
+          4,
+          6
+        ],
+        [
+          "Club B",
+          4,
+          5
+        ]
+      ],
+      "caption": "Club membership and tennis participation."
+    }
+  },
+  {
+    "id": "cbv1_d-complement_01",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "easy",
+    "prompt": "A bag contains 3 green and 3 blue tokens. One is drawn at random. What is the probability it is not green?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "1/2"
+      },
+      {
+        "id": "b",
+        "text": "1/3"
+      },
+      {
+        "id": "c",
+        "text": "1"
+      },
+      {
+        "id": "d",
+        "text": "1/6"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "There are 6 equally likely tokens.",
+      "Not green means blue, so count the three blue tokens.",
+      "The answer is 1/2."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-complement",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-margin-interval_01",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "easy",
+    "prompt": "A poll estimates support at 53% with a margin of error of 3 percentage points. What is the upper endpoint of the interval, in percent?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "112"
+      },
+      {
+        "id": "b",
+        "text": "55"
+      },
+      {
+        "id": "c",
+        "text": "57"
+      },
+      {
+        "id": "d",
+        "text": "56"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Add the margin of error to the estimate.",
+      "53 + 3 gives the upper endpoint.",
+      "The answer is 56."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-margin-interval",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-estimate_01",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "In a random sample of 100 trees, 13 have a condition. If the park has 2100 trees, how many trees are estimated to have the condition?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "272"
+      },
+      {
+        "id": "b",
+        "text": "273"
+      },
+      {
+        "id": "c",
+        "text": "546"
+      },
+      {
+        "id": "d",
+        "text": "274"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The sample proportion is 13/100.",
+      "Multiply that proportion by the population size; this is an estimate, not an exact census count.",
+      "The answer is 273."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-estimate",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-precision_01",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "Surveys A and B use random samples of 100 and 400 people from the same population. All else equal, at the same confidence level, which is expected to have a smaller margin of error?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Survey B, because its random sample is larger."
+      },
+      {
+        "id": "b",
+        "text": "Survey A, because its sample is smaller."
+      },
+      {
+        "id": "c",
+        "text": "Their margins must be identical because confidence levels match."
+      },
+      {
+        "id": "d",
+        "text": "Survey B must have zero margin of error."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "A larger random sample generally reduces sampling variability.",
+      "This comparison assumes the other conditions are the same.",
+      "Therefore: Survey B, because its random sample is larger.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-precision",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-sampling-scope_01",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "medium",
+    "prompt": "A district has 11 schools. A researcher randomly samples students only from a science club with 35 members. Which population is supported by that sampling design?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only adults in the district, because students belong to families."
+      },
+      {
+        "id": "b",
+        "text": "All students in every school in the country."
+      },
+      {
+        "id": "c",
+        "text": "The results can be generalised to the club membership that was randomly sampled."
+      },
+      {
+        "id": "d",
+        "text": "All students in the district, because the sample was random."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The sampling frame is the club, not the whole district.",
+      "Random selection supports inference to the population from which the random sample was drawn.",
+      "Therefore: The results can be generalised to the club membership that was randomly sampled.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sampling-scope",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-random-assignment_01",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "hard",
+    "prompt": "A study recruits 70 volunteers and randomly assigns them to two exercise routines for 3 weeks. Which statement about the design is justified?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Random assignment guarantees every person will respond identically."
+      },
+      {
+        "id": "b",
+        "text": "Random assignment prevents any causal comparison."
+      },
+      {
+        "id": "c",
+        "text": "A volunteer sample guarantees the result applies to all people."
+      },
+      {
+        "id": "d",
+        "text": "Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Random assignment helps isolate a treatment effect between the study groups.",
+      "A volunteer sample is not automatically representative of a broader population.",
+      "Therefore: Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness.."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "d-random-assignment",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-unit-rate_02",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "easy",
+    "prompt": "A machine fills 48 bottles in 6 minutes at a constant rate. How many bottles does it fill per minute?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "8"
+      },
+      {
+        "id": "b",
+        "text": "16"
+      },
+      {
+        "id": "c",
+        "text": "7"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Divide the total number of bottles by the number of minutes.",
+      "48/6 gives the unit rate.",
+      "The answer is 8."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-unit-rate",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-compound-units_02",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "medium",
+    "prompt": "A belt moves 100 centimetres per minute. Using 100 centimetres = 1 metre and 60 minutes = 1 hour, what is the speed in metres per hour?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "59"
+      },
+      {
+        "id": "b",
+        "text": "61"
+      },
+      {
+        "id": "c",
+        "text": "120"
+      },
+      {
+        "id": "d",
+        "text": "60"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Convert to metres per minute: 100/100.",
+      "Multiply by 60 minutes per hour; units cancel to metres per hour.",
+      "The answer is 60."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-compound-units",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-percent-increase_02",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "A price increases from $400 to $424. What is the percentage increase?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "12"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The increase is 424 − 400 = 24.",
+      "Divide by the original price, then multiply by 100.",
+      "The answer is 6."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-percent-increase",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-discount-tax_02",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "An item costs $200. A 10% discount is applied, followed by 5% tax on the discounted price. What is the final cost in dollars?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "189"
+      },
+      {
+        "id": "b",
+        "text": "190"
+      },
+      {
+        "id": "c",
+        "text": "378"
+      },
+      {
+        "id": "d",
+        "text": "188"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "After the discount, the price is 180.",
+      "Apply tax by multiplying that sale price by 1.05; do not add the two percentages.",
+      "The answer is 189."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-discount-tax",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-reverse-percent_02",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "After a 25% decrease, an account has $375. What was its balance before the decrease?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "500"
+      },
+      {
+        "id": "b",
+        "text": "1000"
+      },
+      {
+        "id": "c",
+        "text": "499"
+      },
+      {
+        "id": "d",
+        "text": "501"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The new balance is 75% of the old balance: 0.75B = 375.",
+      "Divide by 0.75.",
+      "The answer is 500."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-reverse-percent",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-frequency-mean_02",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "The table lists data values and their frequencies. What is the mean of the six observations?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "11/2"
+      },
+      {
+        "id": "b",
+        "text": "9/2"
+      },
+      {
+        "id": "c",
+        "text": "13/2"
+      },
+      {
+        "id": "d",
+        "text": "11"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The weighted sum is 2(2) + 3(6) + (11) = 33.",
+      "Divide by the total frequency, 6.",
+      "The answer is 11/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-mean",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          2,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          11,
+          1
+        ]
+      ],
+      "caption": "Frequency distribution of six observations."
+    }
+  },
+  {
+    "id": "cbv1_d-frequency-median_02",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "What is the median of the observations represented in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "5"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "There are six values, so average the third and fourth in sorted order.",
+      "Both middle observations equal 4.",
+      "The answer is 4."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-median",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          2,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          9,
+          1
+        ]
+      ],
+      "caption": "Six ordered observations represented by frequencies."
+    }
+  },
+  {
+    "id": "cbv1_d-spread-shift_02",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "Data set A is 2, 5, 8. Set B is formed by adding 5 to every value in A. Which comparison is correct?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The mean stays the same; the standard deviation increases."
+      },
+      {
+        "id": "b",
+        "text": "Both the mean and standard deviation increase by 5."
+      },
+      {
+        "id": "c",
+        "text": "Both the mean and standard deviation stay the same."
+      },
+      {
+        "id": "d",
+        "text": "The mean increases by 5; the standard deviation stays the same."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Adding one constant shifts every observation equally.",
+      "Distances from the mean do not change, so the standard deviation is unchanged.",
+      "Therefore: The mean increases by 5; the standard deviation stays the same.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-spread-shift",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-scatter-prediction_02",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "A scatterplot and the fitted line y = 2x + 2 are shown. What y-value does the model predict at x = 6?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "15"
+      },
+      {
+        "id": "b",
+        "text": "13"
+      },
+      {
+        "id": "c",
+        "text": "28"
+      },
+      {
+        "id": "d",
+        "text": "14"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "A prediction uses the fitted line, not the nearest observed point.",
+      "Substitute x = 6 into 2x + 2.",
+      "The answer is 14."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-prediction",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          2
+        ]
+      ],
+      "points": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          12
+        ]
+      ],
+      "caption": "Observed points and fitted line y = 2x + 2."
+    }
+  },
+  {
+    "id": "cbv1_d-scatter-residual_02",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "The model is y = 2x + 2. At x = 4, an observation is 13. What is its residual, defined as observed minus predicted?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "2"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "3"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The predicted value is 2(4) + 2 = 10.",
+      "Subtract: 13 − 10.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-residual",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          2
+        ]
+      ],
+      "points": [
+        [
+          4,
+          13
+        ]
+      ],
+      "caption": "The marked point is the observation being compared with the fitted line."
+    }
+  },
+  {
+    "id": "cbv1_d-model-comparison_02",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "Which type of model best represents the pattern in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Linear growth, because the output increases by a constant amount."
+      },
+      {
+        "id": "b",
+        "text": "Linear decay, because each output is half the previous output."
+      },
+      {
+        "id": "c",
+        "text": "A constant model, because all outputs are equal."
+      },
+      {
+        "id": "d",
+        "text": "Exponential growth, because each equal input step doubles the output."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "For equal input steps, the output ratios are constant at 2.",
+      "The output differences are not constant, so the pattern is not linear.",
+      "Therefore: Exponential growth, because each equal input step doubles the output.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-model-comparison",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "x",
+        "y"
+      ],
+      "rows": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          16
+        ]
+      ],
+      "caption": "Values for equal input steps."
+    }
+  },
+  {
+    "id": "cbv1_d-two-way-conditional_02",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "medium",
+    "prompt": "A member of Club A is selected at random. Using the table, what is the probability the member plays tennis?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5/24"
+      },
+      {
+        "id": "b",
+        "text": "7/12"
+      },
+      {
+        "id": "c",
+        "text": "5/7"
+      },
+      {
+        "id": "d",
+        "text": "5/12"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Conditioning on Club A restricts the sample space to 12 members.",
+      "Of those, 5 play tennis; divide favourable outcomes by that group total.",
+      "The answer is 5/12."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-two-way-conditional",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Group",
+        "Plays tennis",
+        "Does not play tennis"
+      ],
+      "rows": [
+        [
+          "Club A",
+          5,
+          7
+        ],
+        [
+          "Club B",
+          6,
+          6
+        ]
+      ],
+      "caption": "Club membership and tennis participation."
+    }
+  },
+  {
+    "id": "cbv1_d-complement_02",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "easy",
+    "prompt": "A bag contains 4 green and 3 blue tokens. One is drawn at random. What is the probability it is not green?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3/4"
+      },
+      {
+        "id": "b",
+        "text": "4/7"
+      },
+      {
+        "id": "c",
+        "text": "3/7"
+      },
+      {
+        "id": "d",
+        "text": "1/7"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "There are 7 equally likely tokens.",
+      "Not green means blue, so count the three blue tokens.",
+      "The answer is 3/7."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-complement",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-margin-interval_02",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "easy",
+    "prompt": "A poll estimates support at 54% with a margin of error of 4 percentage points. What is the upper endpoint of the interval, in percent?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "59"
+      },
+      {
+        "id": "b",
+        "text": "57"
+      },
+      {
+        "id": "c",
+        "text": "116"
+      },
+      {
+        "id": "d",
+        "text": "58"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Add the margin of error to the estimate.",
+      "54 + 4 gives the upper endpoint.",
+      "The answer is 58."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-margin-interval",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-estimate_02",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "In a random sample of 100 trees, 14 have a condition. If the park has 2200 trees, how many trees are estimated to have the condition?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "616"
+      },
+      {
+        "id": "b",
+        "text": "309"
+      },
+      {
+        "id": "c",
+        "text": "308"
+      },
+      {
+        "id": "d",
+        "text": "307"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The sample proportion is 14/100.",
+      "Multiply that proportion by the population size; this is an estimate, not an exact census count.",
+      "The answer is 308."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-estimate",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-precision_02",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "Surveys A and B use random samples of 150 and 600 people from the same population. All else equal, at the same confidence level, which is expected to have a smaller margin of error?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Survey B, because its random sample is larger."
+      },
+      {
+        "id": "b",
+        "text": "Survey B must have zero margin of error."
+      },
+      {
+        "id": "c",
+        "text": "Survey A, because its sample is smaller."
+      },
+      {
+        "id": "d",
+        "text": "Their margins must be identical because confidence levels match."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "A larger random sample generally reduces sampling variability.",
+      "This comparison assumes the other conditions are the same.",
+      "Therefore: Survey B, because its random sample is larger.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-precision",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-sampling-scope_02",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "medium",
+    "prompt": "A district has 12 schools. A researcher randomly samples students only from a science club with 40 members. Which population is supported by that sampling design?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "All students in the district, because the sample was random."
+      },
+      {
+        "id": "b",
+        "text": "All students in every school in the country."
+      },
+      {
+        "id": "c",
+        "text": "Only adults in the district, because students belong to families."
+      },
+      {
+        "id": "d",
+        "text": "The results can be generalised to the club membership that was randomly sampled."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The sampling frame is the club, not the whole district.",
+      "Random selection supports inference to the population from which the random sample was drawn.",
+      "Therefore: The results can be generalised to the club membership that was randomly sampled.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sampling-scope",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-random-assignment_02",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "hard",
+    "prompt": "A study recruits 80 volunteers and randomly assigns them to two exercise routines for 4 weeks. Which statement about the design is justified?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Random assignment prevents any causal comparison."
+      },
+      {
+        "id": "b",
+        "text": "A volunteer sample guarantees the result applies to all people."
+      },
+      {
+        "id": "c",
+        "text": "Random assignment guarantees every person will respond identically."
+      },
+      {
+        "id": "d",
+        "text": "Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Random assignment helps isolate a treatment effect between the study groups.",
+      "A volunteer sample is not automatically representative of a broader population.",
+      "Therefore: Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness.."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "d-random-assignment",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-unit-rate_03",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "easy",
+    "prompt": "A machine fills 72 bottles in 6 minutes at a constant rate. How many bottles does it fill per minute?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "12",
+    "explanationSteps": [
+      "Divide the total number of bottles by the number of minutes.",
+      "72/6 gives the unit rate.",
+      "The answer is 12."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-unit-rate",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-compound-units_03",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "medium",
+    "prompt": "A belt moves 150 centimetres per minute. Using 100 centimetres = 1 metre and 60 minutes = 1 hour, what is the speed in metres per hour?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "90",
+    "explanationSteps": [
+      "Convert to metres per minute: 150/100.",
+      "Multiply by 60 minutes per hour; units cancel to metres per hour.",
+      "The answer is 90."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-compound-units",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-percent-increase_03",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "A price increases from $500 to $535. What is the percentage increase?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "7",
+    "explanationSteps": [
+      "The increase is 535 − 500 = 35.",
+      "Divide by the original price, then multiply by 100.",
+      "The answer is 7."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-percent-increase",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-discount-tax_03",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "An item costs $300. A 10% discount is applied, followed by 5% tax on the discounted price. What is the final cost in dollars?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "567/2",
+    "explanationSteps": [
+      "After the discount, the price is 270.",
+      "Apply tax by multiplying that sale price by 1.05; do not add the two percentages.",
+      "The answer is 567/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-discount-tax",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-reverse-percent_03",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "After a 25% decrease, an account has $450. What was its balance before the decrease?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "600",
+    "explanationSteps": [
+      "The new balance is 75% of the old balance: 0.75B = 450.",
+      "Divide by 0.75.",
+      "The answer is 600."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-reverse-percent",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-frequency-mean_03",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "The table lists data values and their frequencies. What is the mean of the six observations?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "13/2",
+    "explanationSteps": [
+      "The weighted sum is 2(3) + 3(7) + (12) = 39.",
+      "Divide by the total frequency, 6.",
+      "The answer is 13/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-mean",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          3,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "caption": "Frequency distribution of six observations."
+    }
+  },
+  {
+    "id": "cbv1_d-frequency-median_03",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "What is the median of the observations represented in the table?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "5",
+    "explanationSteps": [
+      "There are six values, so average the third and fourth in sorted order.",
+      "Both middle observations equal 5.",
+      "The answer is 5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-median",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          3,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          10,
+          1
+        ]
+      ],
+      "caption": "Six ordered observations represented by frequencies."
+    }
+  },
+  {
+    "id": "cbv1_d-spread-shift_03",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "Data set A is 3, 6, 9. Set B is formed by adding 6 to every value in A. Which comparison is correct?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both the mean and standard deviation stay the same."
+      },
+      {
+        "id": "b",
+        "text": "Both the mean and standard deviation increase by 6."
+      },
+      {
+        "id": "c",
+        "text": "The mean stays the same; the standard deviation increases."
+      },
+      {
+        "id": "d",
+        "text": "The mean increases by 6; the standard deviation stays the same."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Adding one constant shifts every observation equally.",
+      "Distances from the mean do not change, so the standard deviation is unchanged.",
+      "Therefore: The mean increases by 6; the standard deviation stays the same.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-spread-shift",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-scatter-prediction_03",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "A scatterplot and the fitted line y = 2x + 3 are shown. What y-value does the model predict at x = 6?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "15",
+    "explanationSteps": [
+      "A prediction uses the fitted line, not the nearest observed point.",
+      "Substitute x = 6 into 2x + 3.",
+      "The answer is 15."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-prediction",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          3
+        ]
+      ],
+      "points": [
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          13
+        ]
+      ],
+      "caption": "Observed points and fitted line y = 2x + 3."
+    }
+  },
+  {
+    "id": "cbv1_d-scatter-residual_03",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "The model is y = 2x + 3. At x = 5, an observation is 16. What is its residual, defined as observed minus predicted?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "3",
+    "explanationSteps": [
+      "The predicted value is 2(5) + 3 = 13.",
+      "Subtract: 16 − 13.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-residual",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          3
+        ]
+      ],
+      "points": [
+        [
+          5,
+          16
+        ]
+      ],
+      "caption": "The marked point is the observation being compared with the fitted line."
+    }
+  },
+  {
+    "id": "cbv1_d-model-comparison_03",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "Which type of model best represents the pattern in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Linear decay, because each output is half the previous output."
+      },
+      {
+        "id": "b",
+        "text": "Linear growth, because the output increases by a constant amount."
+      },
+      {
+        "id": "c",
+        "text": "A constant model, because all outputs are equal."
+      },
+      {
+        "id": "d",
+        "text": "Exponential growth, because each equal input step doubles the output."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "For equal input steps, the output ratios are constant at 2.",
+      "The output differences are not constant, so the pattern is not linear.",
+      "Therefore: Exponential growth, because each equal input step doubles the output.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-model-comparison",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "x",
+        "y"
+      ],
+      "rows": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          24
+        ]
+      ],
+      "caption": "Values for equal input steps."
+    }
+  },
+  {
+    "id": "cbv1_d-two-way-conditional_03",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "medium",
+    "prompt": "A member of Club A is selected at random. Using the table, what is the probability the member plays tennis?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "3/7",
+    "explanationSteps": [
+      "Conditioning on Club A restricts the sample space to 14 members.",
+      "Of those, 6 play tennis; divide favourable outcomes by that group total.",
+      "The answer is 3/7."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-two-way-conditional",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Group",
+        "Plays tennis",
+        "Does not play tennis"
+      ],
+      "rows": [
+        [
+          "Club A",
+          6,
+          8
+        ],
+        [
+          "Club B",
+          8,
+          7
+        ]
+      ],
+      "caption": "Club membership and tennis participation."
+    }
+  },
+  {
+    "id": "cbv1_d-complement_03",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "easy",
+    "prompt": "A bag contains 5 green and 3 blue tokens. One is drawn at random. What is the probability it is not green?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "3/8",
+    "explanationSteps": [
+      "There are 8 equally likely tokens.",
+      "Not green means blue, so count the three blue tokens.",
+      "The answer is 3/8."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-complement",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-margin-interval_03",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "easy",
+    "prompt": "A poll estimates support at 55% with a margin of error of 5 percentage points. What is the upper endpoint of the interval, in percent?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "60",
+    "explanationSteps": [
+      "Add the margin of error to the estimate.",
+      "55 + 5 gives the upper endpoint.",
+      "The answer is 60."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-margin-interval",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-estimate_03",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "In a random sample of 100 trees, 15 have a condition. If the park has 2300 trees, how many trees are estimated to have the condition?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "345",
+    "explanationSteps": [
+      "The sample proportion is 15/100.",
+      "Multiply that proportion by the population size; this is an estimate, not an exact census count.",
+      "The answer is 345."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-estimate",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-precision_03",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "Surveys A and B use random samples of 200 and 800 people from the same population. All else equal, at the same confidence level, which is expected to have a smaller margin of error?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Survey B must have zero margin of error."
+      },
+      {
+        "id": "b",
+        "text": "Survey B, because its random sample is larger."
+      },
+      {
+        "id": "c",
+        "text": "Their margins must be identical because confidence levels match."
+      },
+      {
+        "id": "d",
+        "text": "Survey A, because its sample is smaller."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "A larger random sample generally reduces sampling variability.",
+      "This comparison assumes the other conditions are the same.",
+      "Therefore: Survey B, because its random sample is larger.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-precision",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-sampling-scope_03",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "medium",
+    "prompt": "A district has 13 schools. A researcher randomly samples students only from a science club with 45 members. Which population is supported by that sampling design?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "All students in the district, because the sample was random."
+      },
+      {
+        "id": "b",
+        "text": "Only adults in the district, because students belong to families."
+      },
+      {
+        "id": "c",
+        "text": "All students in every school in the country."
+      },
+      {
+        "id": "d",
+        "text": "The results can be generalised to the club membership that was randomly sampled."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The sampling frame is the club, not the whole district.",
+      "Random selection supports inference to the population from which the random sample was drawn.",
+      "Therefore: The results can be generalised to the club membership that was randomly sampled.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sampling-scope",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-random-assignment_03",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "hard",
+    "prompt": "A study recruits 90 volunteers and randomly assigns them to two exercise routines for 5 weeks. Which statement about the design is justified?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A volunteer sample guarantees the result applies to all people."
+      },
+      {
+        "id": "b",
+        "text": "Random assignment prevents any causal comparison."
+      },
+      {
+        "id": "c",
+        "text": "Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness."
+      },
+      {
+        "id": "d",
+        "text": "Random assignment guarantees every person will respond identically."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Random assignment helps isolate a treatment effect between the study groups.",
+      "A volunteer sample is not automatically representative of a broader population.",
+      "Therefore: Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness.."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "d-random-assignment",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-unit-rate_04",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "easy",
+    "prompt": "A machine fills 96 bottles in 6 minutes at a constant rate. How many bottles does it fill per minute?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "17"
+      },
+      {
+        "id": "b",
+        "text": "16"
+      },
+      {
+        "id": "c",
+        "text": "15"
+      },
+      {
+        "id": "d",
+        "text": "32"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Divide the total number of bottles by the number of minutes.",
+      "96/6 gives the unit rate.",
+      "The answer is 16."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-unit-rate",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-compound-units_04",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "medium",
+    "prompt": "A belt moves 200 centimetres per minute. Using 100 centimetres = 1 metre and 60 minutes = 1 hour, what is the speed in metres per hour?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "119"
+      },
+      {
+        "id": "b",
+        "text": "120"
+      },
+      {
+        "id": "c",
+        "text": "240"
+      },
+      {
+        "id": "d",
+        "text": "121"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Convert to metres per minute: 200/100.",
+      "Multiply by 60 minutes per hour; units cancel to metres per hour.",
+      "The answer is 120."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-compound-units",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-percent-increase_04",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "A price increases from $600 to $648. What is the percentage increase?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "8"
+      },
+      {
+        "id": "b",
+        "text": "16"
+      },
+      {
+        "id": "c",
+        "text": "7"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The increase is 648 − 600 = 48.",
+      "Divide by the original price, then multiply by 100.",
+      "The answer is 8."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-percent-increase",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-discount-tax_04",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "An item costs $400. A 10% discount is applied, followed by 5% tax on the discounted price. What is the final cost in dollars?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "756"
+      },
+      {
+        "id": "b",
+        "text": "378"
+      },
+      {
+        "id": "c",
+        "text": "379"
+      },
+      {
+        "id": "d",
+        "text": "377"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "After the discount, the price is 360.",
+      "Apply tax by multiplying that sale price by 1.05; do not add the two percentages.",
+      "The answer is 378."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-discount-tax",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-reverse-percent_04",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "After a 25% decrease, an account has $525. What was its balance before the decrease?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "1400"
+      },
+      {
+        "id": "b",
+        "text": "700"
+      },
+      {
+        "id": "c",
+        "text": "701"
+      },
+      {
+        "id": "d",
+        "text": "699"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The new balance is 75% of the old balance: 0.75B = 525.",
+      "Divide by 0.75.",
+      "The answer is 700."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-reverse-percent",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-frequency-mean_04",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "The table lists data values and their frequencies. What is the mean of the six observations?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "15/2"
+      },
+      {
+        "id": "b",
+        "text": "15"
+      },
+      {
+        "id": "c",
+        "text": "13/2"
+      },
+      {
+        "id": "d",
+        "text": "17/2"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The weighted sum is 2(4) + 3(8) + (13) = 45.",
+      "Divide by the total frequency, 6.",
+      "The answer is 15/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-mean",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          4,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "caption": "Frequency distribution of six observations."
+    }
+  },
+  {
+    "id": "cbv1_d-frequency-median_04",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "What is the median of the observations represented in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "5"
+      },
+      {
+        "id": "d",
+        "text": "12"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "There are six values, so average the third and fourth in sorted order.",
+      "Both middle observations equal 6.",
+      "The answer is 6."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-median",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          11,
+          1
+        ]
+      ],
+      "caption": "Six ordered observations represented by frequencies."
+    }
+  },
+  {
+    "id": "cbv1_d-spread-shift_04",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "Data set A is 4, 7, 10. Set B is formed by adding 7 to every value in A. Which comparison is correct?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The mean increases by 7; the standard deviation stays the same."
+      },
+      {
+        "id": "b",
+        "text": "Both the mean and standard deviation stay the same."
+      },
+      {
+        "id": "c",
+        "text": "The mean stays the same; the standard deviation increases."
+      },
+      {
+        "id": "d",
+        "text": "Both the mean and standard deviation increase by 7."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Adding one constant shifts every observation equally.",
+      "Distances from the mean do not change, so the standard deviation is unchanged.",
+      "Therefore: The mean increases by 7; the standard deviation stays the same.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-spread-shift",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-scatter-prediction_04",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "A scatterplot and the fitted line y = 2x + 4 are shown. What y-value does the model predict at x = 6?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "17"
+      },
+      {
+        "id": "b",
+        "text": "16"
+      },
+      {
+        "id": "c",
+        "text": "15"
+      },
+      {
+        "id": "d",
+        "text": "32"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "A prediction uses the fitted line, not the nearest observed point.",
+      "Substitute x = 6 into 2x + 4.",
+      "The answer is 16."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-prediction",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          4
+        ]
+      ],
+      "points": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          14
+        ]
+      ],
+      "caption": "Observed points and fitted line y = 2x + 4."
+    }
+  },
+  {
+    "id": "cbv1_d-scatter-residual_04",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "The model is y = 2x + 4. At x = 6, an observation is 19. What is its residual, defined as observed minus predicted?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "2"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "3"
+      },
+      {
+        "id": "d",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The predicted value is 2(6) + 4 = 16.",
+      "Subtract: 19 − 16.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-residual",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          4
+        ]
+      ],
+      "points": [
+        [
+          6,
+          19
+        ]
+      ],
+      "caption": "The marked point is the observation being compared with the fitted line."
+    }
+  },
+  {
+    "id": "cbv1_d-model-comparison_04",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "Which type of model best represents the pattern in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Linear growth, because the output increases by a constant amount."
+      },
+      {
+        "id": "b",
+        "text": "Exponential growth, because each equal input step doubles the output."
+      },
+      {
+        "id": "c",
+        "text": "A constant model, because all outputs are equal."
+      },
+      {
+        "id": "d",
+        "text": "Linear decay, because each output is half the previous output."
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "For equal input steps, the output ratios are constant at 2.",
+      "The output differences are not constant, so the pattern is not linear.",
+      "Therefore: Exponential growth, because each equal input step doubles the output.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-model-comparison",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "x",
+        "y"
+      ],
+      "rows": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          16
+        ],
+        [
+          3,
+          32
+        ]
+      ],
+      "caption": "Values for equal input steps."
+    }
+  },
+  {
+    "id": "cbv1_d-two-way-conditional_04",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "medium",
+    "prompt": "A member of Club A is selected at random. Using the table, what is the probability the member plays tennis?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "7/9"
+      },
+      {
+        "id": "b",
+        "text": "7/34"
+      },
+      {
+        "id": "c",
+        "text": "9/16"
+      },
+      {
+        "id": "d",
+        "text": "7/16"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Conditioning on Club A restricts the sample space to 16 members.",
+      "Of those, 7 play tennis; divide favourable outcomes by that group total.",
+      "The answer is 7/16."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-two-way-conditional",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Group",
+        "Plays tennis",
+        "Does not play tennis"
+      ],
+      "rows": [
+        [
+          "Club A",
+          7,
+          9
+        ],
+        [
+          "Club B",
+          10,
+          8
+        ]
+      ],
+      "caption": "Club membership and tennis participation."
+    }
+  },
+  {
+    "id": "cbv1_d-complement_04",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "easy",
+    "prompt": "A bag contains 6 green and 3 blue tokens. One is drawn at random. What is the probability it is not green?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "1/9"
+      },
+      {
+        "id": "b",
+        "text": "2/3"
+      },
+      {
+        "id": "c",
+        "text": "1/2"
+      },
+      {
+        "id": "d",
+        "text": "1/3"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "There are 9 equally likely tokens.",
+      "Not green means blue, so count the three blue tokens.",
+      "The answer is 1/3."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-complement",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-margin-interval_04",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "easy",
+    "prompt": "A poll estimates support at 56% with a margin of error of 6 percentage points. What is the upper endpoint of the interval, in percent?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "124"
+      },
+      {
+        "id": "b",
+        "text": "61"
+      },
+      {
+        "id": "c",
+        "text": "63"
+      },
+      {
+        "id": "d",
+        "text": "62"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Add the margin of error to the estimate.",
+      "56 + 6 gives the upper endpoint.",
+      "The answer is 62."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-margin-interval",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-estimate_04",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "In a random sample of 100 trees, 16 have a condition. If the park has 2400 trees, how many trees are estimated to have the condition?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "768"
+      },
+      {
+        "id": "b",
+        "text": "383"
+      },
+      {
+        "id": "c",
+        "text": "385"
+      },
+      {
+        "id": "d",
+        "text": "384"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The sample proportion is 16/100.",
+      "Multiply that proportion by the population size; this is an estimate, not an exact census count.",
+      "The answer is 384."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-estimate",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-precision_04",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "Surveys A and B use random samples of 250 and 1000 people from the same population. All else equal, at the same confidence level, which is expected to have a smaller margin of error?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Survey B, because its random sample is larger."
+      },
+      {
+        "id": "b",
+        "text": "Survey A, because its sample is smaller."
+      },
+      {
+        "id": "c",
+        "text": "Their margins must be identical because confidence levels match."
+      },
+      {
+        "id": "d",
+        "text": "Survey B must have zero margin of error."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "A larger random sample generally reduces sampling variability.",
+      "This comparison assumes the other conditions are the same.",
+      "Therefore: Survey B, because its random sample is larger.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-precision",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-sampling-scope_04",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "medium",
+    "prompt": "A district has 14 schools. A researcher randomly samples students only from a science club with 50 members. Which population is supported by that sampling design?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "All students in the district, because the sample was random."
+      },
+      {
+        "id": "b",
+        "text": "Only adults in the district, because students belong to families."
+      },
+      {
+        "id": "c",
+        "text": "The results can be generalised to the club membership that was randomly sampled."
+      },
+      {
+        "id": "d",
+        "text": "All students in every school in the country."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The sampling frame is the club, not the whole district.",
+      "Random selection supports inference to the population from which the random sample was drawn.",
+      "Therefore: The results can be generalised to the club membership that was randomly sampled.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sampling-scope",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-random-assignment_04",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "hard",
+    "prompt": "A study recruits 100 volunteers and randomly assigns them to two exercise routines for 6 weeks. Which statement about the design is justified?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Random assignment prevents any causal comparison."
+      },
+      {
+        "id": "b",
+        "text": "A volunteer sample guarantees the result applies to all people."
+      },
+      {
+        "id": "c",
+        "text": "Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness."
+      },
+      {
+        "id": "d",
+        "text": "Random assignment guarantees every person will respond identically."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Random assignment helps isolate a treatment effect between the study groups.",
+      "A volunteer sample is not automatically representative of a broader population.",
+      "Therefore: Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness.."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "d-random-assignment",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-unit-rate_05",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "easy",
+    "prompt": "A machine fills 120 bottles in 6 minutes at a constant rate. How many bottles does it fill per minute?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "20"
+      },
+      {
+        "id": "b",
+        "text": "21"
+      },
+      {
+        "id": "c",
+        "text": "40"
+      },
+      {
+        "id": "d",
+        "text": "19"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Divide the total number of bottles by the number of minutes.",
+      "120/6 gives the unit rate.",
+      "The answer is 20."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-unit-rate",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-compound-units_05",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "medium",
+    "prompt": "A belt moves 250 centimetres per minute. Using 100 centimetres = 1 metre and 60 minutes = 1 hour, what is the speed in metres per hour?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "300"
+      },
+      {
+        "id": "b",
+        "text": "151"
+      },
+      {
+        "id": "c",
+        "text": "150"
+      },
+      {
+        "id": "d",
+        "text": "149"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Convert to metres per minute: 250/100.",
+      "Multiply by 60 minutes per hour; units cancel to metres per hour.",
+      "The answer is 150."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-compound-units",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-percent-increase_05",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "A price increases from $700 to $763. What is the percentage increase?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "18"
+      },
+      {
+        "id": "b",
+        "text": "9"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "10"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The increase is 763 − 700 = 63.",
+      "Divide by the original price, then multiply by 100.",
+      "The answer is 9."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-percent-increase",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-discount-tax_05",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "An item costs $500. A 10% discount is applied, followed by 5% tax on the discounted price. What is the final cost in dollars?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "947/2"
+      },
+      {
+        "id": "b",
+        "text": "945"
+      },
+      {
+        "id": "c",
+        "text": "945/2"
+      },
+      {
+        "id": "d",
+        "text": "943/2"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "After the discount, the price is 450.",
+      "Apply tax by multiplying that sale price by 1.05; do not add the two percentages.",
+      "The answer is 945/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-discount-tax",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-reverse-percent_05",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "After a 25% decrease, an account has $600. What was its balance before the decrease?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "801"
+      },
+      {
+        "id": "b",
+        "text": "799"
+      },
+      {
+        "id": "c",
+        "text": "1600"
+      },
+      {
+        "id": "d",
+        "text": "800"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The new balance is 75% of the old balance: 0.75B = 600.",
+      "Divide by 0.75.",
+      "The answer is 800."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-reverse-percent",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-frequency-mean_05",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "The table lists data values and their frequencies. What is the mean of the six observations?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "15/2"
+      },
+      {
+        "id": "b",
+        "text": "19/2"
+      },
+      {
+        "id": "c",
+        "text": "17/2"
+      },
+      {
+        "id": "d",
+        "text": "17"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The weighted sum is 2(5) + 3(9) + (14) = 51.",
+      "Divide by the total frequency, 6.",
+      "The answer is 17/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-mean",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          5,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          14,
+          1
+        ]
+      ],
+      "caption": "Frequency distribution of six observations."
+    }
+  },
+  {
+    "id": "cbv1_d-frequency-median_05",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "What is the median of the observations represented in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "8"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "14"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "There are six values, so average the third and fourth in sorted order.",
+      "Both middle observations equal 7.",
+      "The answer is 7."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-median",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          5,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          12,
+          1
+        ]
+      ],
+      "caption": "Six ordered observations represented by frequencies."
+    }
+  },
+  {
+    "id": "cbv1_d-spread-shift_05",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "Data set A is 5, 8, 11. Set B is formed by adding 8 to every value in A. Which comparison is correct?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The mean increases by 8; the standard deviation stays the same."
+      },
+      {
+        "id": "b",
+        "text": "The mean stays the same; the standard deviation increases."
+      },
+      {
+        "id": "c",
+        "text": "Both the mean and standard deviation stay the same."
+      },
+      {
+        "id": "d",
+        "text": "Both the mean and standard deviation increase by 8."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Adding one constant shifts every observation equally.",
+      "Distances from the mean do not change, so the standard deviation is unchanged.",
+      "Therefore: The mean increases by 8; the standard deviation stays the same.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-spread-shift",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-scatter-prediction_05",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "A scatterplot and the fitted line y = 2x + 5 are shown. What y-value does the model predict at x = 6?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "34"
+      },
+      {
+        "id": "b",
+        "text": "18"
+      },
+      {
+        "id": "c",
+        "text": "16"
+      },
+      {
+        "id": "d",
+        "text": "17"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "A prediction uses the fitted line, not the nearest observed point.",
+      "Substitute x = 6 into 2x + 5.",
+      "The answer is 17."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-prediction",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          5
+        ]
+      ],
+      "points": [
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          5,
+          15
+        ]
+      ],
+      "caption": "Observed points and fitted line y = 2x + 5."
+    }
+  },
+  {
+    "id": "cbv1_d-scatter-residual_05",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "The model is y = 2x + 5. At x = 7, an observation is 22. What is its residual, defined as observed minus predicted?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The predicted value is 2(7) + 5 = 19.",
+      "Subtract: 22 − 19.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-residual",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          5
+        ]
+      ],
+      "points": [
+        [
+          7,
+          22
+        ]
+      ],
+      "caption": "The marked point is the observation being compared with the fitted line."
+    }
+  },
+  {
+    "id": "cbv1_d-model-comparison_05",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "Which type of model best represents the pattern in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Linear decay, because each output is half the previous output."
+      },
+      {
+        "id": "b",
+        "text": "A constant model, because all outputs are equal."
+      },
+      {
+        "id": "c",
+        "text": "Linear growth, because the output increases by a constant amount."
+      },
+      {
+        "id": "d",
+        "text": "Exponential growth, because each equal input step doubles the output."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "For equal input steps, the output ratios are constant at 2.",
+      "The output differences are not constant, so the pattern is not linear.",
+      "Therefore: Exponential growth, because each equal input step doubles the output.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-model-comparison",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "x",
+        "y"
+      ],
+      "rows": [
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          20
+        ],
+        [
+          3,
+          40
+        ]
+      ],
+      "caption": "Values for equal input steps."
+    }
+  },
+  {
+    "id": "cbv1_d-two-way-conditional_05",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "medium",
+    "prompt": "A member of Club A is selected at random. Using the table, what is the probability the member plays tennis?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5/9"
+      },
+      {
+        "id": "b",
+        "text": "4/9"
+      },
+      {
+        "id": "c",
+        "text": "8/39"
+      },
+      {
+        "id": "d",
+        "text": "4/5"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Conditioning on Club A restricts the sample space to 18 members.",
+      "Of those, 8 play tennis; divide favourable outcomes by that group total.",
+      "The answer is 4/9."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-two-way-conditional",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Group",
+        "Plays tennis",
+        "Does not play tennis"
+      ],
+      "rows": [
+        [
+          "Club A",
+          8,
+          10
+        ],
+        [
+          "Club B",
+          12,
+          9
+        ]
+      ],
+      "caption": "Club membership and tennis participation."
+    }
+  },
+  {
+    "id": "cbv1_d-complement_05",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "easy",
+    "prompt": "A bag contains 7 green and 3 blue tokens. One is drawn at random. What is the probability it is not green?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "7/10"
+      },
+      {
+        "id": "b",
+        "text": "3/10"
+      },
+      {
+        "id": "c",
+        "text": "3/7"
+      },
+      {
+        "id": "d",
+        "text": "1/10"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "There are 10 equally likely tokens.",
+      "Not green means blue, so count the three blue tokens.",
+      "The answer is 3/10."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-complement",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-margin-interval_05",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "easy",
+    "prompt": "A poll estimates support at 57% with a margin of error of 7 percentage points. What is the upper endpoint of the interval, in percent?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "128"
+      },
+      {
+        "id": "b",
+        "text": "63"
+      },
+      {
+        "id": "c",
+        "text": "64"
+      },
+      {
+        "id": "d",
+        "text": "65"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Add the margin of error to the estimate.",
+      "57 + 7 gives the upper endpoint.",
+      "The answer is 64."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-margin-interval",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-estimate_05",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "In a random sample of 100 trees, 17 have a condition. If the park has 2500 trees, how many trees are estimated to have the condition?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "425"
+      },
+      {
+        "id": "b",
+        "text": "424"
+      },
+      {
+        "id": "c",
+        "text": "850"
+      },
+      {
+        "id": "d",
+        "text": "426"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The sample proportion is 17/100.",
+      "Multiply that proportion by the population size; this is an estimate, not an exact census count.",
+      "The answer is 425."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-estimate",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-precision_05",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "Surveys A and B use random samples of 300 and 1200 people from the same population. All else equal, at the same confidence level, which is expected to have a smaller margin of error?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Their margins must be identical because confidence levels match."
+      },
+      {
+        "id": "b",
+        "text": "Survey A, because its sample is smaller."
+      },
+      {
+        "id": "c",
+        "text": "Survey B must have zero margin of error."
+      },
+      {
+        "id": "d",
+        "text": "Survey B, because its random sample is larger."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "A larger random sample generally reduces sampling variability.",
+      "This comparison assumes the other conditions are the same.",
+      "Therefore: Survey B, because its random sample is larger.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-precision",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-sampling-scope_05",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "medium",
+    "prompt": "A district has 15 schools. A researcher randomly samples students only from a science club with 55 members. Which population is supported by that sampling design?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The results can be generalised to the club membership that was randomly sampled."
+      },
+      {
+        "id": "b",
+        "text": "All students in every school in the country."
+      },
+      {
+        "id": "c",
+        "text": "All students in the district, because the sample was random."
+      },
+      {
+        "id": "d",
+        "text": "Only adults in the district, because students belong to families."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The sampling frame is the club, not the whole district.",
+      "Random selection supports inference to the population from which the random sample was drawn.",
+      "Therefore: The results can be generalised to the club membership that was randomly sampled.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sampling-scope",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-random-assignment_05",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "hard",
+    "prompt": "A study recruits 110 volunteers and randomly assigns them to two exercise routines for 7 weeks. Which statement about the design is justified?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness."
+      },
+      {
+        "id": "b",
+        "text": "A volunteer sample guarantees the result applies to all people."
+      },
+      {
+        "id": "c",
+        "text": "Random assignment prevents any causal comparison."
+      },
+      {
+        "id": "d",
+        "text": "Random assignment guarantees every person will respond identically."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Random assignment helps isolate a treatment effect between the study groups.",
+      "A volunteer sample is not automatically representative of a broader population.",
+      "Therefore: Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness.."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "d-random-assignment",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-unit-rate_06",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "easy",
+    "prompt": "A machine fills 144 bottles in 6 minutes at a constant rate. How many bottles does it fill per minute?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "48"
+      },
+      {
+        "id": "b",
+        "text": "23"
+      },
+      {
+        "id": "c",
+        "text": "25"
+      },
+      {
+        "id": "d",
+        "text": "24"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Divide the total number of bottles by the number of minutes.",
+      "144/6 gives the unit rate.",
+      "The answer is 24."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-unit-rate",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-compound-units_06",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "medium",
+    "prompt": "A belt moves 300 centimetres per minute. Using 100 centimetres = 1 metre and 60 minutes = 1 hour, what is the speed in metres per hour?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "181"
+      },
+      {
+        "id": "b",
+        "text": "360"
+      },
+      {
+        "id": "c",
+        "text": "180"
+      },
+      {
+        "id": "d",
+        "text": "179"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Convert to metres per minute: 300/100.",
+      "Multiply by 60 minutes per hour; units cancel to metres per hour.",
+      "The answer is 180."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-compound-units",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-percent-increase_06",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "A price increases from $800 to $880. What is the percentage increase?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "11"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "20"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The increase is 880 − 800 = 80.",
+      "Divide by the original price, then multiply by 100.",
+      "The answer is 10."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-percent-increase",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-discount-tax_06",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "An item costs $600. A 10% discount is applied, followed by 5% tax on the discounted price. What is the final cost in dollars?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "1134"
+      },
+      {
+        "id": "b",
+        "text": "567"
+      },
+      {
+        "id": "c",
+        "text": "566"
+      },
+      {
+        "id": "d",
+        "text": "568"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "After the discount, the price is 540.",
+      "Apply tax by multiplying that sale price by 1.05; do not add the two percentages.",
+      "The answer is 567."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-discount-tax",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-reverse-percent_06",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "After a 25% decrease, an account has $675. What was its balance before the decrease?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "1800"
+      },
+      {
+        "id": "b",
+        "text": "899"
+      },
+      {
+        "id": "c",
+        "text": "900"
+      },
+      {
+        "id": "d",
+        "text": "901"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The new balance is 75% of the old balance: 0.75B = 675.",
+      "Divide by 0.75.",
+      "The answer is 900."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-reverse-percent",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-frequency-mean_06",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "The table lists data values and their frequencies. What is the mean of the six observations?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "19/2"
+      },
+      {
+        "id": "b",
+        "text": "21/2"
+      },
+      {
+        "id": "c",
+        "text": "17/2"
+      },
+      {
+        "id": "d",
+        "text": "19"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The weighted sum is 2(6) + 3(10) + (15) = 57.",
+      "Divide by the total frequency, 6.",
+      "The answer is 19/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-mean",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          6,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "caption": "Frequency distribution of six observations."
+    }
+  },
+  {
+    "id": "cbv1_d-frequency-median_06",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "What is the median of the observations represented in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "9"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "16"
+      },
+      {
+        "id": "d",
+        "text": "7"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "There are six values, so average the third and fourth in sorted order.",
+      "Both middle observations equal 8.",
+      "The answer is 8."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-median",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          6,
+          2
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          13,
+          1
+        ]
+      ],
+      "caption": "Six ordered observations represented by frequencies."
+    }
+  },
+  {
+    "id": "cbv1_d-spread-shift_06",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "Data set A is 6, 9, 12. Set B is formed by adding 9 to every value in A. Which comparison is correct?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The mean increases by 9; the standard deviation stays the same."
+      },
+      {
+        "id": "b",
+        "text": "The mean stays the same; the standard deviation increases."
+      },
+      {
+        "id": "c",
+        "text": "Both the mean and standard deviation increase by 9."
+      },
+      {
+        "id": "d",
+        "text": "Both the mean and standard deviation stay the same."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Adding one constant shifts every observation equally.",
+      "Distances from the mean do not change, so the standard deviation is unchanged.",
+      "Therefore: The mean increases by 9; the standard deviation stays the same.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-spread-shift",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-scatter-prediction_06",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "A scatterplot and the fitted line y = 2x + 6 are shown. What y-value does the model predict at x = 6?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "19"
+      },
+      {
+        "id": "b",
+        "text": "18"
+      },
+      {
+        "id": "c",
+        "text": "17"
+      },
+      {
+        "id": "d",
+        "text": "36"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "A prediction uses the fitted line, not the nearest observed point.",
+      "Substitute x = 6 into 2x + 6.",
+      "The answer is 18."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-prediction",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          6
+        ]
+      ],
+      "points": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          5,
+          16
+        ]
+      ],
+      "caption": "Observed points and fitted line y = 2x + 6."
+    }
+  },
+  {
+    "id": "cbv1_d-scatter-residual_06",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "The model is y = 2x + 6. At x = 8, an observation is 25. What is its residual, defined as observed minus predicted?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "6"
+      },
+      {
+        "id": "b",
+        "text": "3"
+      },
+      {
+        "id": "c",
+        "text": "2"
+      },
+      {
+        "id": "d",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The predicted value is 2(8) + 6 = 22.",
+      "Subtract: 25 − 22.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-residual",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          6
+        ]
+      ],
+      "points": [
+        [
+          8,
+          25
+        ]
+      ],
+      "caption": "The marked point is the observation being compared with the fitted line."
+    }
+  },
+  {
+    "id": "cbv1_d-model-comparison_06",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "Which type of model best represents the pattern in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A constant model, because all outputs are equal."
+      },
+      {
+        "id": "b",
+        "text": "Linear growth, because the output increases by a constant amount."
+      },
+      {
+        "id": "c",
+        "text": "Exponential growth, because each equal input step doubles the output."
+      },
+      {
+        "id": "d",
+        "text": "Linear decay, because each output is half the previous output."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "For equal input steps, the output ratios are constant at 2.",
+      "The output differences are not constant, so the pattern is not linear.",
+      "Therefore: Exponential growth, because each equal input step doubles the output.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-model-comparison",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "x",
+        "y"
+      ],
+      "rows": [
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          2,
+          24
+        ],
+        [
+          3,
+          48
+        ]
+      ],
+      "caption": "Values for equal input steps."
+    }
+  },
+  {
+    "id": "cbv1_d-two-way-conditional_06",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "medium",
+    "prompt": "A member of Club A is selected at random. Using the table, what is the probability the member plays tennis?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "9/20"
+      },
+      {
+        "id": "b",
+        "text": "9/11"
+      },
+      {
+        "id": "c",
+        "text": "11/20"
+      },
+      {
+        "id": "d",
+        "text": "9/44"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Conditioning on Club A restricts the sample space to 20 members.",
+      "Of those, 9 play tennis; divide favourable outcomes by that group total.",
+      "The answer is 9/20."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-two-way-conditional",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Group",
+        "Plays tennis",
+        "Does not play tennis"
+      ],
+      "rows": [
+        [
+          "Club A",
+          9,
+          11
+        ],
+        [
+          "Club B",
+          14,
+          10
+        ]
+      ],
+      "caption": "Club membership and tennis participation."
+    }
+  },
+  {
+    "id": "cbv1_d-complement_06",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "easy",
+    "prompt": "A bag contains 8 green and 3 blue tokens. One is drawn at random. What is the probability it is not green?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3/8"
+      },
+      {
+        "id": "b",
+        "text": "3/11"
+      },
+      {
+        "id": "c",
+        "text": "8/11"
+      },
+      {
+        "id": "d",
+        "text": "1/11"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "There are 11 equally likely tokens.",
+      "Not green means blue, so count the three blue tokens.",
+      "The answer is 3/11."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-complement",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-margin-interval_06",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "easy",
+    "prompt": "A poll estimates support at 58% with a margin of error of 8 percentage points. What is the upper endpoint of the interval, in percent?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "67"
+      },
+      {
+        "id": "b",
+        "text": "65"
+      },
+      {
+        "id": "c",
+        "text": "66"
+      },
+      {
+        "id": "d",
+        "text": "132"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Add the margin of error to the estimate.",
+      "58 + 8 gives the upper endpoint.",
+      "The answer is 66."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-margin-interval",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-estimate_06",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "In a random sample of 100 trees, 18 have a condition. If the park has 2600 trees, how many trees are estimated to have the condition?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "469"
+      },
+      {
+        "id": "b",
+        "text": "468"
+      },
+      {
+        "id": "c",
+        "text": "467"
+      },
+      {
+        "id": "d",
+        "text": "936"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The sample proportion is 18/100.",
+      "Multiply that proportion by the population size; this is an estimate, not an exact census count.",
+      "The answer is 468."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-estimate",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-precision_06",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "Surveys A and B use random samples of 350 and 1400 people from the same population. All else equal, at the same confidence level, which is expected to have a smaller margin of error?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Survey B must have zero margin of error."
+      },
+      {
+        "id": "b",
+        "text": "Their margins must be identical because confidence levels match."
+      },
+      {
+        "id": "c",
+        "text": "Survey A, because its sample is smaller."
+      },
+      {
+        "id": "d",
+        "text": "Survey B, because its random sample is larger."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "A larger random sample generally reduces sampling variability.",
+      "This comparison assumes the other conditions are the same.",
+      "Therefore: Survey B, because its random sample is larger.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-precision",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-sampling-scope_06",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "medium",
+    "prompt": "A district has 16 schools. A researcher randomly samples students only from a science club with 60 members. Which population is supported by that sampling design?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "All students in the district, because the sample was random."
+      },
+      {
+        "id": "b",
+        "text": "Only adults in the district, because students belong to families."
+      },
+      {
+        "id": "c",
+        "text": "All students in every school in the country."
+      },
+      {
+        "id": "d",
+        "text": "The results can be generalised to the club membership that was randomly sampled."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The sampling frame is the club, not the whole district.",
+      "Random selection supports inference to the population from which the random sample was drawn.",
+      "Therefore: The results can be generalised to the club membership that was randomly sampled.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sampling-scope",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-random-assignment_06",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "hard",
+    "prompt": "A study recruits 120 volunteers and randomly assigns them to two exercise routines for 8 weeks. Which statement about the design is justified?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness."
+      },
+      {
+        "id": "b",
+        "text": "Random assignment guarantees every person will respond identically."
+      },
+      {
+        "id": "c",
+        "text": "Random assignment prevents any causal comparison."
+      },
+      {
+        "id": "d",
+        "text": "A volunteer sample guarantees the result applies to all people."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Random assignment helps isolate a treatment effect between the study groups.",
+      "A volunteer sample is not automatically representative of a broader population.",
+      "Therefore: Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness.."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "d-random-assignment",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-unit-rate_07",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "easy",
+    "prompt": "A machine fills 168 bottles in 6 minutes at a constant rate. How many bottles does it fill per minute?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "28",
+    "explanationSteps": [
+      "Divide the total number of bottles by the number of minutes.",
+      "168/6 gives the unit rate.",
+      "The answer is 28."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-unit-rate",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-compound-units_07",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "medium",
+    "prompt": "A belt moves 350 centimetres per minute. Using 100 centimetres = 1 metre and 60 minutes = 1 hour, what is the speed in metres per hour?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "210",
+    "explanationSteps": [
+      "Convert to metres per minute: 350/100.",
+      "Multiply by 60 minutes per hour; units cancel to metres per hour.",
+      "The answer is 210."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-compound-units",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-percent-increase_07",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "A price increases from $900 to $999. What is the percentage increase?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "11",
+    "explanationSteps": [
+      "The increase is 999 − 900 = 99.",
+      "Divide by the original price, then multiply by 100.",
+      "The answer is 11."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-percent-increase",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-discount-tax_07",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "An item costs $700. A 10% discount is applied, followed by 5% tax on the discounted price. What is the final cost in dollars?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "1323/2",
+    "explanationSteps": [
+      "After the discount, the price is 630.",
+      "Apply tax by multiplying that sale price by 1.05; do not add the two percentages.",
+      "The answer is 1323/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-discount-tax",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-reverse-percent_07",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "After a 25% decrease, an account has $750. What was its balance before the decrease?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "1000",
+    "explanationSteps": [
+      "The new balance is 75% of the old balance: 0.75B = 750.",
+      "Divide by 0.75.",
+      "The answer is 1000."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-reverse-percent",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-frequency-mean_07",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "The table lists data values and their frequencies. What is the mean of the six observations?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "21/2",
+    "explanationSteps": [
+      "The weighted sum is 2(7) + 3(11) + (16) = 63.",
+      "Divide by the total frequency, 6.",
+      "The answer is 21/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-mean",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          7,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          16,
+          1
+        ]
+      ],
+      "caption": "Frequency distribution of six observations."
+    }
+  },
+  {
+    "id": "cbv1_d-frequency-median_07",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "What is the median of the observations represented in the table?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "9",
+    "explanationSteps": [
+      "There are six values, so average the third and fourth in sorted order.",
+      "Both middle observations equal 9.",
+      "The answer is 9."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-median",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          7,
+          2
+        ],
+        [
+          9,
+          3
+        ],
+        [
+          14,
+          1
+        ]
+      ],
+      "caption": "Six ordered observations represented by frequencies."
+    }
+  },
+  {
+    "id": "cbv1_d-spread-shift_07",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "Data set A is 7, 10, 13. Set B is formed by adding 10 to every value in A. Which comparison is correct?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both the mean and standard deviation increase by 10."
+      },
+      {
+        "id": "b",
+        "text": "Both the mean and standard deviation stay the same."
+      },
+      {
+        "id": "c",
+        "text": "The mean increases by 10; the standard deviation stays the same."
+      },
+      {
+        "id": "d",
+        "text": "The mean stays the same; the standard deviation increases."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Adding one constant shifts every observation equally.",
+      "Distances from the mean do not change, so the standard deviation is unchanged.",
+      "Therefore: The mean increases by 10; the standard deviation stays the same.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-spread-shift",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-scatter-prediction_07",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "A scatterplot and the fitted line y = 2x + 7 are shown. What y-value does the model predict at x = 6?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "19",
+    "explanationSteps": [
+      "A prediction uses the fitted line, not the nearest observed point.",
+      "Substitute x = 6 into 2x + 7.",
+      "The answer is 19."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-prediction",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          7
+        ]
+      ],
+      "points": [
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          12
+        ],
+        [
+          3,
+          12
+        ],
+        [
+          4,
+          16
+        ],
+        [
+          5,
+          17
+        ]
+      ],
+      "caption": "Observed points and fitted line y = 2x + 7."
+    }
+  },
+  {
+    "id": "cbv1_d-scatter-residual_07",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "The model is y = 2x + 7. At x = 9, an observation is 28. What is its residual, defined as observed minus predicted?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "3",
+    "explanationSteps": [
+      "The predicted value is 2(9) + 7 = 25.",
+      "Subtract: 28 − 25.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-residual",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          7
+        ]
+      ],
+      "points": [
+        [
+          9,
+          28
+        ]
+      ],
+      "caption": "The marked point is the observation being compared with the fitted line."
+    }
+  },
+  {
+    "id": "cbv1_d-model-comparison_07",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "Which type of model best represents the pattern in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Linear growth, because the output increases by a constant amount."
+      },
+      {
+        "id": "b",
+        "text": "Linear decay, because each output is half the previous output."
+      },
+      {
+        "id": "c",
+        "text": "A constant model, because all outputs are equal."
+      },
+      {
+        "id": "d",
+        "text": "Exponential growth, because each equal input step doubles the output."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "For equal input steps, the output ratios are constant at 2.",
+      "The output differences are not constant, so the pattern is not linear.",
+      "Therefore: Exponential growth, because each equal input step doubles the output.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-model-comparison",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "x",
+        "y"
+      ],
+      "rows": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          2,
+          28
+        ],
+        [
+          3,
+          56
+        ]
+      ],
+      "caption": "Values for equal input steps."
+    }
+  },
+  {
+    "id": "cbv1_d-two-way-conditional_07",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "medium",
+    "prompt": "A member of Club A is selected at random. Using the table, what is the probability the member plays tennis?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "5/11",
+    "explanationSteps": [
+      "Conditioning on Club A restricts the sample space to 22 members.",
+      "Of those, 10 play tennis; divide favourable outcomes by that group total.",
+      "The answer is 5/11."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-two-way-conditional",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Group",
+        "Plays tennis",
+        "Does not play tennis"
+      ],
+      "rows": [
+        [
+          "Club A",
+          10,
+          12
+        ],
+        [
+          "Club B",
+          16,
+          11
+        ]
+      ],
+      "caption": "Club membership and tennis participation."
+    }
+  },
+  {
+    "id": "cbv1_d-complement_07",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "easy",
+    "prompt": "A bag contains 9 green and 3 blue tokens. One is drawn at random. What is the probability it is not green?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "1/4",
+    "explanationSteps": [
+      "There are 12 equally likely tokens.",
+      "Not green means blue, so count the three blue tokens.",
+      "The answer is 1/4."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-complement",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-margin-interval_07",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "easy",
+    "prompt": "A poll estimates support at 59% with a margin of error of 9 percentage points. What is the upper endpoint of the interval, in percent?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "68",
+    "explanationSteps": [
+      "Add the margin of error to the estimate.",
+      "59 + 9 gives the upper endpoint.",
+      "The answer is 68."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-margin-interval",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-estimate_07",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "In a random sample of 100 trees, 19 have a condition. If the park has 2700 trees, how many trees are estimated to have the condition?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "513",
+    "explanationSteps": [
+      "The sample proportion is 19/100.",
+      "Multiply that proportion by the population size; this is an estimate, not an exact census count.",
+      "The answer is 513."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-estimate",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-precision_07",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "Surveys A and B use random samples of 400 and 1600 people from the same population. All else equal, at the same confidence level, which is expected to have a smaller margin of error?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Survey B, because its random sample is larger."
+      },
+      {
+        "id": "b",
+        "text": "Survey B must have zero margin of error."
+      },
+      {
+        "id": "c",
+        "text": "Survey A, because its sample is smaller."
+      },
+      {
+        "id": "d",
+        "text": "Their margins must be identical because confidence levels match."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "A larger random sample generally reduces sampling variability.",
+      "This comparison assumes the other conditions are the same.",
+      "Therefore: Survey B, because its random sample is larger.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-precision",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-sampling-scope_07",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "medium",
+    "prompt": "A district has 17 schools. A researcher randomly samples students only from a science club with 65 members. Which population is supported by that sampling design?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only adults in the district, because students belong to families."
+      },
+      {
+        "id": "b",
+        "text": "All students in every school in the country."
+      },
+      {
+        "id": "c",
+        "text": "The results can be generalised to the club membership that was randomly sampled."
+      },
+      {
+        "id": "d",
+        "text": "All students in the district, because the sample was random."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The sampling frame is the club, not the whole district.",
+      "Random selection supports inference to the population from which the random sample was drawn.",
+      "Therefore: The results can be generalised to the club membership that was randomly sampled.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sampling-scope",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-random-assignment_07",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "hard",
+    "prompt": "A study recruits 130 volunteers and randomly assigns them to two exercise routines for 9 weeks. Which statement about the design is justified?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "A volunteer sample guarantees the result applies to all people."
+      },
+      {
+        "id": "b",
+        "text": "Random assignment guarantees every person will respond identically."
+      },
+      {
+        "id": "c",
+        "text": "Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness."
+      },
+      {
+        "id": "d",
+        "text": "Random assignment prevents any causal comparison."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Random assignment helps isolate a treatment effect between the study groups.",
+      "A volunteer sample is not automatically representative of a broader population.",
+      "Therefore: Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness.."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "d-random-assignment",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-unit-rate_08",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "easy",
+    "prompt": "A machine fills 192 bottles in 6 minutes at a constant rate. How many bottles does it fill per minute?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "64"
+      },
+      {
+        "id": "b",
+        "text": "33"
+      },
+      {
+        "id": "c",
+        "text": "31"
+      },
+      {
+        "id": "d",
+        "text": "32"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Divide the total number of bottles by the number of minutes.",
+      "192/6 gives the unit rate.",
+      "The answer is 32."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-unit-rate",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-compound-units_08",
+    "topic": "data-analysis",
+    "subtopic": "ratios-units",
+    "difficulty": "medium",
+    "prompt": "A belt moves 400 centimetres per minute. Using 100 centimetres = 1 metre and 60 minutes = 1 hour, what is the speed in metres per hour?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "241"
+      },
+      {
+        "id": "b",
+        "text": "239"
+      },
+      {
+        "id": "c",
+        "text": "240"
+      },
+      {
+        "id": "d",
+        "text": "480"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Convert to metres per minute: 400/100.",
+      "Multiply by 60 minutes per hour; units cancel to metres per hour.",
+      "The answer is 240."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-compound-units",
+    "alignment": {
+      "skillId": "ratios-units",
+      "officialSkill": "Ratios, rates, proportional relationships, and units",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-percent-increase_08",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "A price increases from $1000 to $1120. What is the percentage increase?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "13"
+      },
+      {
+        "id": "b",
+        "text": "12"
+      },
+      {
+        "id": "c",
+        "text": "24"
+      },
+      {
+        "id": "d",
+        "text": "11"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The increase is 1120 − 1000 = 120.",
+      "Divide by the original price, then multiply by 100.",
+      "The answer is 12."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-percent-increase",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-discount-tax_08",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "An item costs $800. A 10% discount is applied, followed by 5% tax on the discounted price. What is the final cost in dollars?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "1512"
+      },
+      {
+        "id": "b",
+        "text": "756"
+      },
+      {
+        "id": "c",
+        "text": "757"
+      },
+      {
+        "id": "d",
+        "text": "755"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "After the discount, the price is 720.",
+      "Apply tax by multiplying that sale price by 1.05; do not add the two percentages.",
+      "The answer is 756."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-discount-tax",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-reverse-percent_08",
+    "topic": "data-analysis",
+    "subtopic": "percentages",
+    "difficulty": "medium",
+    "prompt": "After a 25% decrease, an account has $825. What was its balance before the decrease?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "1100"
+      },
+      {
+        "id": "b",
+        "text": "2200"
+      },
+      {
+        "id": "c",
+        "text": "1099"
+      },
+      {
+        "id": "d",
+        "text": "1101"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The new balance is 75% of the old balance: 0.75B = 825.",
+      "Divide by 0.75.",
+      "The answer is 1100."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-reverse-percent",
+    "alignment": {
+      "skillId": "percentages",
+      "officialSkill": "Percentages",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-frequency-mean_08",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "The table lists data values and their frequencies. What is the mean of the six observations?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "21/2"
+      },
+      {
+        "id": "b",
+        "text": "25/2"
+      },
+      {
+        "id": "c",
+        "text": "23/2"
+      },
+      {
+        "id": "d",
+        "text": "23"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The weighted sum is 2(8) + 3(12) + (17) = 69.",
+      "Divide by the total frequency, 6.",
+      "The answer is 23/2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-mean",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          8,
+          2
+        ],
+        [
+          12,
+          3
+        ],
+        [
+          17,
+          1
+        ]
+      ],
+      "caption": "Frequency distribution of six observations."
+    }
+  },
+  {
+    "id": "cbv1_d-frequency-median_08",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "What is the median of the observations represented in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "20"
+      },
+      {
+        "id": "b",
+        "text": "9"
+      },
+      {
+        "id": "c",
+        "text": "10"
+      },
+      {
+        "id": "d",
+        "text": "11"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "There are six values, so average the third and fourth in sorted order.",
+      "Both middle observations equal 10.",
+      "The answer is 10."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-frequency-median",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Value",
+        "Frequency"
+      ],
+      "rows": [
+        [
+          8,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          15,
+          1
+        ]
+      ],
+      "caption": "Six ordered observations represented by frequencies."
+    }
+  },
+  {
+    "id": "cbv1_d-spread-shift_08",
+    "topic": "data-analysis",
+    "subtopic": "one-variable-data",
+    "difficulty": "medium",
+    "prompt": "Data set A is 8, 11, 14. Set B is formed by adding 11 to every value in A. Which comparison is correct?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "The mean stays the same; the standard deviation increases."
+      },
+      {
+        "id": "b",
+        "text": "Both the mean and standard deviation stay the same."
+      },
+      {
+        "id": "c",
+        "text": "Both the mean and standard deviation increase by 11."
+      },
+      {
+        "id": "d",
+        "text": "The mean increases by 11; the standard deviation stays the same."
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Adding one constant shifts every observation equally.",
+      "Distances from the mean do not change, so the standard deviation is unchanged.",
+      "Therefore: The mean increases by 11; the standard deviation stays the same.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-spread-shift",
+    "alignment": {
+      "skillId": "one-variable-data",
+      "officialSkill": "One-variable data: distributions, center, and spread",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-scatter-prediction_08",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "A scatterplot and the fitted line y = 2x + 8 are shown. What y-value does the model predict at x = 6?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "19"
+      },
+      {
+        "id": "b",
+        "text": "40"
+      },
+      {
+        "id": "c",
+        "text": "21"
+      },
+      {
+        "id": "d",
+        "text": "20"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "A prediction uses the fitted line, not the nearest observed point.",
+      "Substitute x = 6 into 2x + 8.",
+      "The answer is 20."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-prediction",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          8
+        ]
+      ],
+      "points": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          5,
+          18
+        ]
+      ],
+      "caption": "Observed points and fitted line y = 2x + 8."
+    }
+  },
+  {
+    "id": "cbv1_d-scatter-residual_08",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "The model is y = 2x + 8. At x = 10, an observation is 31. What is its residual, defined as observed minus predicted?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "2"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The predicted value is 2(10) + 8 = 28.",
+      "Subtract: 31 − 28.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-scatter-residual",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "graph",
+      "lines": [
+        [
+          2,
+          8
+        ]
+      ],
+      "points": [
+        [
+          10,
+          31
+        ]
+      ],
+      "caption": "The marked point is the observation being compared with the fitted line."
+    }
+  },
+  {
+    "id": "cbv1_d-model-comparison_08",
+    "topic": "data-analysis",
+    "subtopic": "two-variable-data",
+    "difficulty": "medium",
+    "prompt": "Which type of model best represents the pattern in the table?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Linear decay, because each output is half the previous output."
+      },
+      {
+        "id": "b",
+        "text": "Linear growth, because the output increases by a constant amount."
+      },
+      {
+        "id": "c",
+        "text": "Exponential growth, because each equal input step doubles the output."
+      },
+      {
+        "id": "d",
+        "text": "A constant model, because all outputs are equal."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "For equal input steps, the output ratios are constant at 2.",
+      "The output differences are not constant, so the pattern is not linear.",
+      "Therefore: Exponential growth, because each equal input step doubles the output.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-model-comparison",
+    "alignment": {
+      "skillId": "two-variable-data",
+      "officialSkill": "Two-variable data: models and scatterplots",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "x",
+        "y"
+      ],
+      "rows": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          32
+        ],
+        [
+          3,
+          64
+        ]
+      ],
+      "caption": "Values for equal input steps."
+    }
+  },
+  {
+    "id": "cbv1_d-two-way-conditional_08",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "medium",
+    "prompt": "A member of Club A is selected at random. Using the table, what is the probability the member plays tennis?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "13/24"
+      },
+      {
+        "id": "b",
+        "text": "11/13"
+      },
+      {
+        "id": "c",
+        "text": "11/24"
+      },
+      {
+        "id": "d",
+        "text": "11/54"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Conditioning on Club A restricts the sample space to 24 members.",
+      "Of those, 11 play tennis; divide favourable outcomes by that group total.",
+      "The answer is 11/24."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-two-way-conditional",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check",
+    "stimulus": {
+      "kind": "table",
+      "headers": [
+        "Group",
+        "Plays tennis",
+        "Does not play tennis"
+      ],
+      "rows": [
+        [
+          "Club A",
+          11,
+          13
+        ],
+        [
+          "Club B",
+          18,
+          12
+        ]
+      ],
+      "caption": "Club membership and tennis participation."
+    }
+  },
+  {
+    "id": "cbv1_d-complement_08",
+    "topic": "data-analysis",
+    "subtopic": "probability",
+    "difficulty": "easy",
+    "prompt": "A bag contains 10 green and 3 blue tokens. One is drawn at random. What is the probability it is not green?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "10/13"
+      },
+      {
+        "id": "b",
+        "text": "1/13"
+      },
+      {
+        "id": "c",
+        "text": "3/13"
+      },
+      {
+        "id": "d",
+        "text": "3/10"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "There are 13 equally likely tokens.",
+      "Not green means blue, so count the three blue tokens.",
+      "The answer is 3/13."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-complement",
+    "alignment": {
+      "skillId": "probability",
+      "officialSkill": "Probability and conditional probability",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-margin-interval_08",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "easy",
+    "prompt": "A poll estimates support at 60% with a margin of error of 10 percentage points. What is the upper endpoint of the interval, in percent?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "140"
+      },
+      {
+        "id": "b",
+        "text": "71"
+      },
+      {
+        "id": "c",
+        "text": "69"
+      },
+      {
+        "id": "d",
+        "text": "70"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Add the margin of error to the estimate.",
+      "60 + 10 gives the upper endpoint.",
+      "The answer is 70."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "d-margin-interval",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-estimate_08",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "In a random sample of 100 trees, 20 have a condition. If the park has 2800 trees, how many trees are estimated to have the condition?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "560"
+      },
+      {
+        "id": "b",
+        "text": "559"
+      },
+      {
+        "id": "c",
+        "text": "561"
+      },
+      {
+        "id": "d",
+        "text": "1120"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The sample proportion is 20/100.",
+      "Multiply that proportion by the population size; this is an estimate, not an exact census count.",
+      "The answer is 560."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-estimate",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_d-sample-precision_08",
+    "topic": "data-analysis",
+    "subtopic": "inference",
+    "difficulty": "medium",
+    "prompt": "Surveys A and B use random samples of 450 and 1800 people from the same population. All else equal, at the same confidence level, which is expected to have a smaller margin of error?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Survey B, because its random sample is larger."
+      },
+      {
+        "id": "b",
+        "text": "Survey A, because its sample is smaller."
+      },
+      {
+        "id": "c",
+        "text": "Survey B must have zero margin of error."
+      },
+      {
+        "id": "d",
+        "text": "Their margins must be identical because confidence levels match."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "A larger random sample generally reduces sampling variability.",
+      "This comparison assumes the other conditions are the same.",
+      "Therefore: Survey B, because its random sample is larger.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sample-precision",
+    "alignment": {
+      "skillId": "inference",
+      "officialSkill": "Inference from sample statistics and margin of error",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-sampling-scope_08",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "medium",
+    "prompt": "A district has 18 schools. A researcher randomly samples students only from a science club with 70 members. Which population is supported by that sampling design?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "All students in the district, because the sample was random."
+      },
+      {
+        "id": "b",
+        "text": "Only adults in the district, because students belong to families."
+      },
+      {
+        "id": "c",
+        "text": "The results can be generalised to the club membership that was randomly sampled."
+      },
+      {
+        "id": "d",
+        "text": "All students in every school in the country."
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The sampling frame is the club, not the whole district.",
+      "Random selection supports inference to the population from which the random sample was drawn.",
+      "Therefore: The results can be generalised to the club membership that was randomly sampled.."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "d-sampling-scope",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  },
+  {
+    "id": "cbv1_d-random-assignment_08",
+    "topic": "data-analysis",
+    "subtopic": "study-design",
+    "difficulty": "hard",
+    "prompt": "A study recruits 140 volunteers and randomly assigns them to two exercise routines for 10 weeks. Which statement about the design is justified?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness."
+      },
+      {
+        "id": "b",
+        "text": "A volunteer sample guarantees the result applies to all people."
+      },
+      {
+        "id": "c",
+        "text": "Random assignment prevents any causal comparison."
+      },
+      {
+        "id": "d",
+        "text": "Random assignment guarantees every person will respond identically."
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Random assignment helps isolate a treatment effect between the study groups.",
+      "A volunteer sample is not automatically representative of a broader population.",
+      "Therefore: Random assignment supports a causal comparison for participants; volunteering alone does not ensure population representativeness.."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "d-random-assignment",
+    "alignment": {
+      "skillId": "study-design",
+      "officialSkill": "Evaluating statistical claims: observational studies and experiments",
+      "sourceId": "cb-data",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A37"
+    },
+    "validationStatus": "automated-rule-check"
+  }
+]

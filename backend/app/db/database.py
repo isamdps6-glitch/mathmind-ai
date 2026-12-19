@@ -60,6 +60,10 @@ class _PgConnection:
     def execute(self, sql, params=()):
         return self._conn.execute(_adapt_sql(sql), params)
 
+    def executemany(self, sql, rows):
+        with self._conn.cursor() as cursor:
+            cursor.executemany(_adapt_sql(sql), rows)
+
     def executescript(self, script: str):
         # psycopg has no executescript; run each statement individually.
         for statement in script.split(";"):
@@ -139,6 +143,9 @@ def init_db():
           question_id TEXT PRIMARY KEY REFERENCES questions(id), subtopic TEXT NOT NULL,
           active INTEGER NOT NULL DEFAULT 1, research_only INTEGER NOT NULL DEFAULT 0
         );
+        CREATE TABLE IF NOT EXISTS question_metadata (
+          question_id TEXT PRIMARY KEY REFERENCES questions(id), detail_json TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS skill_mastery (
           student_id TEXT NOT NULL REFERENCES students(id), topic TEXT NOT NULL,
           subtopic TEXT NOT NULL, probability REAL NOT NULL, previous_probability REAL NOT NULL,
@@ -159,5 +166,40 @@ def init_db():
         CREATE TABLE IF NOT EXISTS research_participants (
           student_id TEXT PRIMARY KEY REFERENCES students(id), cohort TEXT NOT NULL,
           consent_version TEXT NOT NULL, enrolled_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS study_settings (
+          student_id TEXT PRIMARY KEY REFERENCES students(id), test_date TEXT,
+          goal_score INTEGER NOT NULL DEFAULT 700, minutes_per_day INTEGER NOT NULL DEFAULT 25,
+          study_days_json TEXT NOT NULL DEFAULT '[0,2,4,6]'
+        );
+        CREATE TABLE IF NOT EXISTS official_practice_scores (
+          id TEXT PRIMARY KEY, student_id TEXT NOT NULL REFERENCES students(id),
+          score INTEGER NOT NULL, taken_on TEXT NOT NULL, source TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS review_items (
+          student_id TEXT NOT NULL REFERENCES students(id), question_id TEXT NOT NULL REFERENCES questions(id),
+          last_attempt_id TEXT NOT NULL REFERENCES attempts(id), due_at TEXT NOT NULL,
+          stage INTEGER NOT NULL DEFAULT 0, wrong_count INTEGER NOT NULL DEFAULT 1,
+          last_correct INTEGER NOT NULL DEFAULT 0, updated_at TEXT NOT NULL,
+          PRIMARY KEY(student_id,question_id)
+        );
+        CREATE TABLE IF NOT EXISTS question_bookmarks (
+          student_id TEXT NOT NULL REFERENCES students(id), question_id TEXT NOT NULL REFERENCES questions(id),
+          active INTEGER NOT NULL DEFAULT 1, updated_at TEXT NOT NULL,
+          PRIMARY KEY(student_id,question_id)
+        );
+        CREATE TABLE IF NOT EXISTS question_feedback (
+          id TEXT PRIMARY KEY, student_id TEXT NOT NULL REFERENCES students(id),
+          question_id TEXT NOT NULL REFERENCES questions(id), category TEXT NOT NULL,
+          message TEXT NOT NULL, created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS attempt_evidence (
+          attempt_id TEXT PRIMARY KEY REFERENCES attempts(id), skill_prior REAL,
+          skill_posterior REAL, predicted_correct REAL, policy TEXT NOT NULL,
+          first_attempt INTEGER NOT NULL, response_type TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS question_deliveries (
+          student_id TEXT NOT NULL REFERENCES students(id), question_id TEXT NOT NULL REFERENCES questions(id),
+          policy TEXT NOT NULL, selected_at TEXT NOT NULL, PRIMARY KEY(student_id,question_id)
         );
         """)

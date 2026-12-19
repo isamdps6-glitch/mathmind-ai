@@ -1,0 +1,363 @@
+[
+  {
+    "id": "linear-one",
+    "topic": "algebra",
+    "title": "Linear equations in one variable",
+    "summary": "Isolate the unknown while preserving equality. Variables on both sides and fractional coefficients are still linear.",
+    "steps": [
+      "Combine like terms on each side.",
+      "Collect variable terms on one side and constants on the other.",
+      "Divide by the coefficient and check in the original equation."
+    ],
+    "workedExample": "For 2x + 5 = 17, subtract 5 to get 2x = 12, so x = 6.",
+    "hint": "Use the same operation on both sides. What remains after removing the constant?",
+    "commonMistakes": [
+      "Distributing to only one term.",
+      "Changing one side without changing the other."
+    ],
+    "calculatorStrategy": "A calculator can check a substitution. For a short linear equation, algebra is often quicker than entering two graphs.",
+    "sourceId": "cb-algebra"
+  },
+  {
+    "id": "linear-two",
+    "topic": "algebra",
+    "title": "Linear equations in two variables",
+    "summary": "A linear equation in two variables describes a line. Intercepts set one coordinate to zero; slope compares changes.",
+    "steps": [
+      "Choose the coordinate or feature requested.",
+      "For an intercept, set the other coordinate to zero.",
+      "For slope, rewrite in y = mx + b or compare two points."
+    ],
+    "workedExample": "For 3x + 2y = 12, the x-intercept is 4, the y-intercept is 6, and the slope is −3/2.",
+    "hint": "At an x-intercept, which coordinate must be zero?",
+    "commonMistakes": [
+      "Interchanging x- and y-intercepts.",
+      "Dropping the negative sign when isolating y."
+    ],
+    "calculatorStrategy": "Graphing the equation can check intercepts and slope. Read axis scales carefully and verify the requested coordinate.",
+    "sourceId": "cb-algebra"
+  },
+  {
+    "id": "linear-functions",
+    "topic": "algebra",
+    "title": "Linear functions",
+    "summary": "In f(x) = mx + b, m is output change per input unit and b is the output at input zero.",
+    "steps": [
+      "Identify input and output units.",
+      "Find the change in output divided by change in input.",
+      "Use an input/output pair to find the intercept if needed."
+    ],
+    "workedExample": "For f(x) = 2x + 7, increasing x by 4 increases f(x) by 8, while f(0) = 7.",
+    "hint": "What are the units of the slope: output units per what?",
+    "commonMistakes": [
+      "Treating the intercept as a rate.",
+      "Using a ratio of coordinates instead of a ratio of changes."
+    ],
+    "calculatorStrategy": "A table or graph can test a proposed model, but decide whether the question asks for a value, a rate or an interpretation first.",
+    "sourceId": "cb-algebra"
+  },
+  {
+    "id": "linear-systems",
+    "topic": "algebra",
+    "title": "Systems of two linear equations in two variables",
+    "summary": "A solution must satisfy both equations. Elimination and substitution are exact ways to locate the intersection.",
+    "steps": [
+      "Look for coefficients that can eliminate a variable.",
+      "Solve the resulting one-variable equation.",
+      "Substitute back and evaluate the requested expression."
+    ],
+    "workedExample": "Adding x + y = 9 and x − y = 3 gives 2x = 12. Thus x = 6 and y = 3.",
+    "hint": "Can adding or subtracting the equations remove a variable?",
+    "commonMistakes": [
+      "Checking only one equation.",
+      "Assuming parallel lines have infinitely many solutions; distinct parallel lines have none."
+    ],
+    "calculatorStrategy": "Graph both equations in an available graphing calculator to check an intersection. Exact algebra is safer when the answer is a fraction.",
+    "sourceId": "cb-algebra"
+  },
+  {
+    "id": "linear-inequalities",
+    "topic": "algebra",
+    "title": "Linear inequalities in one or two variables",
+    "summary": "Inequalities describe permitted ranges. Multiplying or dividing by a negative reverses the comparison.",
+    "steps": [
+      "Simplify as for an equation.",
+      "Reverse the inequality when dividing by a negative.",
+      "For whole-number quantities, round in the direction required by the context."
+    ],
+    "workedExample": "−2x + 3 ≥ 11 gives −2x ≥ 8 and therefore x ≤ −4.",
+    "hint": "Will your next operation multiply or divide by a negative number?",
+    "commonMistakes": [
+      "Forgetting to reverse the inequality.",
+      "Rounding a minimum downward when a whole number is required."
+    ],
+    "calculatorStrategy": "Use boundary lines and test points to check a shaded region; an intersection alone does not describe an entire inequality solution set.",
+    "sourceId": "cb-algebra"
+  },
+  {
+    "id": "equivalent-expressions",
+    "topic": "advanced-math",
+    "title": "Equivalent expressions",
+    "summary": "Equivalent forms have the same value on their stated domain. Structure can reveal coefficients, factors and useful features.",
+    "steps": [
+      "Identify the operation: expansion, factoring or exponent rules.",
+      "Keep signs and powers attached to their terms.",
+      "Retain any original denominator restrictions after cancellation."
+    ],
+    "workedExample": "(x + 3)(x − 2) = x² + x − 6. Also, (x² − 9)/(x − 3) = x + 3 only when x ≠ 3.",
+    "hint": "Which algebraic structure lets you rewrite the expression without solving for x?",
+    "commonMistakes": [
+      "Cancelling terms across addition.",
+      "Removing a restriction because a factor cancels."
+    ],
+    "calculatorStrategy": "Numerical substitution can disprove a proposed identity. A few matching values do not prove equivalence for every allowed input.",
+    "sourceId": "cb-advanced"
+  },
+  {
+    "id": "nonlinear-equations",
+    "topic": "advanced-math",
+    "title": "Nonlinear equations in one variable and systems in two variables",
+    "summary": "Quadratic, radical, rational and absolute-value equations need their domains checked. Some operations introduce invalid candidates.",
+    "steps": [
+      "State restrictions such as nonzero denominators or a nonnegative radical side.",
+      "Solve by factoring, substitution or another suitable algebraic method.",
+      "Check each candidate in the original equation."
+    ],
+    "workedExample": "For √(x + 6) = x, x must be nonnegative. Squaring gives (x − 3)(x + 2) = 0; only x = 3 is valid.",
+    "hint": "Before squaring or cancelling, what values are prohibited?",
+    "commonMistakes": [
+      "Keeping an extraneous radical root.",
+      "Counting a repeated root twice as two distinct solutions."
+    ],
+    "calculatorStrategy": "An intersection graph can suggest roots, but restrictions and exact substitutions determine which roots actually solve the original problem.",
+    "sourceId": "cb-advanced"
+  },
+  {
+    "id": "nonlinear-functions",
+    "topic": "advanced-math",
+    "title": "Nonlinear functions",
+    "summary": "Quadratic and exponential forms expose different features. A vertex gives a quadratic extreme; a growth factor acts once per period.",
+    "steps": [
+      "Identify the feature requested, such as a vertex, zero, intercept or growth rate.",
+      "Use the form that displays that feature.",
+      "Check time units and domain restrictions."
+    ],
+    "workedExample": "f(x) = (x − 2)² + 5 has minimum 5 at x = 2. A model 100(1.08)^t grows 8% per time unit.",
+    "hint": "Which part of the expression directly displays the feature being asked for?",
+    "commonMistakes": [
+      "Reporting a vertex input when asked for the minimum output.",
+      "Confusing a growth factor such as 1.08 with a 108% increase."
+    ],
+    "calculatorStrategy": "Graphing helps visualise extrema and transformations. Adjust the viewing window so the relevant domain is visible.",
+    "sourceId": "cb-advanced"
+  },
+  {
+    "id": "ratios-units",
+    "topic": "data-analysis",
+    "title": "Ratios, rates, proportional relationships, and units",
+    "summary": "A rate compares quantities with units. Conversions work by multiplying factors whose units cancel.",
+    "steps": [
+      "Write the given units alongside the numbers.",
+      "Use proportional reasoning or unit-rate division.",
+      "Check that the final units match the question."
+    ],
+    "workedExample": "180 miles in 3 hours is 60 miles per hour. Converting metres/minute to metres/hour multiplies by 60.",
+    "hint": "Which conversion factor cancels the unit you want to remove?",
+    "commonMistakes": [
+      "Inverting a rate.",
+      "Multiplying by a conversion factor in the wrong direction."
+    ],
+    "calculatorStrategy": "A calculator helps with arithmetic after the unit setup is correct; it cannot decide the direction of a conversion for you.",
+    "sourceId": "cb-data"
+  },
+  {
+    "id": "percentages",
+    "topic": "data-analysis",
+    "title": "Percentages",
+    "summary": "Percent changes multiply the current base. Successive changes and reverse changes require careful attention to that base.",
+    "steps": [
+      "Convert each percent to a multiplicative factor.",
+      "Apply factors in the stated order.",
+      "For a reverse change, divide the final value by the factor."
+    ],
+    "workedExample": "Starting at 100, a 20% increase followed by a 20% decrease gives 100 × 1.2 × 0.8 = 96.",
+    "hint": "Is the percentage based on the original amount or an already changed amount?",
+    "commonMistakes": [
+      "Adding successive percentages.",
+      "Subtracting 25% of a discounted price to recover its original price."
+    ],
+    "calculatorStrategy": "Enter multiplicative factors with parentheses. Keep exact decimals or fractions until the required final rounding.",
+    "sourceId": "cb-data"
+  },
+  {
+    "id": "one-variable-data",
+    "topic": "data-analysis",
+    "title": "One-variable data: distributions, center, and spread",
+    "summary": "Mean, median and spread describe different properties of a distribution. Frequency tables count observations, not just table rows.",
+    "steps": [
+      "Use frequencies when computing totals and means.",
+      "Order the observations to find a median.",
+      "Distinguish shifting every value from scaling every value."
+    ],
+    "workedExample": "Values 1, 1, 7 have mean 3 and median 1. Adding 5 to every value changes the mean but leaves standard deviation unchanged.",
+    "hint": "How many observations does each table row actually represent?",
+    "commonMistakes": [
+      "Averaging row labels without weights.",
+      "Assuming a larger mean necessarily means a larger standard deviation."
+    ],
+    "calculatorStrategy": "A statistics list can check a long data set. Enter repeated values or frequencies correctly and distinguish sample from population definitions if relevant.",
+    "sourceId": "cb-data"
+  },
+  {
+    "id": "two-variable-data",
+    "topic": "data-analysis",
+    "title": "Two-variable data: models and scatterplots",
+    "summary": "A fitted model predicts an output from an input. Residuals compare observations with predictions; association alone is not causation.",
+    "steps": [
+      "Read axes, scales and the stated model.",
+      "Substitute into the fitted equation for a prediction.",
+      "Compute a residual as observed minus predicted."
+    ],
+    "workedExample": "For ŷ = 2x + 1 at x = 3, the prediction is 7. If the observed value is 8, the residual is 1.",
+    "hint": "Are you being asked for an observation or for the model prediction?",
+    "commonMistakes": [
+      "Reversing the residual subtraction.",
+      "Treating a fitted line as though every observed point must lie on it."
+    ],
+    "calculatorStrategy": "A scatterplot helps assess the type of association. Use the provided model when a question specifies one, rather than fitting a different line.",
+    "sourceId": "cb-data"
+  },
+  {
+    "id": "probability",
+    "topic": "data-analysis",
+    "title": "Probability and conditional probability",
+    "summary": "A probability is favourable outcomes divided by the relevant total. Conditioning changes the sample space.",
+    "steps": [
+      "Identify the group the random selection is restricted to.",
+      "Count favourable cases inside that group.",
+      "Use a complement when it simplifies counting."
+    ],
+    "workedExample": "If 12 of 20 members of a selected club play tennis, the probability for a randomly chosen club member is 12/20 = 3/5.",
+    "hint": "Which row, column or group is specified by the word given or by the selection condition?",
+    "commonMistakes": [
+      "Using the whole table total for a conditional probability.",
+      "Confusing an event with its complement."
+    ],
+    "calculatorStrategy": "Fractions retain exact values and are often safer than rounded decimals for probability answers.",
+    "sourceId": "cb-data"
+  },
+  {
+    "id": "inference",
+    "topic": "data-analysis",
+    "title": "Inference from sample statistics and margin of error",
+    "summary": "A random sample supports population estimates, while a margin of error describes uncertainty in an estimate.",
+    "steps": [
+      "Compute the sample proportion or mean.",
+      "Apply it to the specified population when estimating a count.",
+      "Interpret margin of error as percentage points or measurement units, not as certainty."
+    ],
+    "workedExample": "An estimate of 30% with margin ±4 percentage points gives an interval from 26% to 34%. It does not say 30% of every subgroup has the property.",
+    "hint": "Does the margin refer to percentage points or a percentage of the estimate?",
+    "commonMistakes": [
+      "Treating a sample estimate as an exact census result.",
+      "Claiming an interval guarantees every individual value lies inside it."
+    ],
+    "calculatorStrategy": "A calculator can scale a sample proportion to a population. The sampling design still determines whether that inference is justified.",
+    "sourceId": "cb-data"
+  },
+  {
+    "id": "study-design",
+    "topic": "data-analysis",
+    "title": "Evaluating statistical claims: observational studies and experiments",
+    "summary": "Random sampling supports generalisation to a sampled population. Random assignment supports a causal treatment comparison.",
+    "steps": [
+      "Identify how people were selected.",
+      "Identify whether treatment was randomly assigned.",
+      "Limit any generalisation or causal conclusion to what that design supports."
+    ],
+    "workedExample": "Randomly assigning volunteers to two treatments can support a causal comparison within the study, but volunteers alone are not a random population sample.",
+    "hint": "Separate how participants were sampled from how treatments were assigned.",
+    "commonMistakes": [
+      "Confusing random sampling with random assignment.",
+      "Inferring causation from an observational association."
+    ],
+    "calculatorStrategy": "A calculator is usually unnecessary. Read the design and the scope of the claim carefully.",
+    "sourceId": "cb-data"
+  },
+  {
+    "id": "area-volume",
+    "topic": "geometry-trig",
+    "title": "Area and volume",
+    "summary": "Areas scale with the square of a length factor; volumes scale with its cube. Composite shapes require adding or subtracting appropriate pieces.",
+    "steps": [
+      "Choose the correct area or volume formula.",
+      "Keep radius, diameter and perpendicular height distinct.",
+      "Track squared or cubed units and any scale factor."
+    ],
+    "workedExample": "A cone of radius 3 and height 4 has volume 12π; a cylinder with the same dimensions has volume 36π.",
+    "hint": "Does the problem need a two-dimensional area or a three-dimensional volume?",
+    "commonMistakes": [
+      "Using diameter as radius.",
+      "Applying a linear scale factor directly to an area or volume."
+    ],
+    "calculatorStrategy": "Use the reference formulas and enter powers carefully. If the answer is expressed using π, keep π exact rather than replacing it too early.",
+    "sourceId": "cb-geometry"
+  },
+  {
+    "id": "lines-triangles",
+    "topic": "geometry-trig",
+    "title": "Lines, angles, and triangles",
+    "summary": "Angle relations and similarity connect figures. Similarity preserves angles and multiplies every corresponding length by one scale factor.",
+    "steps": [
+      "Mark corresponding sides and angles.",
+      "Use triangle angle sums or parallel-line relations.",
+      "Set a proportion using matching sides, then check the requested direction of the ratio."
+    ],
+    "workedExample": "A triangle with angles 50° and 60° has third angle 70°. A side scale factor of 2 gives an area scale factor of 4.",
+    "hint": "Which sides or angles correspond, and is the requested ratio larger-to-smaller or smaller-to-larger?",
+    "commonMistakes": [
+      "Matching noncorresponding sides.",
+      "Treating an area ratio as a side ratio."
+    ],
+    "calculatorStrategy": "A sketch can organise relationships. Do not assume an unlabelled angle or length from the visual appearance of a diagram.",
+    "sourceId": "cb-geometry"
+  },
+  {
+    "id": "right-triangles",
+    "topic": "geometry-trig",
+    "title": "Right triangles and trigonometry",
+    "summary": "Use the Pythagorean theorem, special-triangle ratios, or sine/cosine/tangent according to the given sides and angle.",
+    "steps": [
+      "Locate the right angle and hypotenuse.",
+      "Identify opposite and adjacent relative to the named acute angle.",
+      "Apply the chosen relation and keep lengths positive."
+    ],
+    "workedExample": "In a 3–4–5 right triangle, an angle opposite the side 3 has sine 3/5 and tangent 3/4.",
+    "hint": "Which side is opposite the right angle, and which side is opposite the named angle?",
+    "commonMistakes": [
+      "Calling a leg the hypotenuse.",
+      "Using the wrong angle to choose opposite and adjacent."
+    ],
+    "calculatorStrategy": "Check degree/radian mode before numerical trig calculations. Exact ratios are often sufficient on SAT-style items.",
+    "sourceId": "cb-geometry"
+  },
+  {
+    "id": "circles",
+    "topic": "geometry-trig",
+    "title": "Circles",
+    "summary": "Circle equations show centre and radius; arcs and sectors use fractions of a turn. Tangents are perpendicular to radii at contact.",
+    "steps": [
+      "Rewrite a circle equation in centre-radius form if needed.",
+      "Convert the angle to a fraction of a turn or use radians consistently.",
+      "For tangents and chords, look for a right triangle."
+    ],
+    "workedExample": "(x − 2)² + (y + 3)² = 16 has centre (2, −3) and radius 4. A 90° arc in that circle has length 2π.",
+    "hint": "Is the question asking for radius, diameter, arc length or sector area?",
+    "commonMistakes": [
+      "Reading r² as the radius.",
+      "Using degrees directly in the formula s = rθ, which requires radians."
+    ],
+    "calculatorStrategy": "A graph can check a centre and radius after completing squares. Keep π exact when the required answer is a multiple of π.",
+    "sourceId": "cb-geometry"
+  }
+]

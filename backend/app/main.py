@@ -11,6 +11,7 @@ from app.services.questions import active_rows
 from app.services.learning import session_history, record_attempt_in_transaction
 from app.services.testing import lock_session
 from app.routes_tests import router as testing_router
+from app.routes_study import router as study_router
 from pathlib import Path
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -26,11 +27,12 @@ async def lifespan(app: FastAPI):
 app=FastAPI(title="MathMind AI API",version="2.0.0",description="Research-oriented adaptive mathematics learning backend. Initial BKT parameters are uncalibrated; research analytics use observed consented activity only.",lifespan=lifespan)
 app.add_middleware(CORSMiddleware,allow_origins=CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 app.include_router(testing_router)
+app.include_router(study_router)
 
 class AttemptPayload(BaseModel):
     studentId: str = Field(min_length=1,max_length=100)
     questionId: str = Field(min_length=1,max_length=100)
-    selectedOptionId: str | None = None
+    selectedOptionId: str | None = Field(default=None,max_length=40)
     timeSpentSeconds: int = Field(ge=0,le=86400)
     sessionId: str | None = Field(default=None,max_length=100)
 
@@ -55,21 +57,27 @@ def get_dashboard(student_id: str = Depends(require_student)):
     return dashboard(student_id)
 
 @app.get("/api/questions")
-def get_questions(count: int | None = Query(default=None,ge=1,le=300)):
+def get_questions(count: int | None = Query(default=None,ge=1,le=1500)):
     with connect() as db:
         rows=active_rows(db)
     from app.services.questions import row_to_question
     questions=[row_to_question(r) for r in rows]
     return questions[:count] if count else questions
 
+@app.get('/api/question-bank')
+def bank_information():
+    from app.services.questions import question_bank_summary
+    return question_bank_summary()
+
 @app.get("/api/next-question/{student_id}")
-def next_question(topic: str | None = None, subtopic: str | None = None, exclude: str | None = None, student_id: str = Depends(require_student)):
+def next_question(topic: str | None = None, subtopic: str | None = None, exclude: str | None = None, filter: str | None=None, student_id: str = Depends(require_student)):
     allowed={"algebra","advanced-math","data-analysis","geometry-trig"}
     if topic and topic not in allowed:
         raise HTTPException(422,"Unknown topic")
+    if filter and filter not in {'unseen','incorrect','bookmarked','due'}: raise HTTPException(422,'Unknown practice filter')
     try:
         from app.services.learning import choose_skill_question
-        return choose_skill_question(student_id,topic,[x for x in (exclude or "").split(",") if x],subtopic)
+        return choose_skill_question(student_id,topic,[x for x in (exclude or "").split(",") if x],subtopic,filter)
     except ValueError as exc:
         raise HTTPException(404,str(exc))
 
@@ -84,7 +92,10 @@ def create_attempt(payload: AttemptPayload, x_student_token: str | None = Header
             with connect() as db:
                 row,state=lock_session(db,payload.sessionId,payload.studentId)
                 if state.get('kind')!='practice' or row['status']!='active': raise HTTPException(409,'Practice session is closed')
-                if payload.questionId not in {r['id'] for r in active_rows(db)}: raise HTTPException(422,'Question is not available for practice')
+                available=payload.questionId in {r['id'] for r in active_rows(db)}
+                if not available:
+                    previous=db.execute('SELECT id FROM attempts WHERE student_id=? AND question_id=? LIMIT 1',(payload.studentId,payload.questionId)).fetchone()
+                    if not previous: raise HTTPException(422,'Question is not available for practice')
                 return record_attempt_in_transaction(db,payload.model_dump())
         return record_attempt(payload.model_dump())
     except ValueError as exc:

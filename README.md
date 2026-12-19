@@ -1,8 +1,11 @@
 # MathMind AI
 
-Version 2 includes 265 active SAT-style questions (225 practice + 40 held-out research items),
-44-question adaptive SAT Maths simulations, persistent tests/results, subtopic BKT,
-and consent-scoped research analytics/exports. See [upgrade details](docs/UPGRADE.md)
+Version 2 includes 1,000 active original SAT-style items (960 practice + 40 held-out research items),
+44-question adaptive SAT Maths simulations, persistent plans, lessons, mistake reviews,
+bookmarks, numeric entry, subtopic BKT and consent-scoped research analytics/exports.
+The 960 source-mapped practice items comprise 120 authored families with eight variants each;
+they target College Board's public framework and are not official or endorsed questions.
+See [content and validation](docs/CONTENT.md), [upgrade details](docs/UPGRADE.md)
 and [recovery record](docs/RECOVERY.md).
 
 An adaptive mathematics learning platform frontend. MathMind AI is a research

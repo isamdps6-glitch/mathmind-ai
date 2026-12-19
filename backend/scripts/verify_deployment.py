@@ -15,18 +15,23 @@ def verify(base, full=False, frontend=None):
         if os.getenv('MATHMIND_SMOKE_STUDENT_TOKEN'): headers['X-Student-Token']=os.environ['MATHMIND_SMOKE_STUDENT_TOKEN']
         req=Request(base.rstrip('/')+path,data=json.dumps(body).encode() if body is not None else None,method=method,headers=headers)
         with urlopen(req,timeout=60) as response: return json.load(response)
-    health=call('/api/health'); assert health['status']=='ok' and health['questionCount']>=200
+    health=call('/api/health'); assert health['status']=='ok' and health['questionCount']==960
     checks.append('API health performs a live database query')
-    qs=call('/api/questions'); assert len(qs)>=200 and len({q['id'] for q in qs})==len(qs)
+    qs=call('/api/questions'); assert len(qs)==960 and len({q['id'] for q in qs})==len(qs)
     checks.append(f'{len(qs)} public practice questions with unique IDs')
+    info=call('/api/question-bank'); assert info['activeCount']==1000 and info['familyCount']==120 and len(info['skills'])==19
+    assert len(call('/api/lessons'))==19
+    assert all(q.get('alignment',{}).get('frameworkSourceId')=='cb-framework' for q in qs)
+    checks.append('1,000 active items, 120 practice families, 19 source-mapped skills and lessons')
     url=frontend or base
     with urlopen(url,timeout=60) as response: html=response.read().decode()
     assert '<div id="root">' in html
     for asset in re.findall(r'(?:src|href)="(/assets/[^"]+)"',html):
         with urlopen(url.rstrip('/')+asset,timeout=60) as response: assert response.status==200
     checks.append('Deployed frontend HTML and production assets load')
-    with urlopen(url.rstrip('/')+'/tests',timeout=60) as response: assert '<div id="root">' in response.read().decode()
-    checks.append('Direct SPA route reload works')
+    for route in ['tests','study','review','lessons','question-bank','practice']:
+        with urlopen(url.rstrip('/')+'/'+route,timeout=60) as response: assert '<div id="root">' in response.read().decode()
+    checks.append('Direct SPA route reload works for tests, plan, review, lessons, bank and practice')
     if full:
         bank=json.loads((Path(__file__).resolve().parents[1]/'data/questions.json').read_text(encoding='utf-8'))
         keys={q['id']:q['correctOptionId'] for q in bank}
@@ -58,6 +63,26 @@ def verify(base, full=False, frontend=None):
         assert result['totalQuestions']==1
         assert any(s['observations'] for s in call(f'/api/skills/{sid}'))
         checks.append('Practice session tracking and skill BKT updates persist')
+        from datetime import date,timedelta
+        from fractions import Fraction
+        cfg={'testDate':(date.today()+timedelta(days=30)).isoformat(),'goalScore':700,'minutesPerDay':20,'studyDays':[0,1,2,3,4,5,6]}
+        call(f'/api/study/{sid}/settings','PUT',cfg)
+        assert call(f'/api/study/{sid}')['settings']==cfg
+        assert all(d['plannedMinutes']<=20 for d in call(f'/api/study/{sid}')['days'])
+        numeric=next(q for q in qs if q.get('responseType')=='student-produced' and Fraction(q['correctOptionId']).denominator in (2,4,5,8,10,16,20))
+        payload={'studentId':sid,'questionId':numeric['id'],'selectedOptionId':'999999','timeSpentSeconds':40}
+        call('/api/attempts','POST',payload)
+        assert any(r['questionId']==numeric['id'] for r in call(f'/api/review/{sid}?filter=incorrect')['items'])
+        call(f'/api/bookmarks/{sid}/{numeric["id"]}','PUT',{'active':True})
+        assert call(f'/api/bookmarks/{sid}/{numeric["id"]}')['bookmarked']
+        call(f'/api/practice-question/{sid}/{numeric["id"]}')
+        retry=call('/api/attempts','POST',{**payload,'selectedOptionId':str(float(Fraction(numeric['correctOptionId'])))})
+        assert retry['attempt']['isCorrect']
+        review=next(r for r in call(f'/api/review/{sid}?filter=mistakes')['items'] if r['questionId']==numeric['id'])
+        assert review['stage']==1 and review['lastCorrect']
+        metrics=call(f'/api/study/{sid}/analytics'); assert metrics['retries']['answered']>=1 and metrics['availableQuestions']==960
+        call(f'/api/question-feedback/{sid}','POST',{'questionId':numeric['id'],'category':'other','message':'Automated staging verification of the report mechanism.'})
+        checks.append('Persisted planner, numeric equivalence, mistake retry schedule, bookmarks, feedback and first/retry analytics')
         call(f'/api/research/consent/{sid}','POST',{'consentVersion':'mathmind-study-v1'})
         for stage in ['pre','post']:
             s=call(f'/api/tests/{sid}','POST',{'mode':f'research-{stage}'})

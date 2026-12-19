@@ -1,5 +1,10 @@
+import { NumericAnswer } from '@/components/questions/NumericAnswer'
+import { QuestionStimulus } from '@/components/questions/QuestionStimulus'
+import { QuestionSource } from '@/components/questions/QuestionSource'
+import { QuestionTools } from '@/components/questions/QuestionTools'
+import { validNumeric } from '@/lib/numeric'
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import {
   Brain,
   CheckCircle2,
@@ -36,6 +41,8 @@ export function Practice() {
   const [searchParams, setSearchParams] = useSearchParams()
   const topicParam = searchParams.get('topic')
   const subtopic = searchParams.get('subtopic') || undefined
+  const filter = searchParams.get('filter') || undefined
+  const requestedQuestion = searchParams.get('question') || undefined
   const topic: TopicId | undefined =
     topicParam && VALID_TOPICS.has(topicParam as TopicId)
       ? (topicParam as TopicId)
@@ -44,6 +51,7 @@ export function Practice() {
   const [question, setQuestion] = useState<Question | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [saveError, setSaveError] = useState<string | null>(null)
   const [selected, setSelected] = useState<string | null>(null)
   const [result, setResult] = useState<AttemptResult | null>(null)
   const [submitting, setSubmitting] = useState(false)
@@ -57,6 +65,7 @@ export function Practice() {
   const loadQuestion = useCallback(async () => {
     setLoading(true)
     setError(null)
+    setSaveError(null)
     setSelected(null)
     setResult(null)
     setElapsed(0)
@@ -65,9 +74,12 @@ export function Practice() {
         sessionRequest.current = request<{ id: string }>(`/api/practice-sessions/${config.defaultStudentId}`, { method: 'POST' })
       }
       if (sessionRequest.current) await sessionRequest.current
-      const q = await getNextQuestion(config.defaultStudentId, {
+      const q = requestedQuestion && !seenIds.current.includes(requestedQuestion) && !isMockMode
+        ? await request<Question>(`/api/practice-question/${config.defaultStudentId}/${encodeURIComponent(requestedQuestion)}`)
+        : await getNextQuestion(config.defaultStudentId, {
         topic,
         subtopic,
+        filter,
         excludeIds: seenIds.current,
       })
       seenIds.current = [...seenIds.current, q.id]
@@ -77,7 +89,7 @@ export function Practice() {
     } finally {
       setLoading(false)
     }
-  }, [topic, subtopic])
+  }, [topic, subtopic, filter, requestedQuestion])
 
   useEffect(() => {
     loadQuestion()
@@ -91,8 +103,9 @@ export function Practice() {
   }, [loading, result, ended])
 
   async function handleSubmit() {
-    if (!question || selected == null) return
+    if (!question || selected == null || (question.responseType === 'student-produced' && !validNumeric(selected))) return
     setSubmitting(true)
+    setSaveError(null)
     try {
       const res = await submitAttempt({
         sessionId: (await sessionRequest.current)?.id,
@@ -107,7 +120,7 @@ export function Practice() {
         { question, isCorrect: res.attempt.isCorrect, timeSpent: elapsed },
       ])
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      setSaveError(err instanceof Error ? err.message : String(err))
     } finally {
       setSubmitting(false)
     }
@@ -127,10 +140,10 @@ export function Practice() {
       const current = await sessionRequest.current
       if (current) await request(`/api/practice-sessions/${config.defaultStudentId}/${current.id}/end`, { method: 'POST' })
       setEnded(true)
-    } catch (err) { setError((err as Error).message) } finally { setSubmitting(false) }
+    } catch (err) { setSaveError((err as Error).message) } finally { setSubmitting(false) }
   }
 
-  if (error) return <ErrorState message={error} onRetry={loadQuestion} />
+  if (error) return <div className="space-y-4"><ErrorState message={error} onRetry={loadQuestion} /><Link className="inline-block text-sm text-accent-700 underline" to="/practice">Practise across all questions →</Link><Link className="ml-5 inline-block text-sm text-accent-700 underline" to="/review?filter=mistakes">Open mistake review →</Link></div>
 
   // ---- Session summary ----------------------------------------------------
   if (ended) {
@@ -206,6 +219,8 @@ export function Practice() {
 
   return (
     <div className="mx-auto max-w-3xl space-y-5">
+      <label className="test-label max-w-xs">Question selection<select value={filter ?? ''} onChange={(e) => { const next = new URLSearchParams(searchParams); next.delete('question'); e.target.value ? next.set('filter',e.target.value) : next.delete('filter'); setSearchParams(next) }}><option value="">Adaptive practice</option><option value="unseen">Unseen questions</option><option value="incorrect">Previously incorrect</option><option value="due">Due for review</option><option value="bookmarked">Bookmarked</option></select></label>
+      {saveError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">Your answer is still on screen. Saving failed: {saveError} Try submitting again when connected.</p>}
       {/* Session header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
@@ -279,7 +294,8 @@ export function Practice() {
                 <MathText>{question.prompt}</MathText>
             </p>
 
-            <div className="mt-5 space-y-2.5">
+            <QuestionStimulus stimulus={question.stimulus} />
+            {question.responseType === 'student-produced' ? <NumericAnswer value={selected ?? ''} onChange={setSelected} disabled={!!result} correct={result?.correctOptionId} /> : <div className="mt-5 space-y-2.5">
               {question.options.map((opt) => {
                 const isSelected = selected === opt.id
                 const isAnswer = opt.id === result?.correctOptionId
@@ -323,7 +339,9 @@ export function Practice() {
                   </button>
                 )
               })}
-            </div>
+            </div>}
+            <QuestionSource question={question} />
+            <QuestionTools question={question} />
           </Card>
 
           {/* Feedback + explanation */}
@@ -380,7 +398,7 @@ export function Practice() {
                 <ChevronRight className="h-4 w-4" />
               </Button>
             ) : (
-              <Button onClick={handleSubmit} disabled={selected == null || submitting}>
+              <Button onClick={handleSubmit} disabled={selected == null || submitting || (question.responseType === 'student-produced' && !validNumeric(selected))}>
                 {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 Submit answer
               </Button>

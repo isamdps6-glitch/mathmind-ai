@@ -10,7 +10,7 @@ export default defineConfig({
     async closeBundle() {
       // Existing Render sites created outside a Blueprint may lack SPA rewrites.
       // Directory entry files keep direct links/reloads working in either setup.
-      for (const route of ['tests','diagnostic','practice','progress','insights','research']) {
+      for (const route of ['tests','diagnostic','practice','progress','insights','research','study','review','lessons','question-bank']) {
         await mkdir(`dist/${route}`, { recursive: true })
         await copyFile('dist/index.html', `dist/${route}/index.html`)
       }

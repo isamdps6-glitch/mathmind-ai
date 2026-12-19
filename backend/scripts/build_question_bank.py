@@ -153,22 +153,5 @@ def build():
     return bank
 
 if __name__ == '__main__':
-    bank=build()
-    (ROOT/'backend/data/questions.json').write_text(json.dumps(bank,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    forms_path=ROOT/'backend/data/research_forms.json'
-    if not forms_path.exists():
-        forms={}
-        for stage,n in [('pre',5),('post',4)]:
-            ids=[]
-            for topic in TOPICS:
-                ids += [q['id'] for q in bank if q['topic']==topic and q.get('source')=='original-2026'
-                        and q['validation']['parameters'][0]==n][:5]
-            forms[stage]={'version':'sat-research-v1','questionIds':ids,'durationSeconds':1800,
-                          'description':'Fixed 20-item form; five items per domain. Uncalibrated parallel forms.'}
-        forms_path.write_text(json.dumps(forms,indent=2)+'\n',encoding='utf-8')
-    forms=json.loads(forms_path.read_text(encoding='utf-8'))
-    reserved={qid for f in forms.values() for qid in f['questionIds']}
-    fields={'id','topic','subtopic','difficulty','prompt','options','correctOptionId','explanationSteps','expectedTimeSeconds'}
-    demo=[{k:v for k,v in q.items() if k in fields} for q in bank if q['active'] and q['id'] not in reserved]
-    (ROOT/'src/services/demoQuestions.json').write_text(json.dumps(demo,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    print(f'{len(bank)} preserved and original items; {sum(q["active"] for q in bank)} active SAT-style items.')
+    from build_aligned_bank import main
+    main()

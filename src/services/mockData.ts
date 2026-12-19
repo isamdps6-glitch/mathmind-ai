@@ -1,4 +1,3 @@
-import BANK from './demoQuestions.json'
 /**
  * Demonstration data for MathMind AI.
  *
@@ -37,10 +36,13 @@ export const MOCK_STUDENT: Student = {
 // ---------------------------------------------------------------------------
 
 // The backend JSON is the canonical bank in live and demonstration practice.
-export const MOCK_QUESTIONS: Question[] = BANK as Question[]
+export async function getDemoQuestions(): Promise<Question[]> {
+  const groups = await Promise.all([import('./demo/algebra.json'),import('./demo/advanced-math.json'),import('./demo/data-analysis.json'),import('./demo/geometry-trig.json')])
+  return groups.flatMap((g) => g.default) as Question[]
+}
 
-export function questionsByTopic(topic: TopicId): Question[] {
-  return MOCK_QUESTIONS.filter((q) => q.topic === topic)
+export async function questionsByTopic(topic: TopicId): Promise<Question[]> {
+  return (await getDemoQuestions()).filter((q) => q.topic === topic)
 }
 
 // ---------------------------------------------------------------------------

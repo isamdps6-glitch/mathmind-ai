@@ -78,6 +78,11 @@ export interface Question {
   explanationSteps: string[]
   /** Approximate time budget in seconds (used for time-pressure signals). */
   expectedTimeSeconds: number
+  responseType?: 'multiple-choice' | 'student-produced'
+  familyId?: string
+  validationStatus?: string
+  alignment?: { skillId: string; officialSkill: string; sourceId: string; frameworkSourceId: string; frameworkSection: string }
+  stimulus?: { kind: 'table' | 'graph'; caption: string; headers?: string[]; rows?: (string | number)[][]; lines?: number[][]; points?: number[][] }
 }
 
 export interface Attempt {

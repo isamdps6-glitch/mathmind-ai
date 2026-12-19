@@ -1,0 +1,5438 @@
+[
+  {
+    "id": "cbv1_g-composite-area_01",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A rectangular panel is 6 cm by 5 cm. A square opening of side 2 cm is cut out entirely within it. What area, in square centimetres, remains?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "52"
+      },
+      {
+        "id": "b",
+        "text": "26"
+      },
+      {
+        "id": "c",
+        "text": "27"
+      },
+      {
+        "id": "d",
+        "text": "25"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The rectangle has area 30, and the opening has area 4.",
+      "Subtract the opening from the outer area.",
+      "The answer is 26."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-composite-area",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cone-volume_01",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A cone has radius 3 and height 4. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "24"
+      },
+      {
+        "id": "b",
+        "text": "12"
+      },
+      {
+        "id": "c",
+        "text": "11"
+      },
+      {
+        "id": "d",
+        "text": "13"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Use V = πr²h/3.",
+      "The coefficient of π is (3)²(4)/3.",
+      "The answer is 12."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cone-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sphere-volume_01",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A sphere has radius 3. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "37"
+      },
+      {
+        "id": "b",
+        "text": "72"
+      },
+      {
+        "id": "c",
+        "text": "35"
+      },
+      {
+        "id": "d",
+        "text": "36"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Use V = 4πr³/3.",
+      "The coefficient of π is 4(3)³/3.",
+      "The answer is 36."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sphere-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-volume-scale_01",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "hard",
+    "prompt": "Two similar solids have corresponding lengths in ratio 2:1, larger to smaller. The smaller has volume 8. What is the larger volume?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "64"
+      },
+      {
+        "id": "b",
+        "text": "65"
+      },
+      {
+        "id": "c",
+        "text": "63"
+      },
+      {
+        "id": "d",
+        "text": "128"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Volumes scale with the cube of a linear scale factor.",
+      "Multiply 8 by (2)³.",
+      "The answer is 64."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-volume-scale",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-parallel-angles_01",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "easy",
+    "prompt": "Two parallel lines are cut by a transversal. An acute angle formed is 23°. What is the measure of an obtuse angle formed, in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "158"
+      },
+      {
+        "id": "b",
+        "text": "157"
+      },
+      {
+        "id": "c",
+        "text": "156"
+      },
+      {
+        "id": "d",
+        "text": "314"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The acute and obtuse angles are supplementary.",
+      "Subtract the acute angle from 180°.",
+      "The answer is 157."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-parallel-angles",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-similar-sides_01",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Triangles ABC and DEF are similar, with AB corresponding to DE and BC to EF. If AB = 3, DE = 6, and BC = 6, what is EF?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "12"
+      },
+      {
+        "id": "b",
+        "text": "24"
+      },
+      {
+        "id": "c",
+        "text": "11"
+      },
+      {
+        "id": "d",
+        "text": "13"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The scale factor from ABC to DEF is 6/3 = 2.",
+      "Multiply BC = 6 by that factor.",
+      "The answer is 12."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-similar-sides",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-right-hypotenuse_01",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "A right triangle has perpendicular legs of lengths 3 and 4. What is the hypotenuse length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "10"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Apply c² = (3)² + (4)² = 25.",
+      "Take the positive square root.",
+      "The answer is 5."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-right-hypotenuse",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-special-triangle_01",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "A right triangle has a 30° angle and hypotenuse 6. Its side opposite 60° has length k√3. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "2"
+      },
+      {
+        "id": "d",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The side ratios in a 30°–60°–90° triangle are 1 : √3 : 2.",
+      "Half the hypotenuse is 3, the coefficient of √3 for the long leg.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-special-triangle",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sine_01",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "For acute θ in a right triangle, the opposite side is 3 and the hypotenuse is 5. What is sin θ?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "4/5"
+      },
+      {
+        "id": "b",
+        "text": "3/5"
+      },
+      {
+        "id": "c",
+        "text": "5/3"
+      },
+      {
+        "id": "d",
+        "text": "3/4"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Sine is opposite divided by hypotenuse.",
+      "Reduce 3/5.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-sine",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cofunction_01",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "In a right triangle with hypotenuse 5 and opposite leg 3, acute θ has sin θ = 3/5. What is cos(90° − θ)?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "2/5"
+      },
+      {
+        "id": "b",
+        "text": "5/3"
+      },
+      {
+        "id": "c",
+        "text": "3/5"
+      },
+      {
+        "id": "d",
+        "text": "4/5"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The two acute angles of a right triangle are complementary.",
+      "The cosine of the complement equals the sine of the original angle.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cofunction",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-area-scale_01",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Two similar triangles have areas 7 and 28. What is the ratio of a side of the larger triangle to the corresponding side of the smaller?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "2"
+      },
+      {
+        "id": "c",
+        "text": "3"
+      },
+      {
+        "id": "d",
+        "text": "1"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The area ratio is 4.",
+      "The positive linear scale factor is the square root of the area ratio.",
+      "The answer is 2."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-area-scale",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-radians_01",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "An angle measures 2π/6 radians. What is its measure in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "59"
+      },
+      {
+        "id": "b",
+        "text": "61"
+      },
+      {
+        "id": "c",
+        "text": "60"
+      },
+      {
+        "id": "d",
+        "text": "120"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Multiply radians by 180°/π.",
+      "(2/6) × 180 gives the angle in degrees.",
+      "The answer is 60."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-arc-radians_01",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A circle has radius 6. An arc subtends π/3 radians at the centre. Its length is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "1"
+      },
+      {
+        "id": "c",
+        "text": "4"
+      },
+      {
+        "id": "d",
+        "text": "2"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "For an angle in radians, arc length is radius × angle.",
+      "The coefficient of π is 6 × 1/3.",
+      "The answer is 2."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-arc-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sector-area_01",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "A sector in a circle of radius 6 has central angle 30°. Its area is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "2"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "4"
+      },
+      {
+        "id": "d",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The full circle has area 36π.",
+      "Multiply by 30/360 = 1/12.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sector-area",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-centre_01",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "easy",
+    "prompt": "What is the y-coordinate of the centre of (x − 3)² + (y + 6)² = 49?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "-6"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "3"
+      },
+      {
+        "id": "d",
+        "text": "-3"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Compare with (x − h)² + (y − k)² = r².",
+      "The second term is y − (−6), so the centre has negative y-coordinate.",
+      "The answer is -6."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-circle-centre",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-completion_01",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "The equation x² + y² − 2x + 4y − 4 = 0 represents a circle. What is its radius?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "2"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Complete both squares: (x − 1)² + (y + 2)² = 9.",
+      "The radius is the positive square root of the right side.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-circle-completion",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-tangent-length_01",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "Point P is 13 units from the centre of a circle of radius 5. A segment from P is tangent to the circle. What is its length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "24"
+      },
+      {
+        "id": "b",
+        "text": "13"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "11"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The radius to a point of tangency is perpendicular to the tangent segment.",
+      "Use the right triangle: tangent² = (13)² − (5)².",
+      "The answer is 12."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-tangent-length",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-chord_01",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A chord in a circle of radius 5 is 3 units from the centre, measured perpendicularly. What is the chord length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "9"
+      },
+      {
+        "id": "b",
+        "text": "16"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "7"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "A perpendicular from the centre bisects the chord.",
+      "Half-chord = √((5)² − (3)²) = 4; double it.",
+      "The answer is 8."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-chord",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-composite-area_02",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A rectangular panel is 7 cm by 6 cm. A square opening of side 3 cm is cut out entirely within it. What area, in square centimetres, remains?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "66"
+      },
+      {
+        "id": "b",
+        "text": "32"
+      },
+      {
+        "id": "c",
+        "text": "33"
+      },
+      {
+        "id": "d",
+        "text": "34"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The rectangle has area 42, and the opening has area 9.",
+      "Subtract the opening from the outer area.",
+      "The answer is 33."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-composite-area",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cone-volume_02",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A cone has radius 6 and height 4. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "48"
+      },
+      {
+        "id": "b",
+        "text": "49"
+      },
+      {
+        "id": "c",
+        "text": "96"
+      },
+      {
+        "id": "d",
+        "text": "47"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Use V = πr²h/3.",
+      "The coefficient of π is (6)²(4)/3.",
+      "The answer is 48."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cone-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sphere-volume_02",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A sphere has radius 6. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "289"
+      },
+      {
+        "id": "b",
+        "text": "576"
+      },
+      {
+        "id": "c",
+        "text": "287"
+      },
+      {
+        "id": "d",
+        "text": "288"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Use V = 4πr³/3.",
+      "The coefficient of π is 4(6)³/3.",
+      "The answer is 288."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sphere-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-volume-scale_02",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "hard",
+    "prompt": "Two similar solids have corresponding lengths in ratio 3:1, larger to smaller. The smaller has volume 8. What is the larger volume?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "217"
+      },
+      {
+        "id": "b",
+        "text": "215"
+      },
+      {
+        "id": "c",
+        "text": "216"
+      },
+      {
+        "id": "d",
+        "text": "432"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Volumes scale with the cube of a linear scale factor.",
+      "Multiply 8 by (3)³.",
+      "The answer is 216."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-volume-scale",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-parallel-angles_02",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "easy",
+    "prompt": "Two parallel lines are cut by a transversal. An acute angle formed is 26°. What is the measure of an obtuse angle formed, in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "155"
+      },
+      {
+        "id": "b",
+        "text": "308"
+      },
+      {
+        "id": "c",
+        "text": "153"
+      },
+      {
+        "id": "d",
+        "text": "154"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The acute and obtuse angles are supplementary.",
+      "Subtract the acute angle from 180°.",
+      "The answer is 154."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-parallel-angles",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-similar-sides_02",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Triangles ABC and DEF are similar, with AB corresponding to DE and BC to EF. If AB = 4, DE = 8, and BC = 7, what is EF?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "28"
+      },
+      {
+        "id": "b",
+        "text": "14"
+      },
+      {
+        "id": "c",
+        "text": "13"
+      },
+      {
+        "id": "d",
+        "text": "15"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The scale factor from ABC to DEF is 8/4 = 2.",
+      "Multiply BC = 7 by that factor.",
+      "The answer is 14."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-similar-sides",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-right-hypotenuse_02",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "A right triangle has perpendicular legs of lengths 6 and 8. What is the hypotenuse length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "9"
+      },
+      {
+        "id": "b",
+        "text": "20"
+      },
+      {
+        "id": "c",
+        "text": "10"
+      },
+      {
+        "id": "d",
+        "text": "11"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Apply c² = (6)² + (8)² = 100.",
+      "Take the positive square root.",
+      "The answer is 10."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-right-hypotenuse",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-special-triangle_02",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "A right triangle has a 30° angle and hypotenuse 8. Its side opposite 60° has length k√3. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "4"
+      },
+      {
+        "id": "d",
+        "text": "3"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The side ratios in a 30°–60°–90° triangle are 1 : √3 : 2.",
+      "Half the hypotenuse is 4, the coefficient of √3 for the long leg.",
+      "The answer is 4."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-special-triangle",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sine_02",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "For acute θ in a right triangle, the opposite side is 6 and the hypotenuse is 10. What is sin θ?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3/5"
+      },
+      {
+        "id": "b",
+        "text": "3/4"
+      },
+      {
+        "id": "c",
+        "text": "4/5"
+      },
+      {
+        "id": "d",
+        "text": "5/3"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Sine is opposite divided by hypotenuse.",
+      "Reduce 6/10.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-sine",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cofunction_02",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "In a right triangle with hypotenuse 10 and opposite leg 6, acute θ has sin θ = 3/5. What is cos(90° − θ)?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5/3"
+      },
+      {
+        "id": "b",
+        "text": "3/5"
+      },
+      {
+        "id": "c",
+        "text": "4/5"
+      },
+      {
+        "id": "d",
+        "text": "2/5"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The two acute angles of a right triangle are complementary.",
+      "The cosine of the complement equals the sine of the original angle.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cofunction",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-area-scale_02",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Two similar triangles have areas 7 and 63. What is the ratio of a side of the larger triangle to the corresponding side of the smaller?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "2"
+      },
+      {
+        "id": "b",
+        "text": "4"
+      },
+      {
+        "id": "c",
+        "text": "3"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The area ratio is 9.",
+      "The positive linear scale factor is the square root of the area ratio.",
+      "The answer is 3."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-area-scale",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-radians_02",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "An angle measures 3π/6 radians. What is its measure in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "89"
+      },
+      {
+        "id": "b",
+        "text": "91"
+      },
+      {
+        "id": "c",
+        "text": "180"
+      },
+      {
+        "id": "d",
+        "text": "90"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Multiply radians by 180°/π.",
+      "(3/6) × 180 gives the angle in degrees.",
+      "The answer is 90."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-arc-radians_02",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A circle has radius 8. An arc subtends π/3 radians at the centre. Its length is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5/3"
+      },
+      {
+        "id": "b",
+        "text": "11/3"
+      },
+      {
+        "id": "c",
+        "text": "16/3"
+      },
+      {
+        "id": "d",
+        "text": "8/3"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "For an angle in radians, arc length is radius × angle.",
+      "The coefficient of π is 8 × 1/3.",
+      "The answer is 8/3."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-arc-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sector-area_02",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "A sector in a circle of radius 12 has central angle 30°. Its area is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "12"
+      },
+      {
+        "id": "b",
+        "text": "13"
+      },
+      {
+        "id": "c",
+        "text": "11"
+      },
+      {
+        "id": "d",
+        "text": "24"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The full circle has area 144π.",
+      "Multiply by 30/360 = 1/12.",
+      "The answer is 12."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sector-area",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-centre_02",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "easy",
+    "prompt": "What is the y-coordinate of the centre of (x − 4)² + (y + 7)² = 64?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "7"
+      },
+      {
+        "id": "b",
+        "text": "-7"
+      },
+      {
+        "id": "c",
+        "text": "-4"
+      },
+      {
+        "id": "d",
+        "text": "4"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Compare with (x − h)² + (y − k)² = r².",
+      "The second term is y − (−7), so the centre has negative y-coordinate.",
+      "The answer is -7."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-circle-centre",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-completion_02",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "The equation x² + y² − 4x + 8y − 16 = 0 represents a circle. What is its radius?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "12"
+      },
+      {
+        "id": "b",
+        "text": "6"
+      },
+      {
+        "id": "c",
+        "text": "7"
+      },
+      {
+        "id": "d",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Complete both squares: (x − 2)² + (y + 4)² = 36.",
+      "The radius is the positive square root of the right side.",
+      "The answer is 6."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-circle-completion",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-tangent-length_02",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "Point P is 26 units from the centre of a circle of radius 10. A segment from P is tangent to the circle. What is its length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "25"
+      },
+      {
+        "id": "b",
+        "text": "24"
+      },
+      {
+        "id": "c",
+        "text": "23"
+      },
+      {
+        "id": "d",
+        "text": "48"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The radius to a point of tangency is perpendicular to the tangent segment.",
+      "Use the right triangle: tangent² = (26)² − (10)².",
+      "The answer is 24."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-tangent-length",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-chord_02",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A chord in a circle of radius 10 is 6 units from the centre, measured perpendicularly. What is the chord length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "16"
+      },
+      {
+        "id": "b",
+        "text": "32"
+      },
+      {
+        "id": "c",
+        "text": "17"
+      },
+      {
+        "id": "d",
+        "text": "15"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "A perpendicular from the centre bisects the chord.",
+      "Half-chord = √((10)² − (6)²) = 8; double it.",
+      "The answer is 16."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-chord",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-composite-area_03",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A rectangular panel is 8 cm by 7 cm. A square opening of side 4 cm is cut out entirely within it. What area, in square centimetres, remains?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "40",
+    "explanationSteps": [
+      "The rectangle has area 56, and the opening has area 16.",
+      "Subtract the opening from the outer area.",
+      "The answer is 40."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-composite-area",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cone-volume_03",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A cone has radius 9 and height 4. Its volume is kπ cubic units. What is k?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "108",
+    "explanationSteps": [
+      "Use V = πr²h/3.",
+      "The coefficient of π is (9)²(4)/3.",
+      "The answer is 108."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cone-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sphere-volume_03",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A sphere has radius 9. Its volume is kπ cubic units. What is k?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "972",
+    "explanationSteps": [
+      "Use V = 4πr³/3.",
+      "The coefficient of π is 4(9)³/3.",
+      "The answer is 972."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sphere-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-volume-scale_03",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "hard",
+    "prompt": "Two similar solids have corresponding lengths in ratio 4:1, larger to smaller. The smaller has volume 8. What is the larger volume?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "512",
+    "explanationSteps": [
+      "Volumes scale with the cube of a linear scale factor.",
+      "Multiply 8 by (4)³.",
+      "The answer is 512."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-volume-scale",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-parallel-angles_03",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "easy",
+    "prompt": "Two parallel lines are cut by a transversal. An acute angle formed is 29°. What is the measure of an obtuse angle formed, in degrees?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "151",
+    "explanationSteps": [
+      "The acute and obtuse angles are supplementary.",
+      "Subtract the acute angle from 180°.",
+      "The answer is 151."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-parallel-angles",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-similar-sides_03",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Triangles ABC and DEF are similar, with AB corresponding to DE and BC to EF. If AB = 5, DE = 10, and BC = 8, what is EF?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "16",
+    "explanationSteps": [
+      "The scale factor from ABC to DEF is 10/5 = 2.",
+      "Multiply BC = 8 by that factor.",
+      "The answer is 16."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-similar-sides",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-right-hypotenuse_03",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "A right triangle has perpendicular legs of lengths 9 and 12. What is the hypotenuse length?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "15",
+    "explanationSteps": [
+      "Apply c² = (9)² + (12)² = 225.",
+      "Take the positive square root.",
+      "The answer is 15."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-right-hypotenuse",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-special-triangle_03",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "A right triangle has a 30° angle and hypotenuse 10. Its side opposite 60° has length k√3. What is k?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "5",
+    "explanationSteps": [
+      "The side ratios in a 30°–60°–90° triangle are 1 : √3 : 2.",
+      "Half the hypotenuse is 5, the coefficient of √3 for the long leg.",
+      "The answer is 5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-special-triangle",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sine_03",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "For acute θ in a right triangle, the opposite side is 9 and the hypotenuse is 15. What is sin θ?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "3/5",
+    "explanationSteps": [
+      "Sine is opposite divided by hypotenuse.",
+      "Reduce 9/15.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-sine",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cofunction_03",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "In a right triangle with hypotenuse 15 and opposite leg 9, acute θ has sin θ = 3/5. What is cos(90° − θ)?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "3/5",
+    "explanationSteps": [
+      "The two acute angles of a right triangle are complementary.",
+      "The cosine of the complement equals the sine of the original angle.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cofunction",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-area-scale_03",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Two similar triangles have areas 7 and 112. What is the ratio of a side of the larger triangle to the corresponding side of the smaller?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "4",
+    "explanationSteps": [
+      "The area ratio is 16.",
+      "The positive linear scale factor is the square root of the area ratio.",
+      "The answer is 4."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-area-scale",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-radians_03",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "An angle measures 4π/6 radians. What is its measure in degrees?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "120",
+    "explanationSteps": [
+      "Multiply radians by 180°/π.",
+      "(4/6) × 180 gives the angle in degrees.",
+      "The answer is 120."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-arc-radians_03",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A circle has radius 10. An arc subtends π/3 radians at the centre. Its length is kπ. What is k?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "10/3",
+    "explanationSteps": [
+      "For an angle in radians, arc length is radius × angle.",
+      "The coefficient of π is 10 × 1/3.",
+      "The answer is 10/3."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-arc-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sector-area_03",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "A sector in a circle of radius 18 has central angle 30°. Its area is kπ. What is k?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "27",
+    "explanationSteps": [
+      "The full circle has area 324π.",
+      "Multiply by 30/360 = 1/12.",
+      "The answer is 27."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sector-area",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-centre_03",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "easy",
+    "prompt": "What is the y-coordinate of the centre of (x − 5)² + (y + 8)² = 81?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "-8",
+    "explanationSteps": [
+      "Compare with (x − h)² + (y − k)² = r².",
+      "The second term is y − (−8), so the centre has negative y-coordinate.",
+      "The answer is -8."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-circle-centre",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-completion_03",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "The equation x² + y² − 6x + 12y − 36 = 0 represents a circle. What is its radius?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "9",
+    "explanationSteps": [
+      "Complete both squares: (x − 3)² + (y + 6)² = 81.",
+      "The radius is the positive square root of the right side.",
+      "The answer is 9."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-circle-completion",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-tangent-length_03",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "Point P is 39 units from the centre of a circle of radius 15. A segment from P is tangent to the circle. What is its length?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "36",
+    "explanationSteps": [
+      "The radius to a point of tangency is perpendicular to the tangent segment.",
+      "Use the right triangle: tangent² = (39)² − (15)².",
+      "The answer is 36."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-tangent-length",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-chord_03",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A chord in a circle of radius 15 is 9 units from the centre, measured perpendicularly. What is the chord length?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "24",
+    "explanationSteps": [
+      "A perpendicular from the centre bisects the chord.",
+      "Half-chord = √((15)² − (9)²) = 12; double it.",
+      "The answer is 24."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-chord",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-composite-area_04",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A rectangular panel is 9 cm by 8 cm. A square opening of side 5 cm is cut out entirely within it. What area, in square centimetres, remains?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "47"
+      },
+      {
+        "id": "b",
+        "text": "94"
+      },
+      {
+        "id": "c",
+        "text": "46"
+      },
+      {
+        "id": "d",
+        "text": "48"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The rectangle has area 72, and the opening has area 25.",
+      "Subtract the opening from the outer area.",
+      "The answer is 47."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-composite-area",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cone-volume_04",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A cone has radius 12 and height 4. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "192"
+      },
+      {
+        "id": "b",
+        "text": "191"
+      },
+      {
+        "id": "c",
+        "text": "193"
+      },
+      {
+        "id": "d",
+        "text": "384"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Use V = πr²h/3.",
+      "The coefficient of π is (12)²(4)/3.",
+      "The answer is 192."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cone-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sphere-volume_04",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A sphere has radius 12. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "2303"
+      },
+      {
+        "id": "b",
+        "text": "2304"
+      },
+      {
+        "id": "c",
+        "text": "4608"
+      },
+      {
+        "id": "d",
+        "text": "2305"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Use V = 4πr³/3.",
+      "The coefficient of π is 4(12)³/3.",
+      "The answer is 2304."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sphere-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-volume-scale_04",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "hard",
+    "prompt": "Two similar solids have corresponding lengths in ratio 5:1, larger to smaller. The smaller has volume 8. What is the larger volume?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "2000"
+      },
+      {
+        "id": "b",
+        "text": "1001"
+      },
+      {
+        "id": "c",
+        "text": "1000"
+      },
+      {
+        "id": "d",
+        "text": "999"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Volumes scale with the cube of a linear scale factor.",
+      "Multiply 8 by (5)³.",
+      "The answer is 1000."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-volume-scale",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-parallel-angles_04",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "easy",
+    "prompt": "Two parallel lines are cut by a transversal. An acute angle formed is 32°. What is the measure of an obtuse angle formed, in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "149"
+      },
+      {
+        "id": "b",
+        "text": "147"
+      },
+      {
+        "id": "c",
+        "text": "296"
+      },
+      {
+        "id": "d",
+        "text": "148"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The acute and obtuse angles are supplementary.",
+      "Subtract the acute angle from 180°.",
+      "The answer is 148."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-parallel-angles",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-similar-sides_04",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Triangles ABC and DEF are similar, with AB corresponding to DE and BC to EF. If AB = 6, DE = 12, and BC = 9, what is EF?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "18"
+      },
+      {
+        "id": "b",
+        "text": "17"
+      },
+      {
+        "id": "c",
+        "text": "19"
+      },
+      {
+        "id": "d",
+        "text": "36"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The scale factor from ABC to DEF is 12/6 = 2.",
+      "Multiply BC = 9 by that factor.",
+      "The answer is 18."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-similar-sides",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-right-hypotenuse_04",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "A right triangle has perpendicular legs of lengths 12 and 16. What is the hypotenuse length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "40"
+      },
+      {
+        "id": "b",
+        "text": "21"
+      },
+      {
+        "id": "c",
+        "text": "20"
+      },
+      {
+        "id": "d",
+        "text": "19"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Apply c² = (12)² + (16)² = 400.",
+      "Take the positive square root.",
+      "The answer is 20."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-right-hypotenuse",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-special-triangle_04",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "A right triangle has a 30° angle and hypotenuse 12. Its side opposite 60° has length k√3. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "12"
+      },
+      {
+        "id": "b",
+        "text": "5"
+      },
+      {
+        "id": "c",
+        "text": "7"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The side ratios in a 30°–60°–90° triangle are 1 : √3 : 2.",
+      "Half the hypotenuse is 6, the coefficient of √3 for the long leg.",
+      "The answer is 6."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-special-triangle",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sine_04",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "For acute θ in a right triangle, the opposite side is 12 and the hypotenuse is 20. What is sin θ?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3/5"
+      },
+      {
+        "id": "b",
+        "text": "4/5"
+      },
+      {
+        "id": "c",
+        "text": "3/4"
+      },
+      {
+        "id": "d",
+        "text": "5/3"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Sine is opposite divided by hypotenuse.",
+      "Reduce 12/20.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-sine",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cofunction_04",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "In a right triangle with hypotenuse 20 and opposite leg 12, acute θ has sin θ = 3/5. What is cos(90° − θ)?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "4/5"
+      },
+      {
+        "id": "b",
+        "text": "5/3"
+      },
+      {
+        "id": "c",
+        "text": "2/5"
+      },
+      {
+        "id": "d",
+        "text": "3/5"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The two acute angles of a right triangle are complementary.",
+      "The cosine of the complement equals the sine of the original angle.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cofunction",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-area-scale_04",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Two similar triangles have areas 7 and 175. What is the ratio of a side of the larger triangle to the corresponding side of the smaller?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The area ratio is 25.",
+      "The positive linear scale factor is the square root of the area ratio.",
+      "The answer is 5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-area-scale",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-radians_04",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "An angle measures 5π/6 radians. What is its measure in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "151"
+      },
+      {
+        "id": "b",
+        "text": "150"
+      },
+      {
+        "id": "c",
+        "text": "300"
+      },
+      {
+        "id": "d",
+        "text": "149"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Multiply radians by 180°/π.",
+      "(5/6) × 180 gives the angle in degrees.",
+      "The answer is 150."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-arc-radians_04",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A circle has radius 12. An arc subtends π/3 radians at the centre. Its length is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "4"
+      },
+      {
+        "id": "d",
+        "text": "5"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "For an angle in radians, arc length is radius × angle.",
+      "The coefficient of π is 12 × 1/3.",
+      "The answer is 4."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-arc-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sector-area_04",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "A sector in a circle of radius 24 has central angle 30°. Its area is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "49"
+      },
+      {
+        "id": "b",
+        "text": "47"
+      },
+      {
+        "id": "c",
+        "text": "48"
+      },
+      {
+        "id": "d",
+        "text": "96"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The full circle has area 576π.",
+      "Multiply by 30/360 = 1/12.",
+      "The answer is 48."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sector-area",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-centre_04",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "easy",
+    "prompt": "What is the y-coordinate of the centre of (x − 6)² + (y + 9)² = 100?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "-9"
+      },
+      {
+        "id": "b",
+        "text": "9"
+      },
+      {
+        "id": "c",
+        "text": "-6"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Compare with (x − h)² + (y − k)² = r².",
+      "The second term is y − (−9), so the centre has negative y-coordinate.",
+      "The answer is -9."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-circle-centre",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-completion_04",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "The equation x² + y² − 8x + 16y − 64 = 0 represents a circle. What is its radius?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "11"
+      },
+      {
+        "id": "b",
+        "text": "24"
+      },
+      {
+        "id": "c",
+        "text": "12"
+      },
+      {
+        "id": "d",
+        "text": "13"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Complete both squares: (x − 4)² + (y + 8)² = 144.",
+      "The radius is the positive square root of the right side.",
+      "The answer is 12."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-circle-completion",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-tangent-length_04",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "Point P is 52 units from the centre of a circle of radius 20. A segment from P is tangent to the circle. What is its length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "47"
+      },
+      {
+        "id": "b",
+        "text": "49"
+      },
+      {
+        "id": "c",
+        "text": "96"
+      },
+      {
+        "id": "d",
+        "text": "48"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The radius to a point of tangency is perpendicular to the tangent segment.",
+      "Use the right triangle: tangent² = (52)² − (20)².",
+      "The answer is 48."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-tangent-length",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-chord_04",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A chord in a circle of radius 20 is 12 units from the centre, measured perpendicularly. What is the chord length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "64"
+      },
+      {
+        "id": "b",
+        "text": "31"
+      },
+      {
+        "id": "c",
+        "text": "32"
+      },
+      {
+        "id": "d",
+        "text": "33"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "A perpendicular from the centre bisects the chord.",
+      "Half-chord = √((20)² − (12)²) = 16; double it.",
+      "The answer is 32."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-chord",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-composite-area_05",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A rectangular panel is 10 cm by 9 cm. A square opening of side 6 cm is cut out entirely within it. What area, in square centimetres, remains?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "108"
+      },
+      {
+        "id": "b",
+        "text": "55"
+      },
+      {
+        "id": "c",
+        "text": "53"
+      },
+      {
+        "id": "d",
+        "text": "54"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The rectangle has area 90, and the opening has area 36.",
+      "Subtract the opening from the outer area.",
+      "The answer is 54."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-composite-area",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cone-volume_05",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A cone has radius 15 and height 4. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "301"
+      },
+      {
+        "id": "b",
+        "text": "299"
+      },
+      {
+        "id": "c",
+        "text": "600"
+      },
+      {
+        "id": "d",
+        "text": "300"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Use V = πr²h/3.",
+      "The coefficient of π is (15)²(4)/3.",
+      "The answer is 300."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cone-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sphere-volume_05",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A sphere has radius 15. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "4499"
+      },
+      {
+        "id": "b",
+        "text": "9000"
+      },
+      {
+        "id": "c",
+        "text": "4500"
+      },
+      {
+        "id": "d",
+        "text": "4501"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Use V = 4πr³/3.",
+      "The coefficient of π is 4(15)³/3.",
+      "The answer is 4500."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sphere-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-volume-scale_05",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "hard",
+    "prompt": "Two similar solids have corresponding lengths in ratio 6:1, larger to smaller. The smaller has volume 8. What is the larger volume?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "1728"
+      },
+      {
+        "id": "b",
+        "text": "1727"
+      },
+      {
+        "id": "c",
+        "text": "1729"
+      },
+      {
+        "id": "d",
+        "text": "3456"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Volumes scale with the cube of a linear scale factor.",
+      "Multiply 8 by (6)³.",
+      "The answer is 1728."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-volume-scale",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-parallel-angles_05",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "easy",
+    "prompt": "Two parallel lines are cut by a transversal. An acute angle formed is 35°. What is the measure of an obtuse angle formed, in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "290"
+      },
+      {
+        "id": "b",
+        "text": "144"
+      },
+      {
+        "id": "c",
+        "text": "145"
+      },
+      {
+        "id": "d",
+        "text": "146"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The acute and obtuse angles are supplementary.",
+      "Subtract the acute angle from 180°.",
+      "The answer is 145."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-parallel-angles",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-similar-sides_05",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Triangles ABC and DEF are similar, with AB corresponding to DE and BC to EF. If AB = 7, DE = 14, and BC = 10, what is EF?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "20"
+      },
+      {
+        "id": "b",
+        "text": "40"
+      },
+      {
+        "id": "c",
+        "text": "21"
+      },
+      {
+        "id": "d",
+        "text": "19"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The scale factor from ABC to DEF is 14/7 = 2.",
+      "Multiply BC = 10 by that factor.",
+      "The answer is 20."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-similar-sides",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-right-hypotenuse_05",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "A right triangle has perpendicular legs of lengths 15 and 20. What is the hypotenuse length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "26"
+      },
+      {
+        "id": "b",
+        "text": "25"
+      },
+      {
+        "id": "c",
+        "text": "24"
+      },
+      {
+        "id": "d",
+        "text": "50"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Apply c² = (15)² + (20)² = 625.",
+      "Take the positive square root.",
+      "The answer is 25."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-right-hypotenuse",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-special-triangle_05",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "A right triangle has a 30° angle and hypotenuse 14. Its side opposite 60° has length k√3. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "14"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The side ratios in a 30°–60°–90° triangle are 1 : √3 : 2.",
+      "Half the hypotenuse is 7, the coefficient of √3 for the long leg.",
+      "The answer is 7."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-special-triangle",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sine_05",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "For acute θ in a right triangle, the opposite side is 15 and the hypotenuse is 25. What is sin θ?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5/3"
+      },
+      {
+        "id": "b",
+        "text": "4/5"
+      },
+      {
+        "id": "c",
+        "text": "3/4"
+      },
+      {
+        "id": "d",
+        "text": "3/5"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Sine is opposite divided by hypotenuse.",
+      "Reduce 15/25.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-sine",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cofunction_05",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "In a right triangle with hypotenuse 25 and opposite leg 15, acute θ has sin θ = 3/5. What is cos(90° − θ)?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5/3"
+      },
+      {
+        "id": "b",
+        "text": "2/5"
+      },
+      {
+        "id": "c",
+        "text": "3/5"
+      },
+      {
+        "id": "d",
+        "text": "4/5"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The two acute angles of a right triangle are complementary.",
+      "The cosine of the complement equals the sine of the original angle.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cofunction",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-area-scale_05",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Two similar triangles have areas 7 and 252. What is the ratio of a side of the larger triangle to the corresponding side of the smaller?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5"
+      },
+      {
+        "id": "b",
+        "text": "12"
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "7"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "The area ratio is 36.",
+      "The positive linear scale factor is the square root of the area ratio.",
+      "The answer is 6."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-area-scale",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-radians_05",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "An angle measures 6π/6 radians. What is its measure in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "360"
+      },
+      {
+        "id": "b",
+        "text": "180"
+      },
+      {
+        "id": "c",
+        "text": "179"
+      },
+      {
+        "id": "d",
+        "text": "181"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Multiply radians by 180°/π.",
+      "(6/6) × 180 gives the angle in degrees.",
+      "The answer is 180."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-arc-radians_05",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A circle has radius 14. An arc subtends π/3 radians at the centre. Its length is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "28/3"
+      },
+      {
+        "id": "b",
+        "text": "17/3"
+      },
+      {
+        "id": "c",
+        "text": "14/3"
+      },
+      {
+        "id": "d",
+        "text": "11/3"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "For an angle in radians, arc length is radius × angle.",
+      "The coefficient of π is 14 × 1/3.",
+      "The answer is 14/3."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-arc-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sector-area_05",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "A sector in a circle of radius 30 has central angle 30°. Its area is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "74"
+      },
+      {
+        "id": "b",
+        "text": "75"
+      },
+      {
+        "id": "c",
+        "text": "76"
+      },
+      {
+        "id": "d",
+        "text": "150"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The full circle has area 900π.",
+      "Multiply by 30/360 = 1/12.",
+      "The answer is 75."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sector-area",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-centre_05",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "easy",
+    "prompt": "What is the y-coordinate of the centre of (x − 7)² + (y + 10)² = 121?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "10"
+      },
+      {
+        "id": "b",
+        "text": "-7"
+      },
+      {
+        "id": "c",
+        "text": "-10"
+      },
+      {
+        "id": "d",
+        "text": "7"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Compare with (x − h)² + (y − k)² = r².",
+      "The second term is y − (−10), so the centre has negative y-coordinate.",
+      "The answer is -10."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-circle-centre",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-completion_05",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "The equation x² + y² − 10x + 20y − 100 = 0 represents a circle. What is its radius?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "16"
+      },
+      {
+        "id": "b",
+        "text": "30"
+      },
+      {
+        "id": "c",
+        "text": "15"
+      },
+      {
+        "id": "d",
+        "text": "14"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Complete both squares: (x − 5)² + (y + 10)² = 225.",
+      "The radius is the positive square root of the right side.",
+      "The answer is 15."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-circle-completion",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-tangent-length_05",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "Point P is 65 units from the centre of a circle of radius 25. A segment from P is tangent to the circle. What is its length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "59"
+      },
+      {
+        "id": "b",
+        "text": "60"
+      },
+      {
+        "id": "c",
+        "text": "61"
+      },
+      {
+        "id": "d",
+        "text": "120"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The radius to a point of tangency is perpendicular to the tangent segment.",
+      "Use the right triangle: tangent² = (65)² − (25)².",
+      "The answer is 60."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-tangent-length",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-chord_05",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A chord in a circle of radius 25 is 15 units from the centre, measured perpendicularly. What is the chord length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "39"
+      },
+      {
+        "id": "b",
+        "text": "41"
+      },
+      {
+        "id": "c",
+        "text": "80"
+      },
+      {
+        "id": "d",
+        "text": "40"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "A perpendicular from the centre bisects the chord.",
+      "Half-chord = √((25)² − (15)²) = 20; double it.",
+      "The answer is 40."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-chord",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-composite-area_06",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A rectangular panel is 11 cm by 10 cm. A square opening of side 7 cm is cut out entirely within it. What area, in square centimetres, remains?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "61"
+      },
+      {
+        "id": "b",
+        "text": "122"
+      },
+      {
+        "id": "c",
+        "text": "62"
+      },
+      {
+        "id": "d",
+        "text": "60"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The rectangle has area 110, and the opening has area 49.",
+      "Subtract the opening from the outer area.",
+      "The answer is 61."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-composite-area",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cone-volume_06",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A cone has radius 18 and height 4. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "433"
+      },
+      {
+        "id": "b",
+        "text": "432"
+      },
+      {
+        "id": "c",
+        "text": "431"
+      },
+      {
+        "id": "d",
+        "text": "864"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Use V = πr²h/3.",
+      "The coefficient of π is (18)²(4)/3.",
+      "The answer is 432."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cone-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sphere-volume_06",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A sphere has radius 18. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "7776"
+      },
+      {
+        "id": "b",
+        "text": "7777"
+      },
+      {
+        "id": "c",
+        "text": "15552"
+      },
+      {
+        "id": "d",
+        "text": "7775"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Use V = 4πr³/3.",
+      "The coefficient of π is 4(18)³/3.",
+      "The answer is 7776."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sphere-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-volume-scale_06",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "hard",
+    "prompt": "Two similar solids have corresponding lengths in ratio 7:1, larger to smaller. The smaller has volume 8. What is the larger volume?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "2744"
+      },
+      {
+        "id": "b",
+        "text": "5488"
+      },
+      {
+        "id": "c",
+        "text": "2743"
+      },
+      {
+        "id": "d",
+        "text": "2745"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Volumes scale with the cube of a linear scale factor.",
+      "Multiply 8 by (7)³.",
+      "The answer is 2744."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-volume-scale",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-parallel-angles_06",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "easy",
+    "prompt": "Two parallel lines are cut by a transversal. An acute angle formed is 38°. What is the measure of an obtuse angle formed, in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "142"
+      },
+      {
+        "id": "b",
+        "text": "143"
+      },
+      {
+        "id": "c",
+        "text": "141"
+      },
+      {
+        "id": "d",
+        "text": "284"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The acute and obtuse angles are supplementary.",
+      "Subtract the acute angle from 180°.",
+      "The answer is 142."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-parallel-angles",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-similar-sides_06",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Triangles ABC and DEF are similar, with AB corresponding to DE and BC to EF. If AB = 8, DE = 16, and BC = 11, what is EF?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "21"
+      },
+      {
+        "id": "b",
+        "text": "23"
+      },
+      {
+        "id": "c",
+        "text": "44"
+      },
+      {
+        "id": "d",
+        "text": "22"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The scale factor from ABC to DEF is 16/8 = 2.",
+      "Multiply BC = 11 by that factor.",
+      "The answer is 22."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-similar-sides",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-right-hypotenuse_06",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "A right triangle has perpendicular legs of lengths 18 and 24. What is the hypotenuse length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "31"
+      },
+      {
+        "id": "b",
+        "text": "29"
+      },
+      {
+        "id": "c",
+        "text": "30"
+      },
+      {
+        "id": "d",
+        "text": "60"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Apply c² = (18)² + (24)² = 900.",
+      "Take the positive square root.",
+      "The answer is 30."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-right-hypotenuse",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-special-triangle_06",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "A right triangle has a 30° angle and hypotenuse 16. Its side opposite 60° has length k√3. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "16"
+      },
+      {
+        "id": "b",
+        "text": "8"
+      },
+      {
+        "id": "c",
+        "text": "7"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The side ratios in a 30°–60°–90° triangle are 1 : √3 : 2.",
+      "Half the hypotenuse is 8, the coefficient of √3 for the long leg.",
+      "The answer is 8."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-special-triangle",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sine_06",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "For acute θ in a right triangle, the opposite side is 18 and the hypotenuse is 30. What is sin θ?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3/4"
+      },
+      {
+        "id": "b",
+        "text": "5/3"
+      },
+      {
+        "id": "c",
+        "text": "3/5"
+      },
+      {
+        "id": "d",
+        "text": "4/5"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Sine is opposite divided by hypotenuse.",
+      "Reduce 18/30.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-sine",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cofunction_06",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "In a right triangle with hypotenuse 30 and opposite leg 18, acute θ has sin θ = 3/5. What is cos(90° − θ)?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3/5"
+      },
+      {
+        "id": "b",
+        "text": "5/3"
+      },
+      {
+        "id": "c",
+        "text": "2/5"
+      },
+      {
+        "id": "d",
+        "text": "4/5"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The two acute angles of a right triangle are complementary.",
+      "The cosine of the complement equals the sine of the original angle.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cofunction",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-area-scale_06",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Two similar triangles have areas 7 and 343. What is the ratio of a side of the larger triangle to the corresponding side of the smaller?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "14"
+      },
+      {
+        "id": "b",
+        "text": "7"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "6"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The area ratio is 49.",
+      "The positive linear scale factor is the square root of the area ratio.",
+      "The answer is 7."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-area-scale",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-radians_06",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "An angle measures 7π/6 radians. What is its measure in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "211"
+      },
+      {
+        "id": "b",
+        "text": "210"
+      },
+      {
+        "id": "c",
+        "text": "209"
+      },
+      {
+        "id": "d",
+        "text": "420"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "Multiply radians by 180°/π.",
+      "(7/6) × 180 gives the angle in degrees.",
+      "The answer is 210."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-arc-radians_06",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A circle has radius 16. An arc subtends π/3 radians at the centre. Its length is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "13/3"
+      },
+      {
+        "id": "b",
+        "text": "19/3"
+      },
+      {
+        "id": "c",
+        "text": "32/3"
+      },
+      {
+        "id": "d",
+        "text": "16/3"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "For an angle in radians, arc length is radius × angle.",
+      "The coefficient of π is 16 × 1/3.",
+      "The answer is 16/3."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-arc-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sector-area_06",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "A sector in a circle of radius 36 has central angle 30°. Its area is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "109"
+      },
+      {
+        "id": "b",
+        "text": "108"
+      },
+      {
+        "id": "c",
+        "text": "107"
+      },
+      {
+        "id": "d",
+        "text": "216"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The full circle has area 1296π.",
+      "Multiply by 30/360 = 1/12.",
+      "The answer is 108."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sector-area",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-centre_06",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "easy",
+    "prompt": "What is the y-coordinate of the centre of (x − 8)² + (y + 11)² = 144?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "-8"
+      },
+      {
+        "id": "b",
+        "text": "11"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "-11"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Compare with (x − h)² + (y − k)² = r².",
+      "The second term is y − (−11), so the centre has negative y-coordinate.",
+      "The answer is -11."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-circle-centre",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-completion_06",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "The equation x² + y² − 12x + 24y − 144 = 0 represents a circle. What is its radius?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "36"
+      },
+      {
+        "id": "b",
+        "text": "17"
+      },
+      {
+        "id": "c",
+        "text": "18"
+      },
+      {
+        "id": "d",
+        "text": "19"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "Complete both squares: (x − 6)² + (y + 12)² = 324.",
+      "The radius is the positive square root of the right side.",
+      "The answer is 18."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-circle-completion",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-tangent-length_06",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "Point P is 78 units from the centre of a circle of radius 30. A segment from P is tangent to the circle. What is its length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "71"
+      },
+      {
+        "id": "b",
+        "text": "144"
+      },
+      {
+        "id": "c",
+        "text": "73"
+      },
+      {
+        "id": "d",
+        "text": "72"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The radius to a point of tangency is perpendicular to the tangent segment.",
+      "Use the right triangle: tangent² = (78)² − (30)².",
+      "The answer is 72."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-tangent-length",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-chord_06",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A chord in a circle of radius 30 is 18 units from the centre, measured perpendicularly. What is the chord length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "48"
+      },
+      {
+        "id": "b",
+        "text": "47"
+      },
+      {
+        "id": "c",
+        "text": "49"
+      },
+      {
+        "id": "d",
+        "text": "96"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "A perpendicular from the centre bisects the chord.",
+      "Half-chord = √((30)² − (18)²) = 24; double it.",
+      "The answer is 48."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-chord",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-composite-area_07",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A rectangular panel is 12 cm by 11 cm. A square opening of side 8 cm is cut out entirely within it. What area, in square centimetres, remains?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "68",
+    "explanationSteps": [
+      "The rectangle has area 132, and the opening has area 64.",
+      "Subtract the opening from the outer area.",
+      "The answer is 68."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-composite-area",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cone-volume_07",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A cone has radius 21 and height 4. Its volume is kπ cubic units. What is k?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "588",
+    "explanationSteps": [
+      "Use V = πr²h/3.",
+      "The coefficient of π is (21)²(4)/3.",
+      "The answer is 588."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cone-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sphere-volume_07",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A sphere has radius 21. Its volume is kπ cubic units. What is k?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "12348",
+    "explanationSteps": [
+      "Use V = 4πr³/3.",
+      "The coefficient of π is 4(21)³/3.",
+      "The answer is 12348."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sphere-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-volume-scale_07",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "hard",
+    "prompt": "Two similar solids have corresponding lengths in ratio 8:1, larger to smaller. The smaller has volume 8. What is the larger volume?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "4096",
+    "explanationSteps": [
+      "Volumes scale with the cube of a linear scale factor.",
+      "Multiply 8 by (8)³.",
+      "The answer is 4096."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-volume-scale",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-parallel-angles_07",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "easy",
+    "prompt": "Two parallel lines are cut by a transversal. An acute angle formed is 41°. What is the measure of an obtuse angle formed, in degrees?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "139",
+    "explanationSteps": [
+      "The acute and obtuse angles are supplementary.",
+      "Subtract the acute angle from 180°.",
+      "The answer is 139."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-parallel-angles",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-similar-sides_07",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Triangles ABC and DEF are similar, with AB corresponding to DE and BC to EF. If AB = 9, DE = 18, and BC = 12, what is EF?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "24",
+    "explanationSteps": [
+      "The scale factor from ABC to DEF is 18/9 = 2.",
+      "Multiply BC = 12 by that factor.",
+      "The answer is 24."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-similar-sides",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-right-hypotenuse_07",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "A right triangle has perpendicular legs of lengths 21 and 28. What is the hypotenuse length?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "35",
+    "explanationSteps": [
+      "Apply c² = (21)² + (28)² = 1225.",
+      "Take the positive square root.",
+      "The answer is 35."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-right-hypotenuse",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-special-triangle_07",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "A right triangle has a 30° angle and hypotenuse 18. Its side opposite 60° has length k√3. What is k?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "9",
+    "explanationSteps": [
+      "The side ratios in a 30°–60°–90° triangle are 1 : √3 : 2.",
+      "Half the hypotenuse is 9, the coefficient of √3 for the long leg.",
+      "The answer is 9."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-special-triangle",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sine_07",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "For acute θ in a right triangle, the opposite side is 21 and the hypotenuse is 35. What is sin θ?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "3/5",
+    "explanationSteps": [
+      "Sine is opposite divided by hypotenuse.",
+      "Reduce 21/35.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-sine",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cofunction_07",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "In a right triangle with hypotenuse 35 and opposite leg 21, acute θ has sin θ = 3/5. What is cos(90° − θ)?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "3/5",
+    "explanationSteps": [
+      "The two acute angles of a right triangle are complementary.",
+      "The cosine of the complement equals the sine of the original angle.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cofunction",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-area-scale_07",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Two similar triangles have areas 7 and 448. What is the ratio of a side of the larger triangle to the corresponding side of the smaller?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "8",
+    "explanationSteps": [
+      "The area ratio is 64.",
+      "The positive linear scale factor is the square root of the area ratio.",
+      "The answer is 8."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-area-scale",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-radians_07",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "An angle measures 8π/6 radians. What is its measure in degrees?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "240",
+    "explanationSteps": [
+      "Multiply radians by 180°/π.",
+      "(8/6) × 180 gives the angle in degrees.",
+      "The answer is 240."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-arc-radians_07",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A circle has radius 18. An arc subtends π/3 radians at the centre. Its length is kπ. What is k?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "6",
+    "explanationSteps": [
+      "For an angle in radians, arc length is radius × angle.",
+      "The coefficient of π is 18 × 1/3.",
+      "The answer is 6."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-arc-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sector-area_07",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "A sector in a circle of radius 42 has central angle 30°. Its area is kπ. What is k?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "147",
+    "explanationSteps": [
+      "The full circle has area 1764π.",
+      "Multiply by 30/360 = 1/12.",
+      "The answer is 147."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sector-area",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-centre_07",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "easy",
+    "prompt": "What is the y-coordinate of the centre of (x − 9)² + (y + 12)² = 169?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "-12",
+    "explanationSteps": [
+      "Compare with (x − h)² + (y − k)² = r².",
+      "The second term is y − (−12), so the centre has negative y-coordinate.",
+      "The answer is -12."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-circle-centre",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-completion_07",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "The equation x² + y² − 14x + 28y − 196 = 0 represents a circle. What is its radius?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "21",
+    "explanationSteps": [
+      "Complete both squares: (x − 7)² + (y + 14)² = 441.",
+      "The radius is the positive square root of the right side.",
+      "The answer is 21."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-circle-completion",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-tangent-length_07",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "Point P is 91 units from the centre of a circle of radius 35. A segment from P is tangent to the circle. What is its length?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "84",
+    "explanationSteps": [
+      "The radius to a point of tangency is perpendicular to the tangent segment.",
+      "Use the right triangle: tangent² = (91)² − (35)².",
+      "The answer is 84."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-tangent-length",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-chord_07",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A chord in a circle of radius 35 is 21 units from the centre, measured perpendicularly. What is the chord length?",
+    "responseType": "student-produced",
+    "options": [],
+    "correctOptionId": "56",
+    "explanationSteps": [
+      "A perpendicular from the centre bisects the chord.",
+      "Half-chord = √((35)² − (21)²) = 28; double it.",
+      "The answer is 56."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-chord",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-composite-area_08",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A rectangular panel is 13 cm by 12 cm. A square opening of side 9 cm is cut out entirely within it. What area, in square centimetres, remains?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "75"
+      },
+      {
+        "id": "b",
+        "text": "150"
+      },
+      {
+        "id": "c",
+        "text": "74"
+      },
+      {
+        "id": "d",
+        "text": "76"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The rectangle has area 156, and the opening has area 81.",
+      "Subtract the opening from the outer area.",
+      "The answer is 75."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-composite-area",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cone-volume_08",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A cone has radius 24 and height 4. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "768"
+      },
+      {
+        "id": "b",
+        "text": "769"
+      },
+      {
+        "id": "c",
+        "text": "1536"
+      },
+      {
+        "id": "d",
+        "text": "767"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Use V = πr²h/3.",
+      "The coefficient of π is (24)²(4)/3.",
+      "The answer is 768."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cone-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sphere-volume_08",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "medium",
+    "prompt": "A sphere has radius 24. Its volume is kπ cubic units. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "36864"
+      },
+      {
+        "id": "b",
+        "text": "18433"
+      },
+      {
+        "id": "c",
+        "text": "18431"
+      },
+      {
+        "id": "d",
+        "text": "18432"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Use V = 4πr³/3.",
+      "The coefficient of π is 4(24)³/3.",
+      "The answer is 18432."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sphere-volume",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-volume-scale_08",
+    "topic": "geometry-trig",
+    "subtopic": "area-volume",
+    "difficulty": "hard",
+    "prompt": "Two similar solids have corresponding lengths in ratio 9:1, larger to smaller. The smaller has volume 8. What is the larger volume?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "5832"
+      },
+      {
+        "id": "b",
+        "text": "5833"
+      },
+      {
+        "id": "c",
+        "text": "5831"
+      },
+      {
+        "id": "d",
+        "text": "11664"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Volumes scale with the cube of a linear scale factor.",
+      "Multiply 8 by (9)³.",
+      "The answer is 5832."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-volume-scale",
+    "alignment": {
+      "skillId": "area-volume",
+      "officialSkill": "Area and volume",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-parallel-angles_08",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "easy",
+    "prompt": "Two parallel lines are cut by a transversal. An acute angle formed is 44°. What is the measure of an obtuse angle formed, in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "272"
+      },
+      {
+        "id": "b",
+        "text": "135"
+      },
+      {
+        "id": "c",
+        "text": "137"
+      },
+      {
+        "id": "d",
+        "text": "136"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The acute and obtuse angles are supplementary.",
+      "Subtract the acute angle from 180°.",
+      "The answer is 136."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-parallel-angles",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-similar-sides_08",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Triangles ABC and DEF are similar, with AB corresponding to DE and BC to EF. If AB = 10, DE = 20, and BC = 13, what is EF?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "52"
+      },
+      {
+        "id": "b",
+        "text": "26"
+      },
+      {
+        "id": "c",
+        "text": "25"
+      },
+      {
+        "id": "d",
+        "text": "27"
+      }
+    ],
+    "correctOptionId": "b",
+    "explanationSteps": [
+      "The scale factor from ABC to DEF is 20/10 = 2.",
+      "Multiply BC = 13 by that factor.",
+      "The answer is 26."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-similar-sides",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-right-hypotenuse_08",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "A right triangle has perpendicular legs of lengths 24 and 32. What is the hypotenuse length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "40"
+      },
+      {
+        "id": "b",
+        "text": "80"
+      },
+      {
+        "id": "c",
+        "text": "41"
+      },
+      {
+        "id": "d",
+        "text": "39"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Apply c² = (24)² + (32)² = 1600.",
+      "Take the positive square root.",
+      "The answer is 40."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-right-hypotenuse",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-special-triangle_08",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "A right triangle has a 30° angle and hypotenuse 20. Its side opposite 60° has length k√3. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "10"
+      },
+      {
+        "id": "b",
+        "text": "11"
+      },
+      {
+        "id": "c",
+        "text": "20"
+      },
+      {
+        "id": "d",
+        "text": "9"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The side ratios in a 30°–60°–90° triangle are 1 : √3 : 2.",
+      "Half the hypotenuse is 10, the coefficient of √3 for the long leg.",
+      "The answer is 10."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-special-triangle",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sine_08",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "easy",
+    "prompt": "For acute θ in a right triangle, the opposite side is 24 and the hypotenuse is 40. What is sin θ?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "3/5"
+      },
+      {
+        "id": "b",
+        "text": "4/5"
+      },
+      {
+        "id": "c",
+        "text": "5/3"
+      },
+      {
+        "id": "d",
+        "text": "3/4"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "Sine is opposite divided by hypotenuse.",
+      "Reduce 24/40.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-sine",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-cofunction_08",
+    "topic": "geometry-trig",
+    "subtopic": "right-triangles",
+    "difficulty": "medium",
+    "prompt": "In a right triangle with hypotenuse 40 and opposite leg 24, acute θ has sin θ = 3/5. What is cos(90° − θ)?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "4/5"
+      },
+      {
+        "id": "b",
+        "text": "5/3"
+      },
+      {
+        "id": "c",
+        "text": "2/5"
+      },
+      {
+        "id": "d",
+        "text": "3/5"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "The two acute angles of a right triangle are complementary.",
+      "The cosine of the complement equals the sine of the original angle.",
+      "The answer is 3/5."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-cofunction",
+    "alignment": {
+      "skillId": "right-triangles",
+      "officialSkill": "Right triangles and trigonometry",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-area-scale_08",
+    "topic": "geometry-trig",
+    "subtopic": "lines-triangles",
+    "difficulty": "medium",
+    "prompt": "Two similar triangles have areas 7 and 567. What is the ratio of a side of the larger triangle to the corresponding side of the smaller?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "9"
+      },
+      {
+        "id": "b",
+        "text": "10"
+      },
+      {
+        "id": "c",
+        "text": "8"
+      },
+      {
+        "id": "d",
+        "text": "18"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The area ratio is 81.",
+      "The positive linear scale factor is the square root of the area ratio.",
+      "The answer is 9."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-area-scale",
+    "alignment": {
+      "skillId": "lines-triangles",
+      "officialSkill": "Lines, angles, and triangles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-radians_08",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "An angle measures 9π/6 radians. What is its measure in degrees?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "269"
+      },
+      {
+        "id": "b",
+        "text": "540"
+      },
+      {
+        "id": "c",
+        "text": "271"
+      },
+      {
+        "id": "d",
+        "text": "270"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Multiply radians by 180°/π.",
+      "(9/6) × 180 gives the angle in degrees.",
+      "The answer is 270."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-arc-radians_08",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A circle has radius 20. An arc subtends π/3 radians at the centre. Its length is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "17/3"
+      },
+      {
+        "id": "b",
+        "text": "40/3"
+      },
+      {
+        "id": "c",
+        "text": "23/3"
+      },
+      {
+        "id": "d",
+        "text": "20/3"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "For an angle in radians, arc length is radius × angle.",
+      "The coefficient of π is 20 × 1/3.",
+      "The answer is 20/3."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-arc-radians",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-sector-area_08",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "medium",
+    "prompt": "A sector in a circle of radius 48 has central angle 30°. Its area is kπ. What is k?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "192"
+      },
+      {
+        "id": "b",
+        "text": "193"
+      },
+      {
+        "id": "c",
+        "text": "191"
+      },
+      {
+        "id": "d",
+        "text": "384"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The full circle has area 2304π.",
+      "Multiply by 30/360 = 1/12.",
+      "The answer is 192."
+    ],
+    "expectedTimeSeconds": 95,
+    "familyId": "g-sector-area",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-centre_08",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "easy",
+    "prompt": "What is the y-coordinate of the centre of (x − 10)² + (y + 13)² = 196?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "-10"
+      },
+      {
+        "id": "b",
+        "text": "13"
+      },
+      {
+        "id": "c",
+        "text": "10"
+      },
+      {
+        "id": "d",
+        "text": "-13"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Compare with (x − h)² + (y − k)² = r².",
+      "The second term is y − (−13), so the centre has negative y-coordinate.",
+      "The answer is -13."
+    ],
+    "expectedTimeSeconds": 65,
+    "familyId": "g-circle-centre",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-circle-completion_08",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "The equation x² + y² − 16x + 32y − 256 = 0 represents a circle. What is its radius?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "25"
+      },
+      {
+        "id": "b",
+        "text": "23"
+      },
+      {
+        "id": "c",
+        "text": "48"
+      },
+      {
+        "id": "d",
+        "text": "24"
+      }
+    ],
+    "correctOptionId": "d",
+    "explanationSteps": [
+      "Complete both squares: (x − 8)² + (y + 16)² = 576.",
+      "The radius is the positive square root of the right side.",
+      "The answer is 24."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-circle-completion",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-tangent-length_08",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "Point P is 104 units from the centre of a circle of radius 40. A segment from P is tangent to the circle. What is its length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "96"
+      },
+      {
+        "id": "b",
+        "text": "95"
+      },
+      {
+        "id": "c",
+        "text": "97"
+      },
+      {
+        "id": "d",
+        "text": "192"
+      }
+    ],
+    "correctOptionId": "a",
+    "explanationSteps": [
+      "The radius to a point of tangency is perpendicular to the tangent segment.",
+      "Use the right triangle: tangent² = (104)² − (40)².",
+      "The answer is 96."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-tangent-length",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  },
+  {
+    "id": "cbv1_g-chord_08",
+    "topic": "geometry-trig",
+    "subtopic": "circles",
+    "difficulty": "hard",
+    "prompt": "A chord in a circle of radius 40 is 24 units from the centre, measured perpendicularly. What is the chord length?",
+    "responseType": "multiple-choice",
+    "options": [
+      {
+        "id": "a",
+        "text": "65"
+      },
+      {
+        "id": "b",
+        "text": "128"
+      },
+      {
+        "id": "c",
+        "text": "64"
+      },
+      {
+        "id": "d",
+        "text": "63"
+      }
+    ],
+    "correctOptionId": "c",
+    "explanationSteps": [
+      "A perpendicular from the centre bisects the chord.",
+      "Half-chord = √((40)² − (24)²) = 32; double it.",
+      "The answer is 64."
+    ],
+    "expectedTimeSeconds": 125,
+    "familyId": "g-chord",
+    "alignment": {
+      "skillId": "circles",
+      "officialSkill": "Circles",
+      "sourceId": "cb-geometry",
+      "frameworkSourceId": "cb-framework",
+      "frameworkSection": "Appendix B, Table A38"
+    },
+    "validationStatus": "automated-mathematical-check"
+  }
+]

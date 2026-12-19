@@ -7,6 +7,10 @@ import { Progress } from '@/pages/Progress'
 import { Insights } from '@/pages/Insights'
 import { Research } from '@/pages/Research'
 import { Tests } from '@/pages/Tests'
+import { StudyPlan } from '@/pages/StudyPlan'
+import { Review } from '@/pages/Review'
+import { Lessons } from '@/pages/Lessons'
+import { QuestionBank } from '@/pages/QuestionBank'
 
 export default function App() {
   return (
@@ -16,6 +20,10 @@ export default function App() {
         <Route path="diagnostic" element={<Diagnostic />} />
         <Route path="tests" element={<Tests />} />
         <Route path="practice" element={<Practice />} />
+        <Route path="study" element={<StudyPlan />} />
+        <Route path="review" element={<Review />} />
+        <Route path="lessons" element={<Lessons />} />
+        <Route path="question-bank" element={<QuestionBank />} />
         <Route path="progress" element={<Progress />} />
         <Route path="insights" element={<Insights />} />
         <Route path="research" element={<Research />} />

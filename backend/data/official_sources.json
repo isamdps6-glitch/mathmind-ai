@@ -1,0 +1,17 @@
+{
+  "reviewedOn": "2026-12-19",
+  "frameworkVersion": "Assessment Framework for the Digital SAT Suite, version 4 (September 2026)",
+  "provenanceNotice": "Questions are original MathMind practice items mapped to official curriculum references. The references are alignment sources, not the origin of copied questions. College Board has not endorsed or independently validated this bank.",
+  "sources": [
+    {"id":"cb-framework","publisher":"College Board","title":"Assessment Framework for the Digital SAT Suite","url":"https://satsuite.collegeboard.org/media/pdf/assessment-framework-for-digital-sat-suite.pdf","role":"Detailed content and skill specifications; Appendix B, Tables A35–A38"},
+    {"id":"cb-specifications","publisher":"College Board","title":"SAT Math Specifications","url":"https://satsuite.collegeboard.org/k12-educators/about/alignment/math","role":"Domains, approximate content weights and timing"},
+    {"id":"cb-algebra","publisher":"College Board","title":"SAT Algebra","url":"https://satsuite.collegeboard.org/sat/whats-on-the-test/math/types/algebra","role":"Algebra skill alignment"},
+    {"id":"cb-advanced","publisher":"College Board","title":"SAT Advanced Math","url":"https://satsuite.collegeboard.org/sat/whats-on-the-test/math/types/advanced","role":"Advanced Math skill alignment"},
+    {"id":"cb-data","publisher":"College Board","title":"SAT Problem-Solving and Data Analysis","url":"https://satsuite.collegeboard.org/sat/whats-on-the-test/math/types/problem-solving","role":"Data, probability and study-design skill alignment"},
+    {"id":"cb-geometry","publisher":"College Board","title":"SAT Geometry and Trigonometry","url":"https://satsuite.collegeboard.org/sat/whats-on-the-test/math/types/geometry-trigonometry","role":"Geometry and trigonometry skill alignment"},
+    {"id":"cb-responses","publisher":"College Board","title":"Student-Produced Responses","url":"https://satsuite.collegeboard.org/sat/whats-on-the-test/math/student-produced","role":"Multiple-choice and numeric-entry format alignment"},
+    {"id":"cb-khan","publisher":"College Board","title":"How to Use Khan Academy","url":"https://satsuite.collegeboard.org/practice/khan-academy","role":"Official partner practice resource; not a source of copied items"},
+    {"id":"cb-question-bank","publisher":"College Board","title":"Student Question Bank","url":"https://satsuite.collegeboard.org/practice/student-question-bank","role":"External official questions for independent practice and comparison"},
+    {"id":"cb-bluebook","publisher":"College Board","title":"Full-Length Digital Practice Tests","url":"https://satsuite.collegeboard.org/practice/practice-tests/bluebook","role":"External official adaptive practice tests"}
+  ]
+}

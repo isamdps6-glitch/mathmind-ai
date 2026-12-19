@@ -2,15 +2,15 @@
 
 ## Questions and assessment design
 
-The bank holds 265 active original/recovered SAT-style questions, plus 16 retired
-legacy rows retained for attempt integrity. Forty new authored structures have
-five parameter variants each. All 200 generated answer keys have independent
-closed-form tests. The recovered 65 questions were reviewed, assigned new IDs,
-corrected where needed, and tagged by skill. These are mathematically checked
-practice items, not psychometrically calibrated or official College Board items.
+The bank holds 1,000 active items: 960 original, source-mapped practice items
+and 40 unchanged research items. There are 120 new authored families with eight
+variants each across all 19 official Math skills. All 960 answer models have
+separate exact/symbolic or explicit rule checks. The previous 241 practice/legacy
+items remain archived, retaining historical attempts and immutable question text.
+See CONTENT.md for provenance, coverage, validation and limitations.
 
 Forty held-out items form two versioned research assessments (20 each, five per
-domain). Ordinary practice and tests use the remaining 225 questions. The generated
+domain). Ordinary practice and tests use the 960 aligned questions. The generated
 frontend demonstration bank contains only that public practice pool. Run
 `python backend/scripts/build_question_bank.py` to regenerate both banks;
 the research forms are frozen and are not regenerated if their file exists.

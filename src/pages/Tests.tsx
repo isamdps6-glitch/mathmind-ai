@@ -1,3 +1,7 @@
+import { NumericAnswer } from '@/components/questions/NumericAnswer'
+import { QuestionStimulus } from '@/components/questions/QuestionStimulus'
+import { QuestionSource } from '@/components/questions/QuestionSource'
+import { validNumeric } from '@/lib/numeric'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Flag, Loader2, Play, RotateCcw } from 'lucide-react'
@@ -27,7 +31,9 @@ export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
   const requested = params.get('mode')
   const requestedSession = params.get('session')
   const researchMode = requested === 'research-pre' || requested === 'research-post' ? requested : null
-  const [settings, setSettings] = useState<TestConfig>({ mode: researchMode ?? (diagnostic ? 'diagnostic' : 'sat'), count: 12, timed: false, durationSeconds: 1140 })
+  const initialMode = researchMode ?? MODES.find((m) => m.id === requested)?.id ?? (diagnostic ? 'diagnostic' : 'sat')
+  const initialCount = Math.max(5, Math.min(40, Number(params.get('count')) || 12))
+  const [settings, setSettings] = useState<TestConfig>({ mode: initialMode, count: initialCount, timed: false, durationSeconds: 1140 })
   const [session, setSession] = useState<TestSession | null>(null)
   const [answers, setAnswers] = useState<TestSession['answers']>({})
   const [current, setCurrent] = useState(0)
@@ -96,11 +102,16 @@ export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
     return () => window.clearInterval(timer)
   }, [session, answers])
 
+  function cleanAnswers(values: TestSession['answers']) {
+    return Object.fromEntries(Object.entries(values).map(([id, value]) => [id,
+      session?.questions.find((q) => q.id === id)?.responseType === 'student-produced' && value && !validNumeric(value) ? null : value || null]))
+  }
+
   function persist(nextAnswers: TestSession['answers']) {
     if (!session || lock.current) return
     const snapshot = { ...times.current }
     setSaved('Saving…')
-    queue.current = queue.current.catch(() => undefined).then(() => saveTest(session, nextAnswers, snapshot)).then((next) => {
+    queue.current = queue.current.catch(() => undefined).then(() => saveTest(session, cleanAnswers(nextAnswers), snapshot)).then((next) => {
       if (next.moduleIndex !== session.moduleIndex || next.status !== 'active') adopt(next)
       setSaved('All answers saved')
     }).catch((e: Error) => { setSaved('Save failed — retry submission when connected'); setError(e.message) })
@@ -113,10 +124,12 @@ export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
 
   async function finish(expired = false) {
     if (!session || lock.current) return
+    const invalid = session.questions.findIndex((q) => q.responseType === 'student-produced' && answers[q.id] && !validNumeric(answers[q.id] || ''))
+    if (invalid >= 0 && !expired) { setCurrent(invalid); setError('Correct the invalid numeric entry, or clear it before submitting.'); return }
     lock.current = true; setBusy(true); setError(null)
     try {
       await queue.current
-      adopt(await saveTest(session, answers, { ...times.current }, true))
+      adopt(await saveTest(session, cleanAnswers(answers), { ...times.current }, true))
       setSaved(expired ? 'Module time ended; saved answers were submitted' : 'Module submitted')
     } catch (e) { setError((e as Error).message) } finally { lock.current = false; setBusy(false) }
   }
@@ -171,9 +184,11 @@ export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
     <Card className="p-5 sm:p-8"><div className="mb-6 flex flex-wrap items-center justify-between gap-3"><div className="flex gap-2"><TopicBadge topic={q.topic} /><DifficultyBadge difficulty={q.difficulty} /></div>
       <button className="flex min-h-10 items-center gap-2 text-xs" aria-pressed={!!flags[q.id]} onClick={() => { const next = { ...flags, [q.id]: !flags[q.id] }; setFlags(next); localStorage.setItem(`mathmind.flags.${session.id}.${session.moduleIndex}`, JSON.stringify(next)) }}><Flag className={cx('h-4 w-4', flags[q.id] && 'fill-amber-400 text-amber-600')} /> {flags[q.id] ? 'Flagged for review' : 'Mark for review'}</button></div>
       <p className="text-lg font-medium leading-loose"><MathText>{q.prompt}</MathText></p>
-      <fieldset className="mt-6 space-y-3"><legend className="sr-only">Choose an answer</legend>{q.options.map((o) => <label key={o.id} className={cx('flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition', answers[q.id] === o.id ? 'border-accent-500 bg-accent-50 ring-1 ring-accent-200' : 'border-line hover:bg-ink-50')}>
+      <QuestionStimulus stimulus={q.stimulus} />
+      {q.responseType === 'student-produced' ? <NumericAnswer value={answers[q.id] ?? ''} disabled={busy} onChange={(value) => { const next = { ...answers, [q.id]: value }; setAnswers(next); setError(null); persist(next) }} /> : <fieldset className="mt-6 space-y-3"><legend className="sr-only">Choose an answer</legend>{q.options.map((o) => <label key={o.id} className={cx('flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition', answers[q.id] === o.id ? 'border-accent-500 bg-accent-50 ring-1 ring-accent-200' : 'border-line hover:bg-ink-50')}>
         <input type="radio" name={q.id} value={o.id} checked={answers[q.id] === o.id} disabled={busy} onChange={() => { const next = { ...answers, [q.id]: o.id }; setAnswers(next); setError(null); persist(next) }} className="h-4 w-4 accent-violet-600" />
-        <span className="text-xs font-semibold uppercase text-charcoal-muted">{o.id}</span><MathText>{o.text}</MathText></label>)}</fieldset>
+        <span className="text-xs font-semibold uppercase text-charcoal-muted">{o.id}</span><MathText>{o.text}</MathText></label>)}</fieldset>}
+      <QuestionSource question={q} />
       {answers[q.id] && <button className="mt-4 min-h-10 text-xs text-charcoal-muted underline" onClick={() => { const next = { ...answers, [q.id]: null }; setAnswers(next); persist(next) }}>Clear answer</button>}
     </Card>
     <div className="flex flex-wrap justify-between gap-3"><Button variant="secondary" disabled={current === 0 || busy} onClick={() => setCurrent(current - 1)}><ArrowLeft className="h-4 w-4" /> Previous</Button>
@@ -195,7 +210,7 @@ function TestResults({ result, onReset }: { result: TestResult; onReset: () => v
     <Card><h3 className="mb-4 font-semibold">Skill breakdown</h3><div className="grid gap-3 sm:grid-cols-2">{Object.entries(result.subtopicPerformance).map(([skill, v]) => <div key={skill} className="flex justify-between gap-2 text-sm"><span className="capitalize">{skill.split('-').join(' ')}</span><span className="tnum">{v.correct}/{v.total}</span></div>)}</div></Card>
     <div className="flex flex-wrap items-center justify-between gap-3"><h3 className="text-lg font-semibold">Answer review</h3><label className="test-label"><span className="sr-only">Filter answers</span><select value={filter} onChange={(e) => setFilter(e.target.value)}><option value="all">All answers</option><option value="incorrect">Incorrect and unanswered</option><option value="correct">Correct only</option></select></label></div>
     {result.outcomes.filter((o) => filter === 'all' || (filter === 'correct' ? o.isCorrect : !o.isCorrect)).map((o) => <details key={o.question.id} className="rounded-xl border border-line bg-white p-5"><summary className="cursor-pointer text-sm font-medium leading-relaxed"><span className={cx('mr-3', o.isCorrect ? 'text-green-700' : 'text-red-700')}>{o.isCorrect ? 'Correct' : o.selectedOptionId ? 'Incorrect' : 'Unanswered'}</span><MathText>{o.question.prompt}</MathText></summary>
-      <div className="mt-5 space-y-3 text-sm">{o.question.options.map((option) => <p key={option.id} className={cx('rounded-lg p-3', option.id === o.question.correctOptionId ? 'bg-green-50 text-green-800' : option.id === o.selectedOptionId ? 'bg-red-50 text-red-800' : 'bg-ink-50')}><strong className="mr-3 uppercase">{option.id}</strong><MathText>{option.text}</MathText>{option.id === o.question.correctOptionId && <CheckCircle2 className="ml-2 inline h-4 w-4" />}</p>)}
-        <p className="pt-2 font-semibold">Step-by-step explanation</p><ol className="list-decimal space-y-2 pl-5">{o.question.explanationSteps.map((step, i) => <li key={i}><MathText>{step}</MathText></li>)}</ol><p className="text-xs text-charcoal-muted">{o.timeSpentSeconds}s on this question{o.errorCategory ? ` · Authored distractor signal: ${o.errorCategory}` : ''}</p></div></details>)}
+      <div className="mt-5 space-y-3 text-sm"><QuestionStimulus stimulus={o.question.stimulus} />{o.question.responseType === 'student-produced' && <p className="rounded-lg bg-ink-50 p-3">Your entry: {o.selectedOptionId ?? 'Unanswered'} · Correct answer: <strong>{o.question.correctOptionId}</strong></p>}{o.question.options.map((option) => <p key={option.id} className={cx('rounded-lg p-3', option.id === o.question.correctOptionId ? 'bg-green-50 text-green-800' : option.id === o.selectedOptionId ? 'bg-red-50 text-red-800' : 'bg-ink-50')}><strong className="mr-3 uppercase">{option.id}</strong><MathText>{option.text}</MathText>{option.id === o.question.correctOptionId && <CheckCircle2 className="ml-2 inline h-4 w-4" />}</p>)}
+        <p className="pt-2 font-semibold">Step-by-step explanation</p><ol className="list-decimal space-y-2 pl-5">{o.question.explanationSteps.map((step, i) => <li key={i}><MathText>{step}</MathText></li>)}</ol><QuestionSource question={o.question} /><p className="text-xs text-charcoal-muted">{o.timeSpentSeconds}s on this question{o.errorCategory ? ` · Authored distractor signal: ${o.errorCategory}` : ''}</p></div></details>)}
   </div>
 }

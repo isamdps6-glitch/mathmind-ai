@@ -1,7 +1,8 @@
 from datetime import datetime, timezone, date
 from app.db.database import connect, IS_POSTGRES
 from app.services.bkt import update_mastery, PARAMS
-from app.services.questions import row_to_question
+from app.services.questions import row_to_question, question_row
+from app.services.numeric import parse_numeric
 from uuid import uuid4
 import json
 
@@ -44,10 +45,13 @@ def record_attempt_in_transaction(db, payload: dict, update_bkt=True):
         # Different sessions for one learner must apply BKT observations in a
         # serial order, rather than both updating from the same old prior.
         db.execute('SELECT id FROM students WHERE id=? FOR UPDATE',(student_id,)).fetchone()
-    q=db.execute('SELECT * FROM questions WHERE id=?',(payload['questionId'],)).fetchone()
+    q=question_row(db,payload['questionId'])
     if not q: raise ValueError('Unknown question id')
     selected=payload.get('selectedOptionId')
-    if selected is not None and selected not in {o['id'] for o in json.loads(q['options_json'])}:
+    detail=json.loads(q['detail_json']) if q['detail_json'] else {}
+    numeric=detail.get('responseType')=='student-produced'
+    if numeric and selected is not None: parse_numeric(selected)
+    if not numeric and selected is not None and selected not in {o['id'] for o in json.loads(q['options_json'])}:
         raise ValueError('Selected option does not belong to this question')
     sid=payload.get('sessionId')
     if sid:
@@ -55,9 +59,10 @@ def record_attempt_in_transaction(db, payload: dict, update_bkt=True):
         if previous:
             return {'attempt':attempt_public(previous),'correctOptionId':q['correct_option_id'],
                     'explanationSteps':json.loads(q['explanation_json'])}
-    correct=selected==q['correct_option_id']
+    correct=selected is not None and (parse_numeric(selected)==parse_numeric(q['correct_option_id']) if numeric else selected==q['correct_option_id'])
     category=None if correct or selected is None else json.loads(q['distractor_labels_json']).get(selected)
     now=datetime.now(timezone.utc).isoformat()
+    first=not db.execute('SELECT id FROM attempts WHERE student_id=? AND question_id=? AND selected_option_id IS NOT NULL LIMIT 1',(student_id,q['id'])).fetchone()
     aid='att_'+uuid4().hex
     seconds=max(0,min(86400,int(payload.get('timeSpentSeconds',0))))
     db.execute('INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?,?)',
@@ -65,7 +70,7 @@ def record_attempt_in_transaction(db, payload: dict, update_bkt=True):
     if sid: db.execute('INSERT INTO session_attempts VALUES (?,?,?)',(sid,q['id'],aid))
     catalog=db.execute('SELECT subtopic FROM question_catalog WHERE question_id=?',(q['id'],)).fetchone()
     skill=catalog['subtopic'] if catalog else q['topic']
-    updated=None
+    updated=None; skill_prior=None; skill_posterior=None
     if update_bkt and selected is not None:
         # Skip unanswered items: absence of a response is not evidence of a misconception.
         db.execute('INSERT OR IGNORE INTO mastery VALUES (?,?,?,?,0)',(student_id,q['topic'],PARAMS.p_init,PARAMS.p_init))
@@ -75,8 +80,17 @@ def record_attempt_in_transaction(db, payload: dict, update_bkt=True):
                    (prior,updated,student_id,q['topic']))
         db.execute('INSERT OR IGNORE INTO skill_mastery VALUES (?,?,?,?,?,0)',(student_id,q['topic'],skill,PARAMS.p_init,PARAMS.p_init))
         sm=db.execute('SELECT * FROM skill_mastery WHERE student_id=? AND topic=? AND subtopic=?',(student_id,q['topic'],skill)).fetchone()
+        skill_prior=float(sm['probability']); skill_posterior=update_mastery(skill_prior,correct)
         db.execute('UPDATE skill_mastery SET previous_probability=?, probability=?, observations=observations+1 WHERE student_id=? AND topic=? AND subtopic=?',
-                   (sm['probability'],update_mastery(sm['probability'],correct),student_id,q['topic'],skill))
+                   (skill_prior,skill_posterior,student_id,q['topic'],skill))
+        from app.services.study import update_review
+        update_review(db,student_id,q['id'],aid,correct,now)
+    policy=db.execute('SELECT cohort FROM students WHERE id=?',(student_id,)).fetchone()['cohort']
+    delivery=db.execute('SELECT policy FROM question_deliveries WHERE student_id=? AND question_id=?',(student_id,q['id'])).fetchone()
+    policy=payload.get('selectionPolicy') or (delivery['policy'] if delivery else policy+':direct-practice')
+    prediction=skill_prior*(1-PARAMS.p_slip)+(1-skill_prior)*PARAMS.p_guess if skill_prior is not None else None
+    db.execute('INSERT INTO attempt_evidence VALUES (?,?,?,?,?,?,?)',
+               (aid,skill_prior,skill_posterior,prediction,policy,int(first and selected is not None),'student-produced' if numeric else 'multiple-choice'))
     attempt={'id':aid,'studentId':student_id,'questionId':q['id'],'topic':q['topic'],'difficulty':q['difficulty'],
              'selectedOptionId':selected,'isCorrect':correct,'timeSpentSeconds':seconds,'errorCategory':category,'createdAt':now}
     return {'attempt':attempt,'correctOptionId':q['correct_option_id'],'explanationSteps':json.loads(q['explanation_json']),
@@ -109,26 +123,45 @@ def skill_estimates(student_id):
              'delta':observed[(t,s)]['probability']-observed[(t,s)]['previous_probability'] if (t,s) in observed else 0}
             for t,s in sorted(skills)]
 
-def choose_skill_question(student_id, topic=None, exclude=None, subtopic=None):
+def choose_skill_question(student_id, topic=None, exclude=None, subtopic=None, filter=None):
     from app.services.questions import active_rows
     from random import SystemRandom
     estimates={(m['topic'],m['subtopic']):m for m in skill_estimates(student_id)}
+    from app.services.testing import canonical_skill
+    subtopic=canonical_skill(subtopic)
     with connect() as db:
         rows=active_rows(db)
         cohort=db.execute('SELECT cohort FROM students WHERE id=?',(student_id,)).fetchone()['cohort']
         seen={r['question_id']:r['last_seen'] for r in db.execute(
             'SELECT question_id, MAX(created_at) last_seen FROM attempts WHERE student_id=? GROUP BY question_id',(student_id,)).fetchall()}
+        count=db.execute('SELECT COUNT(*) n FROM attempts WHERE student_id=? AND selected_option_id IS NOT NULL',(student_id,)).fetchone()['n']
+        due={r['question_id'] for r in db.execute('SELECT question_id FROM review_items WHERE student_id=? AND due_at<=?',(student_id,datetime.now(timezone.utc).isoformat())).fetchall()}
     pool=[r for r in rows if (not topic or r['topic']==topic) and (not subtopic or r['subtopic']==subtopic) and r['id'] not in set(exclude or [])]
+    if filter:
+        from app.services.study import review_list
+        allowed={item['questionId'] for item in review_list(student_id,filter,limit=1500)['items']}
+        pool=[r for r in pool if r['id'] in allowed]
     if not pool: raise ValueError('No questions remain for these filters')
     SystemRandom().shuffle(pool)
+    policy=cohort+':'+(filter or 'bkt-target')
+    explore=cohort!='conventional' and not filter and count%4==3
+    review_due=cohort!='conventional' and not filter and count%5==4 and any(q['id'] in due for q in pool)
+    if review_due:
+        pool=[q for q in pool if q['id'] in due]; policy='adaptive:spaced-review'
+    elif explore: policy='adaptive:skill-exploration'
     def rank(q):
         m=estimates[(q['topic'],q['subtopic'])]
         desired=0 if m['mastery']<.45 else 1 if m['mastery']<.72 else 2
         if cohort=='conventional':
             rotation=topic or TOPICS[len(seen)%len(TOPICS)]
             return (q['id'] in seen,q['topic']!=rotation,q['difficulty']!='medium',seen.get(q['id'],''))
-        return (q['id'] in seen,m['mastery'],abs(['easy','medium','hard'].index(q['difficulty'])-desired),seen.get(q['id'],''))
-    return row_to_question(min(pool,key=rank))
+        target=m['observations'] if explore else m['mastery']
+        return (q['id'] in seen,target,abs(['easy','medium','hard'].index(q['difficulty'])-desired),seen.get(q['id'],''))
+    selected=min(pool,key=rank)
+    with connect() as db:
+        db.execute('INSERT INTO question_deliveries VALUES (?,?,?,?) ON CONFLICT(student_id,question_id) DO UPDATE SET policy=excluded.policy,selected_at=excluded.selected_at',
+                   (student_id,selected['id'],policy,datetime.now(timezone.utc).isoformat()))
+    return {**row_to_question(selected),'selectionReason':policy}
 
 def dashboard(student_id: str):
     ensure_student(student_id)
