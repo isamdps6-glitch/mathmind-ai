@@ -197,6 +197,15 @@ def test_simultaneous_submissions_do_not_duplicate_attempts(client):
     with ThreadPoolExecutor(max_workers=2) as pool: assert list(pool.map(submit,range(2)))==[200,200]
     assert client.get(f'/api/dashboard/{sid}').json()['questionsCompleted']==5
 
+def test_concurrent_observations_preserve_both_bkt_updates(client):
+    from concurrent.futures import ThreadPoolExecutor
+    sid=student(); client.get(f'/api/dashboard/{sid}')
+    def attempt(qid): return client.post('/api/attempts',json={'studentId':sid,'questionId':qid,'selectedOptionId':key(qid),'timeSpentSeconds':20}).status_code
+    with ThreadPoolExecutor(max_workers=2) as pool: assert list(pool.map(attempt,['sat_linear_1','sat_linear_2']))==[200,200]
+    skill=next(s for s in client.get(f'/api/skills/{sid}').json() if s['topic']=='algebra' and s['subtopic']=='linear-equations')
+    assert skill['observations']==2
+    assert skill['mastery']==pytest.approx(update_mastery(update_mastery(PARAMS.p_init,True),True))
+
 def test_topic_filter_and_validation(client):
     sid=student()
     s=client.post(f'/api/tests/{sid}',json={'mode':'topic','topic':'geometry-trig','count':10}).json()

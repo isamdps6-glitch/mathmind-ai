@@ -46,6 +46,7 @@ export function Research() {
 
   if (loading) return <LoadingState label="Loading research dashboard…" />
   if (error || !data) return <ErrorState message={error ?? 'No data'} onRetry={reload} />
+  if (!isMockMode) return <ResearchTools />
 
   // When no study has been run the backend returns zeroed aggregates and a
   // dataStatus message. Show an honest empty state rather than charts of zeros.
