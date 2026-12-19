@@ -3,7 +3,7 @@ import json
 import math
 from datetime import datetime,timezone,date,timedelta
 from uuid import uuid4
-from app.db.database import connect
+from app.db.database import connect,IS_POSTGRES
 from app.core.config import ROOT_DIR
 from app.services.learning import ensure_student,skill_estimates
 from app.services.questions import active_rows,question_row,row_to_question
@@ -21,8 +21,25 @@ def update_review(db,student,qid,aid,correct,created):
                'last_correct=excluded.last_correct,updated_at=excluded.updated_at',
                (student,qid,aid,due,stage,wrongs,int(correct),created))
 
+def restore_historical_reviews(student):
+    """Build missing review rows from immutable history; never replay BKT."""
+    with connect() as db:
+        # Serialize with new attempts so a delayed backfill cannot replace a
+        # freshly scheduled retry. Existing review rows are always authoritative.
+        if IS_POSTGRES: db.execute('SELECT id FROM students WHERE id=? FOR UPDATE',(student,)).fetchone()
+        else: db.execute('UPDATE students SET id=id WHERE id=?',(student,))
+        existing={r['question_id'] for r in db.execute('SELECT question_id FROM review_items WHERE student_id=?',(student,)).fetchall()}
+        rows=db.execute('SELECT a.* FROM attempts a LEFT JOIN question_catalog c ON c.question_id=a.question_id '
+            'WHERE a.student_id=? AND a.selected_option_id IS NOT NULL AND (c.research_only=0 OR c.question_id IS NULL) '
+            'ORDER BY a.created_at,a.id',(student,)).fetchall()
+        candidates={r['question_id'] for r in rows if not r['is_correct']} - existing
+        for row in rows:
+            if row['question_id'] in candidates:
+                update_review(db,student,row['question_id'],row['id'],bool(row['is_correct']),row['created_at'])
+
 def review_list(student,filter='due',limit=50,offset=0):
     ensure_student(student)
+    restore_historical_reviews(student)
     with connect() as db:
         reserved={r['question_id'] for r in db.execute('SELECT question_id FROM question_catalog WHERE research_only=1').fetchall()}
         reviews={r['question_id']:r for r in db.execute('SELECT * FROM review_items WHERE student_id=?',(student,)).fetchall()}
@@ -45,7 +62,7 @@ def review_list(student,filter='due',limit=50,offset=0):
                       'difficulty':q['difficulty'],'responseType':info.get('responseType','multiple-choice'),
                       'bookmarked':bookmarked,'dueAt':item['due_at'] if item else None,
                       'wrongCount':item['wrong_count'] if item else 0,'stage':item['stage'] if item else None,
-                      'lastCorrect':bool(item['last_correct']) if item else None,'seen':q['id'] in seen})
+                      'lastCorrect':bool(item['last_correct']) if item else None,'seen':q['id'] in seen,'archived':q['id'] not in ids})
     items.sort(key=lambda q:(q['dueAt'] or '9999',q['questionId']))
     return {'items':items[offset:offset+limit],'total':len(items),'filter':filter,'offset':offset}
 

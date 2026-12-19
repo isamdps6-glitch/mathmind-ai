@@ -47,6 +47,10 @@ Bookmarks, unseen/incorrect/due filters, feedback and 19 short lessons support
 next actions. Accuracy and pacing distinguish first attempts from retries,
 with coverage and daily first-attempt history.
 
+Missing review schedules are reconstructed from a student's previous answered
+practice attempts, excluding held-out research forms. This adds review rows
+without rewriting attempts, questions, existing schedules or mastery values.
+
 The original BKT equations and historical rows are preserved. Active skills show
 evidence counts and cold-start priors. Adaptive selection targets weak skills,
 explores under-observed skills every fourth response, and prioritises due reviews

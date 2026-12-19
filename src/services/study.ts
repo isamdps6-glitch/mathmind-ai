@@ -12,7 +12,7 @@ export interface StudyAnalytics {
   scoreNotice: string
 }
 export interface StudyPlanData { settings: StudySettings; days: { date: string; plannedMinutes: number; tasks: { kind: string; title: string; minutes: number; href: string }[] }[]; dueReviews: number; coldStart: boolean; analytics: StudyAnalytics; notice: string }
-export interface ReviewItem { questionId: string; prompt: string; topic: string; subtopic: string; difficulty: string; responseType: string; bookmarked: boolean; dueAt: string | null; wrongCount: number; stage: number | null; lastCorrect: boolean | null; seen: boolean }
+export interface ReviewItem { questionId: string; prompt: string; topic: string; subtopic: string; difficulty: string; responseType: string; bookmarked: boolean; dueAt: string | null; wrongCount: number; stage: number | null; lastCorrect: boolean | null; seen: boolean; archived: boolean }
 export interface ReviewData { items: ReviewItem[]; total: number; filter: string; offset: number }
 export const getStudyPlan = () => request<StudyPlanData>(`/api/study/${studentPath()}`)
 export const saveStudySettings = (settings: StudySettings) => request<StudyPlanData>(`/api/study/${studentPath()}/settings`, { method: 'PUT', body: JSON.stringify(settings) })
