@@ -12,4 +12,4 @@ from pathlib import Path
 _TEST_DIR = tempfile.TemporaryDirectory(prefix='mathmind-tests-')
 _TEST_DB = Path(_TEST_DIR.name) / 'test.db'
 
-os.environ["MATHMIND_DATABASE_URL"] = f"sqlite:///{_TEST_DB.as_posix()}"
+os.environ["MATHMIND_DATABASE_URL"] = os.getenv('MATHMIND_TEST_DATABASE_URL') or f"sqlite:///{_TEST_DB.as_posix()}"

@@ -70,6 +70,10 @@ def test_bank_integrity_and_reserved_forms(client):
     for topic in ['algebra','advanced-math','data-analysis','geometry-trig']:
         assert sum(q['topic']==topic for q in qs)>=40
     assert not any(q['id']=='adv_004' for q in qs)
+    from app.core.config import ROOT_DIR
+    demo=json.loads((ROOT_DIR.parent/'src/services/demoQuestions.json').read_text(encoding='utf-8'))
+    assert {q['id'] for q in demo}=={q['id'] for q in qs}
+    assert not reserved.intersection(q['id'] for q in demo)
 
 @pytest.mark.parametrize('correct_first,route',[(True,'harder'),(False,'support')])
 def test_sat_routing_results_and_retry(client,correct_first,route):
@@ -164,3 +168,45 @@ def test_fixed_research_and_pseudonymous_exports(client,monkeypatch):
     assert client.get('/api/research-admin/export').status_code==403
     analytics=client.get('/api/research-admin/analytics',headers={'X-Research-Token':'admin-test'}).json()
     assert analytics['participants']>=1
+
+def test_reserved_items_cannot_be_submitted_as_practice(client):
+    sid=student(); qid=FORMS['pre']['questionIds'][0]
+    assert client.post('/api/attempts',json={'studentId':sid,'questionId':qid,'selectedOptionId':key(qid),'timeSpentSeconds':20}).status_code==422
+
+def test_practice_tracking_idempotency_and_close(client):
+    sid=student(); s=client.post(f'/api/practice-sessions/{sid}').json()
+    q=client.get(f'/api/next-question/{sid}').json()
+    payload={'studentId':sid,'sessionId':s['id'],'questionId':q['id'],'selectedOptionId':key(q['id']),'timeSpentSeconds':25}
+    first=client.post('/api/attempts',json=payload).json()
+    retry=client.post('/api/attempts',json=payload).json()
+    assert retry['attempt']['id']==first['attempt']['id']
+    assert client.get(f'/api/sessions/{sid}').json()[0]['questionsAnswered']==1
+    done=client.post(f'/api/practice-sessions/{sid}/{s["id"]}/end').json()
+    assert done['correctCount']==1 and done['totalQuestions']==1
+    assert client.post('/api/attempts',json=payload).status_code==409
+    assert client.get(f'/api/tests/{sid}/{s["id"]}').status_code==422
+
+def test_simultaneous_submissions_do_not_duplicate_attempts(client):
+    from concurrent.futures import ThreadPoolExecutor
+    sid=student(); s=client.post(f'/api/tests/{sid}',json={'mode':'mixed','count':5}).json()
+    def submit(_): return client.post(f'/api/tests/{sid}/{s["id"]}/submit',json={'moduleIndex':0}).status_code
+    with ThreadPoolExecutor(max_workers=2) as pool: assert list(pool.map(submit,range(2)))==[200,200]
+    assert client.get(f'/api/dashboard/{sid}').json()['questionsCompleted']==5
+
+def test_topic_filter_and_validation(client):
+    sid=student()
+    s=client.post(f'/api/tests/{sid}',json={'mode':'topic','topic':'geometry-trig','count':10}).json()
+    assert len(s['questions'])==10 and {q['topic'] for q in s['questions']}=={'geometry-trig'}
+    assert s['deadline'] is None
+    assert client.post(f'/api/tests/{sid}',json={'mode':'topic'}).status_code==422
+    assert client.post(f'/api/tests/{sid}',json={'mode':'sat','topic':'algebra'}).status_code==422
+
+def test_conventional_practice_uses_fixed_rotation(client):
+    sid=student(); client.get(f'/api/dashboard/{sid}')
+    with connect() as db: db.execute('UPDATE students SET cohort=? WHERE id=?',('conventional',sid))
+    seen=[]
+    for topic in ['algebra','advanced-math','data-analysis','geometry-trig']:
+        q=client.get(f'/api/next-question/{sid}?exclude={",".join(seen)}').json()
+        assert q['topic']==topic and q['difficulty']=='medium'
+        seen.append(q['id'])
+        client.post('/api/attempts',json={'studentId':sid,'questionId':q['id'],'selectedOptionId':key(q['id']),'timeSpentSeconds':20})
