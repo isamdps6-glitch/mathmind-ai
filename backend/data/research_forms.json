@@ -1,0 +1,56 @@
+{
+  "pre": {
+    "version": "sat-research-v1",
+    "questionIds": [
+      "sat_linear_5",
+      "sat_distribution_5",
+      "sat_system_5",
+      "sat_inequality_5",
+      "sat_slope_5",
+      "sat_roots_5",
+      "sat_vertex_5",
+      "sat_discriminant_5",
+      "sat_exponent_5",
+      "sat_growth_5",
+      "sat_weighted_5",
+      "sat_missing_5",
+      "sat_percent_5",
+      "sat_reverse_5",
+      "sat_conditional_5",
+      "sat_pythagoras_5",
+      "sat_trianglearea_5",
+      "sat_sector_5",
+      "sat_similararea_5",
+      "sat_cylinder_5"
+    ],
+    "durationSeconds": 1800,
+    "description": "Fixed 20-item form; five items per domain. Uncalibrated parallel forms."
+  },
+  "post": {
+    "version": "sat-research-v1",
+    "questionIds": [
+      "sat_linear_4",
+      "sat_distribution_4",
+      "sat_system_4",
+      "sat_inequality_4",
+      "sat_slope_4",
+      "sat_roots_4",
+      "sat_vertex_4",
+      "sat_discriminant_4",
+      "sat_exponent_4",
+      "sat_growth_4",
+      "sat_weighted_4",
+      "sat_missing_4",
+      "sat_percent_4",
+      "sat_reverse_4",
+      "sat_conditional_4",
+      "sat_pythagoras_4",
+      "sat_trianglearea_4",
+      "sat_sector_4",
+      "sat_similararea_4",
+      "sat_cylinder_4"
+    ],
+    "durationSeconds": 1800,
+    "description": "Fixed 20-item form; five items per domain. Uncalibrated parallel forms."
+  }
+}

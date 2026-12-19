@@ -9,8 +9,7 @@ import os
 import tempfile
 from pathlib import Path
 
-_TEST_DB = Path(tempfile.gettempdir()) / "mathmind_test.db"
-if _TEST_DB.exists():
-    _TEST_DB.unlink()
+_TEST_DIR = tempfile.TemporaryDirectory(prefix='mathmind-tests-')
+_TEST_DB = Path(_TEST_DIR.name) / 'test.db'
 
 os.environ["MATHMIND_DATABASE_URL"] = f"sqlite:///{_TEST_DB.as_posix()}"

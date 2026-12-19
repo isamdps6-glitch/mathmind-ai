@@ -96,3 +96,11 @@
   color: #6b7280 !important;
   font-size: 12px !important;
 }
+
+.math-text { font-variant-numeric: lining-nums tabular-nums; overflow-wrap: anywhere; white-space: pre-wrap; }
+.math-text sup { font-size: .72em; line-height: 0; }
+.test-label { display: flex; flex-direction: column; gap: .5rem; font-size: .8rem; font-weight: 500; }
+.test-label select, .test-label input { min-height: 44px; border: 1px solid #dedee7; border-radius: .65rem; padding: .65rem .8rem; background: white; color: #252535; }
+button, input, select { touch-action: manipulation; }
+@media (max-width: 380px) { main { padding-left: .75rem !important; padding-right: .75rem !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

@@ -2,6 +2,8 @@ from datetime import datetime, timezone, date
 from app.db.database import connect
 from app.services.bkt import update_mastery, PARAMS
 from app.services.questions import row_to_question
+from uuid import uuid4
+import json
 
 TOPICS = ["algebra", "advanced-math", "data-analysis", "geometry-trig"]
 ERRORS = ["conceptual", "calculation", "misinterpretation", "time-pressure"]
@@ -27,50 +29,60 @@ def mastery_rows(student_id: str):
         accuracy=float(a["acc"]) if a else 0.0
         # UI evidence-count proxy; this is not posterior uncertainty from BKT.
         result.append({"topic":r["topic"],"mastery":r["probability"],"delta":r["probability"]-r["previous_probability"],
-                       "accuracy":accuracy,"questionsAttempted":n,"confidence":min(0.95, n/(n+5)) if n else 0.0})
+                       "accuracy":accuracy,"questionsAttempted":n,"confidence":min(0.95, r['observations']/(r['observations']+5))})
     return result
 
 def record_attempt(payload: dict):
-    student_id=payload["studentId"]
-    ensure_student(student_id)
-    now=datetime.now(timezone.utc).isoformat()
+    ensure_student(payload['studentId'])
     with connect() as db:
-        q=db.execute("SELECT * FROM questions WHERE id=?",(payload["questionId"],)).fetchone()
-        if not q:
-            raise ValueError("Unknown question id")
-        option_ids={x["id"] for x in __import__('json').loads(q["options_json"])}
-        selected=payload.get("selectedOptionId")
-        if selected is not None and selected not in option_ids:
-            raise ValueError("Selected option does not belong to this question")
-        correct=selected == q["correct_option_id"]
-        labels=__import__('json').loads(q["distractor_labels_json"])
-        # Transparent metadata baseline: only classify when the selected distractor
-        # has an authored misconception label. No response-time guessing.
-        category=None if correct or selected is None else labels.get(selected)
-        attempt_id=f"att_{int(datetime.now(timezone.utc).timestamp()*1000000)}"
-        db.execute("INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?,?)",(
-            attempt_id,student_id,q["id"],q["topic"],q["difficulty"],selected,int(correct),
-            max(0,int(payload.get("timeSpentSeconds",0))),category,now))
-        m=db.execute("SELECT * FROM mastery WHERE student_id=? AND topic=?",(student_id,q["topic"])).fetchone()
-        if m is None:
-            # Defensive fallback: a question's topic may not yet have a mastery
-            # row (e.g. a topic outside the seeded set). Initialise it at p_init
-            # rather than failing on a missing row.
-            db.execute("INSERT OR IGNORE INTO mastery(student_id,topic,probability,previous_probability,observations) VALUES (?,?,?,?,0)",
-                       (student_id,q["topic"],PARAMS.p_init,PARAMS.p_init))
-            m=db.execute("SELECT * FROM mastery WHERE student_id=? AND topic=?",(student_id,q["topic"])).fetchone()
-        prior=float(m["probability"])
-        updated=update_mastery(prior,correct)
-        db.execute("UPDATE mastery SET previous_probability=?, probability=?, observations=observations+1 WHERE student_id=? AND topic=?",
-                   (prior,updated,student_id,q["topic"]))
-        student=db.execute("SELECT * FROM students WHERE id=?",(student_id,)).fetchone()
-    question=row_to_question(q)
-    attempt={"id":attempt_id,"studentId":student_id,"questionId":q["id"],"topic":q["topic"],
-             "difficulty":q["difficulty"],"selectedOptionId":selected,"isCorrect":bool(correct),
-             "timeSpentSeconds":max(0,int(payload.get("timeSpentSeconds",0))),"errorCategory":category,"createdAt":now}
-    mastery=next(x for x in mastery_rows(student_id) if x["topic"]==q["topic"])
-    return {"attempt":attempt,"correctOptionId":q["correct_option_id"],"explanationSteps":question["explanationSteps"],"updatedMastery":mastery,
-            "classificationMethod":"authored_distractor_metadata" if category else "unclassified"}
+        return record_attempt_in_transaction(db, payload)
+
+def record_attempt_in_transaction(db, payload: dict, update_bkt=True):
+    """Called in the owning session transaction, so retries cannot double-count."""
+    student_id=payload['studentId']
+    q=db.execute('SELECT * FROM questions WHERE id=?',(payload['questionId'],)).fetchone()
+    if not q: raise ValueError('Unknown question id')
+    selected=payload.get('selectedOptionId')
+    if selected is not None and selected not in {o['id'] for o in json.loads(q['options_json'])}:
+        raise ValueError('Selected option does not belong to this question')
+    sid=payload.get('sessionId')
+    if sid:
+        previous=db.execute('SELECT a.* FROM session_attempts s JOIN attempts a ON a.id=s.attempt_id WHERE s.session_id=? AND s.question_id=?',(sid,q['id'])).fetchone()
+        if previous:
+            return {'attempt':attempt_public(previous),'correctOptionId':q['correct_option_id'],
+                    'explanationSteps':json.loads(q['explanation_json'])}
+    correct=selected==q['correct_option_id']
+    category=None if correct or selected is None else json.loads(q['distractor_labels_json']).get(selected)
+    now=datetime.now(timezone.utc).isoformat()
+    aid='att_'+uuid4().hex
+    seconds=max(0,min(86400,int(payload.get('timeSpentSeconds',0))))
+    db.execute('INSERT INTO attempts VALUES (?,?,?,?,?,?,?,?,?,?)',
+               (aid,student_id,q['id'],q['topic'],q['difficulty'],selected,int(correct),seconds,category,now))
+    if sid: db.execute('INSERT INTO session_attempts VALUES (?,?,?)',(sid,q['id'],aid))
+    catalog=db.execute('SELECT subtopic FROM question_catalog WHERE question_id=?',(q['id'],)).fetchone()
+    skill=catalog['subtopic'] if catalog else q['topic']
+    updated=None
+    if update_bkt and selected is not None:
+        # Skip unanswered items: absence of a response is not evidence of a misconception.
+        db.execute('INSERT OR IGNORE INTO mastery VALUES (?,?,?,?,0)',(student_id,q['topic'],PARAMS.p_init,PARAMS.p_init))
+        m=db.execute('SELECT * FROM mastery WHERE student_id=? AND topic=?',(student_id,q['topic'])).fetchone()
+        prior=float(m['probability']); updated=update_mastery(prior,correct)
+        db.execute('UPDATE mastery SET previous_probability=?, probability=?, observations=observations+1 WHERE student_id=? AND topic=?',
+                   (prior,updated,student_id,q['topic']))
+        db.execute('INSERT OR IGNORE INTO skill_mastery VALUES (?,?,?,?,?,0)',(student_id,q['topic'],skill,PARAMS.p_init,PARAMS.p_init))
+        sm=db.execute('SELECT * FROM skill_mastery WHERE student_id=? AND topic=? AND subtopic=?',(student_id,q['topic'],skill)).fetchone()
+        db.execute('UPDATE skill_mastery SET previous_probability=?, probability=?, observations=observations+1 WHERE student_id=? AND topic=? AND subtopic=?',
+                   (sm['probability'],update_mastery(sm['probability'],correct),student_id,q['topic'],skill))
+    attempt={'id':aid,'studentId':student_id,'questionId':q['id'],'topic':q['topic'],'difficulty':q['difficulty'],
+             'selectedOptionId':selected,'isCorrect':correct,'timeSpentSeconds':seconds,'errorCategory':category,'createdAt':now}
+    return {'attempt':attempt,'correctOptionId':q['correct_option_id'],'explanationSteps':json.loads(q['explanation_json']),
+            'updatedMastery':{'topic':q['topic'],'mastery':updated} if updated is not None else None,
+            'classificationMethod':'authored_distractor_metadata' if category else 'unclassified'}
+
+def attempt_public(row):
+    names={'student_id':'studentId','question_id':'questionId','selected_option_id':'selectedOptionId',
+           'is_correct':'isCorrect','time_spent_seconds':'timeSpentSeconds','error_category':'errorCategory','created_at':'createdAt'}
+    return {names.get(k,k):bool(row[k]) if k=='is_correct' else row[k] for k in row.keys()}
 
 def choose_question(student_id: str, topic=None, exclude=None):
     """Choose for the weakest topic, avoiding attempted questions where possible.
@@ -80,42 +92,39 @@ def choose_question(student_id: str, topic=None, exclude=None):
     other difficulties before repeating an already-attempted question. The
     ``exclude`` argument supports additional session-level exclusions.
     """
-    estimates = mastery_rows(student_id)
-    target = topic or min(estimates, key=lambda x: x["mastery"])["topic"]
-    mastery = next(x["mastery"] for x in estimates if x["topic"] == target)
-    desired = "easy" if mastery < 0.45 else "medium" if mastery < 0.72 else "hard"
-    difficulty_order = [desired] + [d for d in ("easy", "medium", "hard") if d != desired]
+    return choose_skill_question(student_id,topic,exclude)
 
+def skill_estimates(student_id):
+    ensure_student(student_id)
+    from app.services.questions import active_rows
     with connect() as db:
-        rows = db.execute("SELECT * FROM questions WHERE topic=?", (target,)).fetchall()
-        attempted_rows = db.execute(
-            "SELECT question_id, MAX(created_at) AS last_seen FROM attempts "
-            "WHERE student_id=? AND topic=? GROUP BY question_id", (student_id, target)
-        ).fetchall()
+        skills={(r['topic'],r['subtopic']) for r in active_rows(db)}
+        observed={(r['topic'],r['subtopic']):r for r in db.execute('SELECT * FROM skill_mastery WHERE student_id=?',(student_id,)).fetchall()}
+    return [{'topic':t,'subtopic':s,'mastery':observed[(t,s)]['probability'] if (t,s) in observed else PARAMS.p_init,
+             'observations':observed[(t,s)]['observations'] if (t,s) in observed else 0,
+             'delta':observed[(t,s)]['probability']-observed[(t,s)]['previous_probability'] if (t,s) in observed else 0}
+            for t,s in sorted(skills)]
 
-    if not rows:
-        with connect() as db:
-            rows = db.execute("SELECT * FROM questions").fetchall()
-            attempted_rows = db.execute(
-                "SELECT question_id, MAX(created_at) AS last_seen FROM attempts "
-                "WHERE student_id=? GROUP BY question_id", (student_id,)
-            ).fetchall()
-
-    explicit_excluded = set(exclude or [])
-    last_seen = {r["question_id"]: r["last_seen"] for r in attempted_rows}
-    unseen = [r for r in rows if r["id"] not in last_seen and r["id"] not in explicit_excluded]
-
-    if unseen:
-        # If the preferred difficulty is exhausted, select another unseen
-        # question rather than immediately repeating the same item.
-        chosen = min(unseen, key=lambda r: difficulty_order.index(r["difficulty"]) if r["difficulty"] in difficulty_order else len(difficulty_order))
-    else:
-        # Once every question in the topic has been attempted, cycle the
-        # least-recently-seen question. Respect session exclusions if possible.
-        candidates = [r for r in rows if r["id"] not in explicit_excluded] or rows
-        chosen = min(candidates, key=lambda r: (last_seen.get(r["id"], ""), difficulty_order.index(r["difficulty"]) if r["difficulty"] in difficulty_order else len(difficulty_order)))
-
-    return row_to_question(chosen)
+def choose_skill_question(student_id, topic=None, exclude=None, subtopic=None):
+    from app.services.questions import active_rows
+    from random import SystemRandom
+    estimates={(m['topic'],m['subtopic']):m for m in skill_estimates(student_id)}
+    with connect() as db:
+        rows=active_rows(db)
+        cohort=db.execute('SELECT cohort FROM students WHERE id=?',(student_id,)).fetchone()['cohort']
+        seen={r['question_id']:r['last_seen'] for r in db.execute(
+            'SELECT question_id, MAX(created_at) last_seen FROM attempts WHERE student_id=? GROUP BY question_id',(student_id,)).fetchall()}
+    pool=[r for r in rows if (not topic or r['topic']==topic) and (not subtopic or r['subtopic']==subtopic) and r['id'] not in set(exclude or [])]
+    if not pool: raise ValueError('No questions remain for these filters')
+    SystemRandom().shuffle(pool)
+    def rank(q):
+        m=estimates[(q['topic'],q['subtopic'])]
+        desired=0 if m['mastery']<.45 else 1 if m['mastery']<.72 else 2
+        if cohort=='conventional':
+            rotation=topic or TOPICS[len(seen)%len(TOPICS)]
+            return (q['id'] in seen,q['topic']!=rotation,q['difficulty']!='medium',seen.get(q['id'],''))
+        return (q['id'] in seen,m['mastery'],abs(['easy','medium','hard'].index(q['difficulty'])-desired),seen.get(q['id'],''))
+    return row_to_question(min(pool,key=rank))
 
 def dashboard(student_id: str):
     ensure_student(student_id)
@@ -149,7 +158,25 @@ def dashboard(student_id: str):
                        "joinedAt":student["joined_at"],"avatarInitials":("".join(part[0] for part in student["name"].split()[:2]) or "MS").upper(),"cohort":student["cohort"]},
             "overallMastery":sum(m["mastery"] for m in mastery)/len(mastery),"overallAccuracy":correct/total if total else 0,
             "questionsCompleted":total,"streakDays":streak,"masteryByTopic":mastery,"accuracyOverTime":trend,
-            "difficultyPerformance":diffs,"recommendations":recs,"recentSessions":[]}
+            "difficultyPerformance":diffs,"recommendations":recs,"recentSessions":session_history(student_id)[:5]}
+
+def session_history(student_id):
+    with connect() as db:
+        rows=db.execute('SELECT * FROM learning_sessions WHERE student_id=? ORDER BY started_at DESC',(student_id,)).fetchall()
+        observed={}
+        for r in db.execute('SELECT s.session_id,a.topic,a.selected_option_id,a.is_correct FROM session_attempts s JOIN attempts a ON a.id=s.attempt_id WHERE a.student_id=?',(student_id,)).fetchall():
+            v=observed.setdefault(r['session_id'],{'answeredCount':0,'correctCount':0,'total':0,'topics':set()})
+            v['answeredCount']+=int(r['selected_option_id'] is not None); v['correctCount']+=r['is_correct']; v['total']+=1; v['topics'].add(r['topic'])
+    sessions=[]
+    for r in rows:
+        s=json.loads(r['state_json']); result=s.get('result',{})
+        if not result:
+            v=observed.get(r['id'],{})
+            result={**v,'accuracy':v.get('correctCount',0)/v['total'] if v.get('total') else 0,'topics':list(v.get('topics',[]))}
+        sessions.append({'id':r['id'],'studentId':student_id,'mode':r['mode'],'startedAt':r['started_at'],'endedAt':r['ended_at'],
+                         'questionsAnswered':result.get('answeredCount',0),'correctCount':result.get('correctCount',0),
+                         'accuracy':result.get('accuracy',0),'topics':result.get('topics',[]),'status':r['status']})
+    return sessions
 
 def insights(student_id: str):
     ensure_student(student_id)

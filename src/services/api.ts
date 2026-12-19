@@ -59,18 +59,18 @@ function delay<T>(value: T, ms = 240): Promise<T> {
   return new Promise((resolve) => setTimeout(() => resolve(value), ms))
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const url = `${config.apiBaseUrl}${path}`
   let res: Response
   try {
     res = await fetch(url, {
+      ...init,
       headers: {
         'Content-Type': 'application/json',
         // Only present when the backend enforces per-student auth.
         ...(config.studentToken ? { 'X-Student-Token': config.studentToken } : {}),
         ...(init?.headers ?? {}),
       },
-      ...init,
     })
   } catch (err) {
     throw new ApiError(
@@ -78,7 +78,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     )
   }
   if (!res.ok) {
-    throw new ApiError(`Request to ${path} failed`, res.status)
+    const detail = await res.json().catch(() => null)
+    throw new ApiError(typeof detail?.detail === 'string' ? detail.detail : `Request to ${path} failed (${res.status})`, res.status)
   }
   return (await res.json()) as T
 }
@@ -120,6 +121,7 @@ export async function getDashboard(studentId: string): Promise<DashboardData> {
 export interface NextQuestionOptions {
   /** Restrict selection to a topic (used by topic-focused practice). */
   topic?: TopicId
+  subtopic?: string
   /** Ids of questions already seen this session, to avoid immediate repeats. */
   excludeIds?: string[]
   /**
@@ -172,6 +174,7 @@ export async function getNextQuestion(
   }
   const params = new URLSearchParams()
   if (opts.topic) params.set('topic', opts.topic)
+  if (opts.subtopic) params.set('subtopic', opts.subtopic)
   if (opts.excludeIds?.length) params.set('exclude', opts.excludeIds.join(','))
   const qs = params.toString()
   return request<Question>(

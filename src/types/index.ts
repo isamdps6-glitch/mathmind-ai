@@ -67,6 +67,7 @@ export interface QuestionOption {
 
 export interface Question {
   id: string
+  subtopic?: string
   topic: TopicId
   difficulty: Difficulty
   prompt: string
@@ -101,6 +102,7 @@ export interface Attempt {
 
 /** Payload for POST /api/attempts. */
 export interface AttemptInput {
+  sessionId?: string
   studentId: string
   questionId: string
   selectedOptionId: string | null
@@ -120,7 +122,7 @@ export interface AttemptResult {
 // Sessions
 // ---------------------------------------------------------------------------
 
-export type SessionMode = 'diagnostic' | 'adaptive' | 'conventional'
+export type SessionMode = 'diagnostic' | 'adaptive' | 'conventional' | 'sat' | 'mixed' | 'topic' | 'research-pre' | 'research-post'
 
 export interface PracticeSession {
   id: string

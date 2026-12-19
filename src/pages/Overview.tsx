@@ -71,6 +71,7 @@ export function Overview() {
 
   return (
     <div className="space-y-5">
+      <button onClick={() => navigate('/tests')} className="flex w-full flex-wrap items-center justify-between gap-3 rounded-xl border border-accent-200 bg-white p-5 text-left"><span><span className="eyebrow">Ready for test day?</span><span className="mt-1 block font-semibold">Try a full SAT Maths simulation</span><span className="mt-1 block text-xs text-charcoal-muted">44 questions · two adaptive modules · detailed answer review</span></span><ArrowRight className="h-5 w-5 text-accent-600" /></button>
       {/* Welcome / continue */}
       <div className="relative overflow-hidden rounded-xl bg-accent-600 px-6 py-5 text-white">
         <div

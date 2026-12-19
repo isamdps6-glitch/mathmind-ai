@@ -17,7 +17,8 @@ import { Button } from '@/components/ui/Button'
 import { Badge, DifficultyBadge, TopicBadge } from '@/components/ui/Badge'
 import { DataBadge } from '@/components/ui/DataBadge'
 import { ErrorState } from '@/components/ui/States'
-import { getNextQuestion, isMockMode, submitAttempt } from '@/services/api'
+import { getNextQuestion, isMockMode, submitAttempt, request } from '@/services/api'
+import { MathText } from '@/components/ui/MathText'
 import { config } from '@/config/env'
 import { ERROR_CATEGORY_LABELS, type AttemptResult, type Question, type TopicId } from '@/types'
 import { TOPICS, topicName } from '@/config/topics'
@@ -34,6 +35,7 @@ const VALID_TOPICS = new Set(TOPICS.map((t) => t.id))
 export function Practice() {
   const [searchParams, setSearchParams] = useSearchParams()
   const topicParam = searchParams.get('topic')
+  const subtopic = searchParams.get('subtopic') || undefined
   const topic: TopicId | undefined =
     topicParam && VALID_TOPICS.has(topicParam as TopicId)
       ? (topicParam as TopicId)
@@ -50,6 +52,7 @@ export function Practice() {
   const [ended, setEnded] = useState(false)
 
   const seenIds = useRef<string[]>([])
+  const sessionRequest = useRef<Promise<{ id: string }> | null>(null)
 
   const loadQuestion = useCallback(async () => {
     setLoading(true)
@@ -58,18 +61,23 @@ export function Practice() {
     setResult(null)
     setElapsed(0)
     try {
+      if (!isMockMode && !sessionRequest.current) {
+        sessionRequest.current = request<{ id: string }>(`/api/practice-sessions/${config.defaultStudentId}`, { method: 'POST' })
+      }
+      if (sessionRequest.current) await sessionRequest.current
       const q = await getNextQuestion(config.defaultStudentId, {
         topic,
+        subtopic,
         excludeIds: seenIds.current,
       })
-      seenIds.current = [...seenIds.current, q.id].slice(-8)
+      seenIds.current = [...seenIds.current, q.id]
       setQuestion(q)
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
     } finally {
       setLoading(false)
     }
-  }, [topic])
+  }, [topic, subtopic])
 
   useEffect(() => {
     loadQuestion()
@@ -87,6 +95,7 @@ export function Practice() {
     setSubmitting(true)
     try {
       const res = await submitAttempt({
+        sessionId: (await sessionRequest.current)?.id,
         studentId: config.defaultStudentId,
         questionId: question.id,
         selectedOptionId: selected,
@@ -105,10 +114,20 @@ export function Practice() {
   }
 
   function restartSession() {
+    sessionRequest.current = null
     seenIds.current = []
     setSession([])
     setEnded(false)
     loadQuestion()
+  }
+
+  async function endSession() {
+    setSubmitting(true)
+    try {
+      const current = await sessionRequest.current
+      if (current) await request(`/api/practice-sessions/${config.defaultStudentId}/${current.id}/end`, { method: 'POST' })
+      setEnded(true)
+    } catch (err) { setError((err as Error).message) } finally { setSubmitting(false) }
   }
 
   if (error) return <ErrorState message={error} onRetry={loadQuestion} />
@@ -216,7 +235,7 @@ export function Practice() {
             </Button>
           )}
           {session.length > 0 && (
-            <Button variant="secondary" size="sm" onClick={() => setEnded(true)}>
+            <Button variant="secondary" size="sm" disabled={submitting} onClick={endSession}>
               <Flag className="h-3.5 w-3.5" />
               End session
             </Button>
@@ -257,7 +276,7 @@ export function Practice() {
             </div>
 
             <p className="text-[17px] font-medium leading-relaxed text-charcoal">
-              {question.prompt}
+                <MathText>{question.prompt}</MathText>
             </p>
 
             <div className="mt-5 space-y-2.5">
