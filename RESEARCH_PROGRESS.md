@@ -62,6 +62,22 @@ results may be published on the website. Preserve the existing BKT equations.
    no fitted model or question-bank change since that verified application build.
    Production database/environment unchanged. Staging remains the initial target.
 
+## Deployment checkpoint
+
+- Release 55a52e40ecc2afb4284886ab4494da78b2f37fc2 live on staging;
+  Render deploy dep-dcjp4ktbedkc73becnpg. CI 50602225269 PASS:
+  SQLite 1,222 tests, PostgreSQL 1,222 tests, frontend and Docker builds.
+- Deployed functional checks 13/13 PASS; aggregate publication checks 4/4 PASS.
+  Evidence saved outside Git under outputs/model-validation/.
+- Real browser: metric/model/tracer controls update measured results; calibration
+  and ROC charts render, no console errors; 390px layout has no page overflow.
+  Tables scroll horizontally. Existing research tools remain separate.
+- Final small presentation refinement: three-decimal chart tooltips/timings,
+  heading hierarchy, readable mobile captions and keyboard-focusable table
+  scroll regions. Production frontend build PASS after this refinement.
+- A reusable read-only research publication/access-control smoke script added.
+  Final staging verification will be recorded after this checkpoint deploys.
+
 ## Planned evaluation safeguards
 
 - Fixed student-level train/validation/test partitions; chronological histories
