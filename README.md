@@ -94,18 +94,14 @@ terms/access status is documented. The completed empirical comparison uses Junyi
 
 ## Manuscript and release downloads
 
-The completed academic manuscript is **20 pages**, including its reproducibility
+The completed academic manuscript is **17 pages**, including its reproducibility
 appendix, with six figures, nine tables, 22 editable equations and 18 references.
 The final editorial pass retains the verified research values. Download the
 [editable Word document](https://github.com/isamdps6-glitch/mathmind-ai/releases/download/mathmind-final-2026-12-20/MathMind_AI_manuscript.docx),
 [PDF](https://github.com/isamdps6-glitch/mathmind-ai/releases/download/mathmind-final-2026-12-20/MathMind_AI_manuscript.pdf)
 and [frozen research archive](https://github.com/isamdps6-glitch/mathmind-ai/releases/download/mathmind-final-2026-12-20/Research_reproducibility.zip).
 
-The archive preserves the earlier 17-page research-integration manuscript and
-its original source checkpoint. It is intentionally unchanged. The release's
-separate Word/PDF are the final 20-page editorial revision; the release tag and
-GitHub source downloads contain the completed platform with individual accounts.
-[Artifact versions and verification](docs/MANUSCRIPT.md) distinguish these files.
+
 
 ## Reproduce the research
 
