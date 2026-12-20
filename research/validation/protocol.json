@@ -1,0 +1,28 @@
+{
+  "version": "2026-12-20-v1",
+  "purpose": "Noncommercial educational model-validation research; no claim of learning effectiveness",
+  "dataset": "Junyi Academy Online Learning Activity Dataset, publisher release v9",
+  "license": "CC BY-NC-SA 4.0",
+  "seed": 20261220,
+  "student_sample_modulus": 20,
+  "student_sample_remainder": 0,
+  "split_percentages": [70, 15, 15],
+  "maximum_history": 200,
+  "minimum_history": 10,
+  "bootstrap_replicates": 200,
+  "bkt_bounds": [[0.01, 0.99], [0.001, 0.4], [0.01, 0.45], [0.01, 0.45]],
+  "bkt_starts": 6,
+  "pfa_regularization_C": [0.1, 1.0, 10.0],
+  "dkt": {"embedding": 32, "hidden": 32, "epochs": 5, "batch_size": 32, "learning_rate": 0.001, "cpu_threads": 2, "selection": "lowest validation log loss across five prespecified epochs", "seed": 20261220},
+  "metrics": ["accuracy", "roc_auc", "log_loss", "brier"],
+  "evaluation": "Predict before update. Student-disjoint split. Earlier responses of held-out learners may update histories, never global parameters. Validation-only hyperparameter selection. Fixed test set used once for reporting all frozen candidates.",
+  "synthetic": {
+    "seed_start": 20261220,
+    "replicates": 100,
+    "learners_per_replicate": 60,
+    "attempts": 60,
+    "bonuses": [0.0, 0.12, 0.25, 0.5, 0.75],
+    "tracer_sensitivity": [[0.25, 0.12, 0.2, 0.1], [0.25, 0.04, 0.2, 0.1], [0.25, 0.2, 0.2, 0.1], [0.1, 0.12, 0.2, 0.1], [0.5, 0.12, 0.2, 0.1], [0.25, 0.12, 0.3, 0.15]]
+  },
+  "deployment_rule": "Retain bkt-default-v1. External dataset predictive rankings cannot establish SAT transfer or educational benefit. No external fitted parameters may rewrite existing mastery records."
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "path": "work\\mathmind-ai\\research\\.gitignore",
+    "sha256": "0c5147bdb59f1852ec4bb7d1afbd29248753cbde981fe3956c3b7881744f3d74",
+    "bytes": 139
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\analyze.py",
+    "sha256": "71f21ce0b7a00301932b13191f6800cd58d304b8bf4f4f5b770cf836a4366bf6",
+    "bytes": 18809
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\analyze_study_v2.py",
+    "sha256": "0b5ffc3de8cdab23abe1bfa82bfc881fd3ab088fb4a13fa123c0a44ff43e010e",
+    "bytes": 14172
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\make_sample_data.py",
+    "sha256": "ab2cd707ca5a9391a82b642933cb78722e9721c83103400fafb63cbc3fdf125a",
+    "bytes": 2344
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\README.md",
+    "sha256": "541954db64bcb6a753a61af46b53dec8ff141bdbd8dd4082b4abc29b2c222c73",
+    "bytes": 3904
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\requirements.txt",
+    "sha256": "c417bccf76b7511454a45ae4da096130e989470a975ed3e6282835da11ea2805",
+    "bytes": 169
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\robustness.py",
+    "sha256": "e62ff4196847b00fdc3492959c652b2c8268a1f83fb22d0ec6cbb54207ff31eb",
+    "bytes": 5363
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\simulate_study.py",
+    "sha256": "45be199d7a3f3480c994ee3cd8d21936763b3746c47603c21d98bc2d37d23f40",
+    "bytes": 18728
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\synthetic_data\\.gitkeep",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\synthetic_data\\README.md",
+    "sha256": "0bee0f857c0266ebddccdfa494c08907d53f7da6377e39ea8d1f719ed7f29abf",
+    "bytes": 1459
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\synthetic_data_v2\\assessments.csv",
+    "sha256": "2424ffe8e426e2788566dffa6c3e42eedf14a0e465c519dc51209ca79f24621f",
+    "bytes": 1815
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\synthetic_data_v2\\assessment_scores.csv",
+    "sha256": "695b3f1adcc87a8c5f850da2d931ef2c56a955d0e065028a1f346dda9d1860b4",
+    "bytes": 22092
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\synthetic_data_v2\\participant_summary.csv",
+    "sha256": "9a2143a70d872ab7a775c86b3301945ee2c6b17f9091c439ee79d29c6ebbd28c",
+    "bytes": 2291
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\synthetic_data_v2\\practice_attempts.csv",
+    "sha256": "8e023fbe9e6342315bb02c44fbc1acc65a9f93e95efd71655694410d88d2bb53",
+    "bytes": 281216
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\synthetic_data_v2\\README_SYNTHETIC_DATA.md",
+    "sha256": "adcef928fdfe9fddd9dd5ee2fa9a93569764cffbb643c4d928a040fa8e61cb67",
+    "bytes": 6367
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\synthetic_data_v2\\students.csv",
+    "sha256": "9cccfc8e945ceba354e1ac6a603eabf7e6339d92e9d8c209102aa71acbc7f6a2",
+    "bytes": 6786
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs\\.gitkeep",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\ANALYSIS_REPORT.md",
+    "sha256": "15b67e567a62878a71b5045d0c0f5ef449a029a0cb51c9ae1066526c826aee95",
+    "bytes": 9239
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\VERIFICATION_REPORT.md",
+    "sha256": "74fd5e09877f60a13603956f2fa085d292b8ca948894df29c8318c7c061ef228",
+    "bytes": 6742
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\extended\\validation.txt",
+    "sha256": "6729b09e840aa532e484dfc6b488bfbe4b01225449ac72cdbec877a299304a1c",
+    "bytes": 888
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\pipeline\\REPORT.md",
+    "sha256": "8b0dc8ba33bfd7f8a0d2a8c7f97d2ef9a480d468eea0308b6273f98bff7eebc3",
+    "bytes": 4340
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\robustness\\figE_sensitivity.png",
+    "sha256": "a71ddac975d307f38763275c177bbef68f1d2493788fd0b70ee720d208ad151d",
+    "bytes": 64298
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\robustness\\robustness_per_run.csv",
+    "sha256": "21d460286f2365a94ef14ee84f04521493eb6d70975dced78f3f0bdfe621dfa8",
+    "bytes": 238868
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\robustness\\robustness_summary.csv",
+    "sha256": "764c3c8aa25ad28a1272bdccc9c0437c34ad207bcbaac38b6509b401d9fc10a9",
+    "bytes": 747
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\pipeline\\figures\\fig1_pre_post_means.png",
+    "sha256": "d63ac2340273f2d32b2241bf4d16816cb18d11364d8555f4e01c4371c2766ff0",
+    "bytes": 21580
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\pipeline\\figures\\fig2_gain_distribution.png",
+    "sha256": "c1e3b92f54746bad74789f97d6d273b3d24966668b27190d0b4debcd62cbf47e",
+    "bytes": 29910
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\pipeline\\figures\\fig3_post_vs_pre.png",
+    "sha256": "7452a0865dbc2c88875b045926bb79634c3a3f6d61b25efd074177ba1f3494c8",
+    "bytes": 47166
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\pipeline\\tables\\ancova_primary.csv",
+    "sha256": "2608cf45c72913f4424be9d35287953953b34b4425e12bd751cf965f9def0ec3",
+    "bytes": 211
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\pipeline\\tables\\descriptives_by_group.csv",
+    "sha256": "b7e139e2acec29a6ccb85c14a361526c00609b817d6a1708418b4db7f02bd7ca",
+    "bytes": 207
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\pipeline\\tables\\gain_comparison_secondary.csv",
+    "sha256": "76a6c3c379829ce459041b07461560253378cb5abd484c66e59bae2b90af0c2f",
+    "bytes": 216
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\pipeline\\tables\\individual_improvement.csv",
+    "sha256": "40043dc9223ed44346b02621c4a089358b12861c53ea9d0243b76345c9359262",
+    "bytes": 2107
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\pipeline\\tables\\within_group_prepost.csv",
+    "sha256": "171a382640665e33fb89827471a1c197d0f9925d9a58761d1ff8ec10511d6fe5",
+    "bytes": 119
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\extended\\figures\\figA_topic_gain.png",
+    "sha256": "1239686d0daae653368b81c0e98dfa6a2a96e0e2a7b7acc5cd3ba397c360938b",
+    "bytes": 31359
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\extended\\figures\\figB_practice_allocation.png",
+    "sha256": "aee17992ae3c9ee61236ab3d60dc609dafee774c658d0d6ccd3d9ad87e973bc3",
+    "bytes": 36231
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\extended\\figures\\figC_difficulty_distribution.png",
+    "sha256": "201ad847a83578401a352352d75b420e3b33accbee9016712195c0bbdfbf06cd",
+    "bytes": 24228
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\extended\\figures\\figD_bkt_trajectory.png",
+    "sha256": "29c1b33082379e2d2cbc25c8088f6e1f366be09013fe0e6f2903bb80ffaa6da9",
+    "bytes": 47994
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\extended\\tables\\bkt_mastery_change.csv",
+    "sha256": "ab4eadc4d95c2fa1564e92e74f16ba5b6d781135566e85bf74d99e06f1abe3b0",
+    "bytes": 453
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\extended\\tables\\difficulty_distribution.csv",
+    "sha256": "2cbf6f154bfabfafa5621cc6ea0621678d9994ffcad45af095b70de793e14cfe",
+    "bytes": 75
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\extended\\tables\\practice_allocation.csv",
+    "sha256": "5f67315d227b039faed123e5f1a1b8d1fe13344fdcd001cac3e5f137fb3c571e",
+    "bytes": 122
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\extended\\tables\\topic_level_gain.csv",
+    "sha256": "2e74137375de4497caffa60ea2aa62eeebec291bc00562843cbf5c3dd06c5ca8",
+    "bytes": 424
+  },
+  {
+    "path": "work\\mathmind-ai\\research\\analysis\\outputs_v2\\extended\\tables\\weak_topic_targeting.csv",
+    "sha256": "68832ae153fb15dea5bec10128fa49677878b94a23e439a1a508698e1946f08d",
+    "bytes": 101
+  },
+  {
+    "path": "work\\mathmind-ai\\backend\\app\\services\\bkt.py",
+    "sha256": "d0b234fb97b4e1b355774b5a18f240cfdeda7fb7c810a8c614531f9e26d78a13",
+    "bytes": 1017
+  },
+  {
+    "path": "work\\mathmind-ai\\backend\\data\\questions.json",
+    "sha256": "04750cbde65803baed674cbd1c3b5ddaf31995f0311a5ebded2417d01b8d377e",
+    "bytes": 1719259
+  },
+  {
+    "path": "outputs\\research-paper-targeted\\MathMind_AI_original_targeted_edits.docx",
+    "sha256": "52fcc2bdd9d5c0cee458115382ad1ededbefd53e3b252402692ec1e7d171499a",
+    "bytes": 905301
+  }
+]

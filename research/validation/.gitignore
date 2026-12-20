@@ -1,0 +1,5 @@
+private/
+*.npz
+*.parquet
+*.download
+*.zip

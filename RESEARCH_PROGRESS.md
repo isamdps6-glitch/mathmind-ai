@@ -13,19 +13,30 @@ results may be published on the website. Preserve the existing BKT equations.
 
 ## Stages and status
 
-1. Repository/manuscript inspection and dataset permissions — IN PROGRESS.
+1. Repository/manuscript inspection — COMPLETE; preferred dataset access PARTIAL.
    Existing simulator explicitly includes a group-specific efficiency bonus;
    current hard-null disables the adaptive policy too. A new ablation must keep
    the policy active when setting its bonus to zero. Original code stays intact.
    Latest located manuscript: outputs/research-paper-targeted/
-   MathMind_AI_original_targeted_edits.docx (to inspect read-only and hash).
+   MathMind_AI_original_targeted_edits.docx read completely without editing.
+   A 44-file SHA-256 preservation manifest covers original research, BKT,
+   question bank and manuscript. See research/validation/preservation_manifest.json.
    ASSISTments official page links a corrected collapsed dataset and warns that
    older files contain duplicates. Its terms must be read before processing.
    KDD official DataShop download is currently inaccessible through web extraction;
-   licensing/access remains to verify. No data has been acquired or analysed yet.
-2. Freeze protocol, acquire permitted data, preprocessing/audit — NOT STARTED.
-3. Fixed/default BKT, calibrated BKT, accuracy baselines, LR/PFA; optional DKT — NOT STARTED.
-4. Component/bonus/parameter ablations with paired simulated learners — NOT STARTED.
+   licensing/access remains unresolved. Corrected ASSISTments downloaded but
+   NOT analysed: full linked terms require Google sign-in; user cannot access.
+   Do not substitute a mirror to evade the terms requirement.
+   Official Junyi Academy Kaggle v9 metadata explicitly grants CC BY-NC-SA 4.0.
+   Downloaded publisher content metadata and problem log; no demographics file.
+2. Frozen protocol at research/validation/protocol.json; preprocessing RUNNING.
+   Raw data is outside Git in ../empirical-data. Student sampling scans the
+   entire archive before chronological history truncation; no early-row sample.
+3. Fixed/default BKT, calibrated BKT, accuracy baselines, LR/PFA — IMPLEMENTED,
+   not yet evaluated. Optional CPU DKT environment installation RUNNING.
+4. Paired synthetic ablations — RUN COMPLETE; verification pending.
+   100 seeds x 60 paired learners x eight policies x six tracer settings.
+   New outputs are under research/validation/outputs, not original study paths.
 5. Independent checks, uncertainty, figures/reports and transfer decision — NOT STARTED.
 6. Genuine-output Model Validation dashboard, regression tests and staging — NOT STARTED.
 
