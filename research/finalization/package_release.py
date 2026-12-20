@@ -8,6 +8,7 @@ DENY={'.git','node_modules','.venv','__pycache__','.pytest_cache','private','emp
 def run(manuscript,baseline,legacy,audit,output):
     assert not subprocess.check_output(['git','status','--porcelain'],cwd=REPO).strip(),'Commit the reviewed source first'
     sha=subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,text=True).strip()
+    deployed=json.loads((REPO/'research/finalization/deployment_verification.json').read_text(encoding='utf-8'))['application_commit']
     paths=subprocess.check_output(['git','ls-files','-z'],cwd=REPO).decode().split('\0')
     with tempfile.TemporaryDirectory(prefix='mathmind-release-',dir=output.parent) as temp:
         root=Path(temp);source=root/'source';source.mkdir()
@@ -32,6 +33,7 @@ def run(manuscript,baseline,legacy,audit,output):
         readme=f'''# MathMind AI final reproducibility archive
 
 Source commit: {sha}
+Verified deployed application commit: {deployed}.
 Frozen empirical/ablation study reference: f315d89efee03dd45da818a3ccf50f16e509faed.
 
 Run `python verify_archive.py` from this directory to verify all SHA-256
@@ -70,7 +72,7 @@ distinct from empirical response prediction and educational effectiveness.
 No external fitted parameters replace the deployed BKT defaults.
 '''
         (root/'README.md').write_text(readme,encoding='utf-8')
-        (root/'RELEASE.json').write_text(json.dumps(dict(source_commit=sha,baseline_production='a5a72d38a4a1988c272beae426ea897664d554e3',study_commit='f315d89efee03dd45da818a3ccf50f16e509faed',deployed_model='bkt-default-v1'),indent=2)+'\n')
+        (root/'RELEASE.json').write_text(json.dumps(dict(source_commit=sha,deployed_application_commit=deployed,baseline_production='a5a72d38a4a1988c272beae426ea897664d554e3',study_commit='f315d89efee03dd45da818a3ccf50f16e509faed',deployed_model='bkt-default-v1'),indent=2)+'\n')
         manifest={p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(root.rglob('*')) if p.is_file()}
         (root/'SHA256SUMS.json').write_text(json.dumps(manifest,indent=2)+'\n')
         subprocess.run([sys.executable,str(root/'verify_archive.py'),str(root)],check=True)

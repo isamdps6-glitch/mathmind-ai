@@ -1,0 +1,62 @@
+{
+  "verified_date_utc": "2026-12-20",
+  "application_commit": "a500231bc5a1774806eb9714278c3c6a6a1a67d1",
+  "frontend": {
+    "url": "https://mathmind-ai-6xwf.onrender.com",
+    "deploy_id": "dep-dcjpsfgm7kps739v1ang",
+    "status": "live",
+    "finished_at": "2026-12-20T09:22:27Z"
+  },
+  "backend": {
+    "url": "https://mathmind-api-tqxo.onrender.com",
+    "deploy_id": "dep-dcjpsfgm7kps739v1ahg",
+    "status": "live",
+    "finished_at": "2026-12-20T09:22:54Z",
+    "database": "existing PostgreSQL; live-query health passed"
+  },
+  "staging": {
+    "url": "https://mathmind-staging.onrender.com",
+    "deploy_id": "dep-dcjpqrc9v7es73aqif70",
+    "status": "live",
+    "functional_checks_passed": 13,
+    "publication_boundary_checks_passed": 5
+  },
+  "ci": {
+    "url": "https://github.com/isamdps6-glitch/mathmind-ai/actions/runs/50607043631",
+    "status": "success",
+    "sqlite_tests": 1222,
+    "postgresql_tests": 1222,
+    "frontend_production_build": "passed",
+    "complete_docker_build": "passed",
+    "research_unit_tests": 9,
+    "independent_empirical_and_44_file_preservation_checks": "passed"
+  },
+  "production_read_only_http_checks": {
+    "functional_passed": 5,
+    "publication_and_admin_boundary_passed": 5,
+    "learner_record_writes": 0,
+    "environment_mutations": 0
+  },
+  "production_browser": {
+    "research_route": "passed",
+    "eight_model_table_and_charts": "passed",
+    "comparison_metric_brier": "passed",
+    "pfa_calibration_ece": 0.021,
+    "ablation_lower_learning_control": "passed",
+    "console_errors": 0,
+    "mobile_override_width": 390,
+    "mobile_document_client_width": 375,
+    "mobile_document_scroll_width": 375,
+    "wide_tables_bounded_and_scrollable": true,
+    "temporary_viewport_override_reset": true
+  },
+  "safeguards": {
+    "deployed_model": "bkt-default-v1",
+    "schema_bkt_bank_and_fixed_forms_unchanged_from_prior_production": true,
+    "external_raw_records_or_fitted_models_published": false,
+    "publication_terms": "PUBLICATION_TERMS.md",
+    "rollback_tag": "mathmind-production-before-validation-20261220",
+    "rollback_commit": "a5a72d38a4a1988c272beae426ea897664d554e3",
+    "rollback_requires_database_restore": false
+  }
+}

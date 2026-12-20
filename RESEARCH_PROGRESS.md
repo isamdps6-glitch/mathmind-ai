@@ -143,13 +143,38 @@ an explicit baseline-file argument instead of replacing the original hash.
   Production rollback plan records both prior Render deploy IDs and source SHA.
 - Independent empirical verifier PASS after manuscript update, with original
   manuscript explicitly resolved to its preserved baseline; all 44 hashes PASS.
-- Final source/CI checkpoint, archive packaging, staging confirmation and
-  production promotion/verification remain in progress.
+- Final application commit: a500231bc5a1774806eb9714278c3c6a6a1a67d1.
+  The remote main merge-only history was preserved before fast-forward promotion.
+- Final CI 50606686676 and production-branch CI 50607043631 PASS: complete
+  SQLite/PostgreSQL backend suites (1,222 tests each), frontend production build
+  and complete staging Docker image. Nine research tests and the independent
+  empirical/preservation verifier PASS.
+- Final staging deploy dep-dcjpqrc9v7es73aqif70 LIVE at the same application SHA;
+  13 functional checks plus five publication/admin-boundary checks PASS.
+- Production frontend dep-dcjpsfgm7kps739v1ang and backend
+  dep-dcjpsfgm7kps739v1ahg are LIVE at the application SHA above. Ten production
+  read-only HTTP checks PASS, including PostgreSQL live-query health, public
+  bank inventory, routes/assets, exact aggregate publication and protected
+  administrator endpoints. No production learner writes or environment changes.
+- Production real-browser checks PASS: all eight models render; Brier metric,
+  PFA calibration (ECE 0.021) and lower-learning ablation controls update;
+  graphs render with no console errors. At 390px the document is 375px wide
+  within the viewport; wide tables remain bounded scroll regions. Override reset.
+- Rollback tag mathmind-production-before-validation-20261220 is pushed and
+  pins a5a72d3. Prior Render deploy IDs and database-preserving steps are in
+  docs/PRODUCTION_RELEASE.md; deployment evidence is in
+  research/finalization/deployment_verification.json.
+- Final editable DOCX/PDF and portable reproducibility ZIP are delivered in
+  outputs/research-paper-targeted/. The unpacked delivered ZIP passes checksum,
+  legacy archive, aggregate consistency and all 44 original-file checks. Raw
+  external/student records, fitted models and credentials are excluded.
+- Finalisation complete. Original BKT remains deployed; no SAT transfer or
+  participant learning-effect inference is introduced. Any later documentation
+  checkpoint is separate from the verified application SHA above.
 
-Remote main contains an additional merge-only commit (6605c81) whose tree adds
-no changes relative to the common source base. Preserve this history by merging
-it into the finalisation branch before any safe fast-forward of main; never force
-push or overwrite remote work.
+Remote main's merge-only commit (6605c81) was merged without file changes into
+the finalisation branch, preserving its history. Both main and the existing
+production branch were safely fast-forwarded; no force push was used.
 
 ## Planned evaluation safeguards
 

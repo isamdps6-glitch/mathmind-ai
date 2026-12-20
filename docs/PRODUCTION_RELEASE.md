@@ -61,6 +61,13 @@ attribution and share-alike terms within the noncommercial research publication.
 
 ## Rollback
 
+Verified live application release: `a500231bc5a1774806eb9714278c3c6a6a1a67d1`.
+Frontend deploy: `dep-dcjpsfgm7kps739v1ang` (live 20 December 2026).
+Backend deploy: `dep-dcjpsfgm7kps739v1ahg` (live 20 December 2026).
+Staging deploy: `dep-dcjpqrc9v7es73aqif70` at the same revision.
+The complete acceptance record is in
+[deployment_verification.json](../research/finalization/deployment_verification.json).
+
 Prior production source:
 `a5a72d38a4a1988c272beae426ea897664d554e3`.
 Prior frontend deploy: `dep-dcje30u0tbcc738hqucg`.
