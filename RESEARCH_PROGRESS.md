@@ -247,8 +247,13 @@ archive, empirical/synthetic output, question or BKT equation is changed.
   375px within 390px viewport; temporary override reset. Browser QA signed out.
 - Authenticated rollback tag mathmind-student-accounts-verified-20261220 pushed.
   docs/STUDENT_ACCOUNTS_RELEASE.json records deployment IDs, test evidence and
-  immutable manuscript/PDF/archive hashes. Research source, outputs, question
-  bank, BKT equations and all three final manuscript/archive hashes unchanged.
+  frozen manuscript/PDF/archive hashes. Research source, empirical outputs,
+  question bank and BKT equations are unchanged by this account branch.
+- Final checksum check observed a separate local Word/PDF revision relative
+  to the frozen research release. Account work did not edit or revert those
+  documents and does not claim to have reviewed the separate revision. The
+  reproducibility ZIP remains unchanged and retains the frozen release Word/PDF.
+  Both sets of hashes are explicitly distinguished in the deployment receipt.
 - Final documentation-only checkpoint follows without redeploying production.
   Individual-account follow-up complete.
 

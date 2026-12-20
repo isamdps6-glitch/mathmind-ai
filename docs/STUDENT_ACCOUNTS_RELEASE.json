@@ -62,9 +62,14 @@
     "rollback_rule": "retain account enforcement and all PostgreSQL records; never reset or restore the database",
     "legacy_research_credentials": "preserved; browser sign-in exchanges for revocable eight-hour sessions"
   },
-  "unchanged_research_deliverables_sha256": {
+  "frozen_research_release_artifact_sha256": {
     "MathMind_AI_original_targeted_edits.docx": "3ed028517a312d63159e39c4f8851f94b7323ccd923f064aca5aa67bff930a91",
     "MathMind_AI_original_targeted_edits.pdf": "53342a7af402c729b8826f2caa91e1a66e1aeb8d9c3684e823848ee73c1489e4",
     "Research_reproducibility.zip": "3f327072f9ab96c01a446b8418a80dcf206e270c6560fc10a63126810fe1365a"
+  },
+  "local_manuscript_revision_observed_at_account_completion": {
+    "MathMind_AI_original_targeted_edits.docx": "2fc07afb0a0697cde1b4d2550d6920e5478a8ae7eb7d77223303869b2248e0b7",
+    "MathMind_AI_original_targeted_edits.pdf": "cc2c548c542804522481f25b10b5e855e68403b2723eb19951f370e5d9a17f81",
+    "handling": "These local documents differ from the frozen research release. The account work did not edit or revert them and does not claim to have reviewed this separate revision. The reproducibility ZIP remains unchanged and retains the frozen release versions."
   }
 }
