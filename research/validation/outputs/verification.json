@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "checked_models": [
+    "global_accuracy",
+    "skill_accuracy",
+    "student_history",
+    "student_skill_history",
+    "bkt_default",
+    "bkt_calibrated",
+    "pfa",
+    "dkt"
+  ],
+  "checks": [
+    "Student partitions disjoint",
+    "Strict ordered timestamp representatives",
+    "10\u2013200 event eligibility",
+    "All four metrics independently recalculated",
+    "Brier student-cluster intervals independently reproduced",
+    "Default predictions match unchanged backend",
+    "All 44 preservation hashes unchanged"
+  ],
+  "preserved_files": 44,
+  "post_hoc_strata": {
+    "first_student_skill_encounter": {
+      "interactions": 7263,
+      "positive_rate": 0.6856670797191243,
+      "models": {
+        "global_accuracy": {
+          "accuracy": 0.6856670797191243,
+          "brier": 0.215561434832361
+        },
+        "skill_accuracy": {
+          "accuracy": 0.6951672862453532,
+          "brier": 0.1995051082218585
+        },
+        "student_history": {
+          "accuracy": 0.6882830786176511,
+          "brier": 0.20552130282172734
+        },
+        "student_skill_history": {
+          "accuracy": 0.6951672862453532,
+          "brier": 0.1995051082218585
+        },
+        "bkt_default": {
+          "accuracy": 0.31433292028087567,
+          "brier": 0.3120417699297811
+        },
+        "bkt_calibrated": {
+          "accuracy": 0.6856670797191243,
+          "brier": 0.21556508647578893
+        },
+        "pfa": {
+          "accuracy": 0.7031529670934875,
+          "brier": 0.19195955398006317
+        },
+        "dkt": {
+          "accuracy": 0.5653311303868924,
+          "brier": 0.2609532241346079
+        }
+      }
+    },
+    "repeat_student_skill_encounter": {
+      "interactions": 5279,
+      "positive_rate": 0.6696344004546315,
+      "models": {
+        "global_accuracy": {
+          "accuracy": 0.6696344004546315,
+          "brier": 0.22132877331726739
+        },
+        "skill_accuracy": {
+          "accuracy": 0.6696344004546315,
+          "brier": 0.20889108849824825
+        },
+        "student_history": {
+          "accuracy": 0.6791058912672855,
+          "brier": 0.20777285347690855
+        },
+        "student_skill_history": {
+          "accuracy": 0.6864936541011555,
+          "brier": 0.20031292533403883
+        },
+        "bkt_default": {
+          "accuracy": 0.6444402348929722,
+          "brier": 0.22929094701705716
+        },
+        "bkt_calibrated": {
+          "accuracy": 0.6669823830270885,
+          "brier": 0.2048799740708719
+        },
+        "pfa": {
+          "accuracy": 0.6995643114226179,
+          "brier": 0.19707498076885538
+        },
+        "dkt": {
+          "accuracy": 0.5654480015154385,
+          "brier": 0.2621526358459217
+        }
+      }
+    }
+  }
+}

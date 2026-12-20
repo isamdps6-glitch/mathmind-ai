@@ -1,0 +1,17 @@
+{
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "numba": "0.63.1",
+    "torch": "2.9.1+cpu"
+  },
+  "python": "3.12.16",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+  "jit_warmup_seconds": 1.1844201000058092,
+  "all_predictions_seconds": 0.009722500006319024,
+  "validation_seconds": 0.001908899997943081
+}

@@ -37,11 +37,16 @@ import { getResearch, isMockMode } from '@/services/api'
 import { topicName } from '@/config/topics'
 import { pct } from '@/lib/format'
 import { ResearchTools } from '@/components/ResearchTools'
+import { ModelValidation } from '@/components/ModelValidation'
 
 const ADAPTIVE = '#7c3aed'
 const CONVENTIONAL = '#94a3b8'
 
 export function Research() {
+  return <div className="space-y-8"><ModelValidation /><section aria-label="MathMind participant research"><h2 className="mb-4 text-lg font-semibold">MathMind participant research</h2><ParticipantResearch /></section></div>
+}
+
+function ParticipantResearch() {
   const { data, loading, error, reload } = useAsync(() => getResearch(), [])
 
   if (loading) return <LoadingState label="Loading research dashboard…" />

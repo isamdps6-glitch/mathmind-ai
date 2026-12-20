@@ -19,6 +19,8 @@ from app.services.learning import dashboard, ensure_student, insights, record_at
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    from app.services.model_validation import current_model
+    current_model()  # Fail closed rather than mislabel mastery under an unknown model.
     init_db()
     seed_questions()
     ensure_student(DEFAULT_STUDENT_ID)
@@ -118,6 +120,11 @@ def get_research():
             "summary":{"participants":0,"studyWeeks":0,"avgMasteryGainAdaptive":0,"avgMasteryGainConventional":0,
                        "avgErrorReductionAdaptive":0,"avgErrorReductionConventional":0},
             "dataStatus":"No research participants or study results have been recorded."}
+
+@app.get('/api/model-validation')
+def model_validation():
+    from app.services.model_validation import published_validation
+    return published_validation()
 
 @app.get("/api/assessment/sample")
 def sample_assessment():

@@ -29,16 +29,33 @@ results may be published on the website. Preserve the existing BKT equations.
    Do not substitute a mirror to evade the terms requirement.
    Official Junyi Academy Kaggle v9 metadata explicitly grants CC BY-NC-SA 4.0.
    Downloaded publisher content metadata and problem log; no demographics file.
-2. Frozen protocol at research/validation/protocol.json; preprocessing RUNNING.
+2. Frozen protocol at research/validation/protocol.json; preprocessing COMPLETE.
    Raw data is outside Git in ../empirical-data. Student sampling scans the
    entire archive before chronological history truncation; no early-row sample.
-3. Fixed/default BKT, calibrated BKT, accuracy baselines, LR/PFA — IMPLEMENTED,
-   not yet evaluated. Optional CPU DKT environment installation RUNNING.
-4. Paired synthetic ablations — RUN COMPLETE; verification pending.
+   Timestamp schema audit required outcome-blind single representatives per
+   learner/time batch. Protocol amendment checkpoint b22f6bd preceded fitting
+   and test scoring. Initial strict audit retained. Final eligible population:
+   1,607 learners, 79,705 events; 253 test learners, 12,542 test events.
+3. Eight empirical predictors INCLUDING small CPU DKT — EVALUATED and VERIFIED.
+   PFA AUC .7058, default BKT .5861, calibrated BKT .5983. Calibration improves
+   Brier .2772 -> .2111; PFA .1941. DKT .5430 AUC; validation still improving
+   at the fixed five-epoch budget, so no model-class inferiority claim.
+   Six BKT fits converged; PFA C=.1 chosen on validation only. Test bootstrap
+   uses 200 student clusters. Independent rank-AUC/metric and Brier-CI checks PASS.
+4. Paired synthetic ablations — RUN COMPLETE and VERIFIED against original maths.
    100 seeds x 60 paired learners x eight policies x six tracer settings.
    New outputs are under research/validation/outputs, not original study paths.
-5. Independent checks, uncertainty, figures/reports and transfer decision — NOT STARTED.
-6. Genuine-output Model Validation dashboard, regression tests and staging — NOT STARTED.
+   Combined/no-bonus post difference -.055/20; assumed alpha=.25 +.410/20.
+   Negative findings retained. Paired Monte Carlo CIs are not participant CIs.
+5. Reports/figures/transfer decision — COMPLETE; bkt-default-v1 retained.
+   No validated SAT transfer; no external parameters enabled or mastery rewrite.
+   All 44 preservation hashes PASS. Eight numerical/preservation unit tests PASS.
+   New report and four standalone PNG/SVG figures at research/validation/outputs.
+6. Model Validation dashboard/API IMPLEMENTED; regression/deployment IN PROGRESS.
+   First frontend build caught an ES target mismatch (replaceAll); fixed.
+   First backend test invocation omitted the local sympy path; correcting the
+   test environment before rerunning. No application test failure established.
+   Production database/environment unchanged. Staging remains the initial target.
 
 ## Planned evaluation safeguards
 

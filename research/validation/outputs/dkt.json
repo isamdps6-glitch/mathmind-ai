@@ -1,0 +1,38 @@
+{
+  "architecture": "32-dimensional response embedding; one-layer 32-unit causal GRU; per-skill output",
+  "parameters": 132856,
+  "selected_epoch": 5,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_batch_mean_loss": 0.9454887492789162,
+      "validation_log_loss": 0.9120904702495011
+    },
+    {
+      "epoch": 2,
+      "train_batch_mean_loss": 0.8530755953656303,
+      "validation_log_loss": 0.8494537866160335
+    },
+    {
+      "epoch": 3,
+      "train_batch_mean_loss": 0.788139702545272,
+      "validation_log_loss": 0.8042471630342584
+    },
+    {
+      "epoch": 4,
+      "train_batch_mean_loss": 0.7412588861253526,
+      "validation_log_loss": 0.7694127184645266
+    },
+    {
+      "epoch": 5,
+      "train_batch_mean_loss": 0.7073388381136788,
+      "validation_log_loss": 0.7429300253894427
+    }
+  ],
+  "train_seconds": 32.10458479999215,
+  "predict_seconds": 0.2428753999993205,
+  "cpu_threads": 2,
+  "torch": "2.9.1+cpu",
+  "seed": 20261220,
+  "limitations": "Small prespecified CPU implementation with five epochs, not a tuned state-of-the-art DKT result. No SAT transfer."
+}
