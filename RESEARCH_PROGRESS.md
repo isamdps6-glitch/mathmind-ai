@@ -293,9 +293,29 @@ question/model content, research estimates and student records remain intact.
   original files, eight empirical models and 48 ablation summaries. All nine
   research tests PASS after documentation edits. Relative-link check PASS across
   17 current guides and 85 local targets. Frozen synthetic READMEs are unchanged.
-- Six release downloads are prepared, with SHA256SUMS.txt and a tracked public
-  artifact manifest. Remaining: final source CI/staging, verified production
-  promotion and GitHub release upload/download verification.
+- Six release downloads were uploaded to a draft GitHub release, then downloaded
+  to a separate directory. Every file's actual size and SHA-256 matches the
+  verified local manifest, including the checksum file itself.
+- Final application commit ec58688b2405210fe7b695add7634f050232aef9 passed CI
+  50662301034: 1,252 PostgreSQL tests; 1,251 SQLite tests with one PG-only skip;
+  frontend production and complete Docker builds. Final staging
+  dep-dck1oelbedkc73bokm70 passed 13 functional, ten account and five publication
+  checks. GitHub main and the existing production branch were safely fast-forwarded.
+- Production frontend dep-dck1pk8473hc73di474g and backend
+  dep-dck1pk8473hc73di46v0 are LIVE at ec58688. Five public functional checks
+  (including PostgreSQL live-query health) and five publication/admin checks PASS.
+  Real browser PASS with one new labelled QA learner: actual Desmos 2+3=5,
+  practice/SAT access, mobile bounded dialog, continuing timer 35:00 to 34:20,
+  answer 11 preserved after reload and sign-out removing every calculator frame.
+  No console errors; viewport reset, QA signed out and no research enrolment.
+- Repository About description/homepage now reflect the completed live platform.
+  Final current READMEs, deployment/content/onboarding guides, documentation and
+  research indexes, changelog, manuscript versions and release manifests are in
+  GitHub. Existing PostgreSQL records/environment, bank, BKT and frozen research
+  inputs are preserved. No manuscript edit or new experiment was performed.
+- The final documentation receipt/tag checkpoint does not change deployed
+  application logic. Release mathmind-final-2026-12-20 supplies the six verified
+  downloads; its source includes this complete project documentation.
 
 ## Frozen evaluation safeguards
 

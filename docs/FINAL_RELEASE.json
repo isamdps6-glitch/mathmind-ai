@@ -1,20 +1,24 @@
 {
-  "status": "staging_verified; final production publication pending",
+  "status": "production_verified; release_assets_downloaded_and_checksum_verified",
   "release_tag": "mathmind-final-2026-12-20",
   "application_feature_commit": "dbb1c9bdf5e91791e7d41fb4263224175b58227a",
+  "deployed_application_commit": "ec58688b2405210fe7b695add7634f050232aef9",
   "prior_verified_account_commit": "4288a2f3c1ffee69b656d81e2262768aa56520b0",
   "staging": {
-    "deploy_id": "dep-dck1h4gu01pc73eopaqg",
+    "deploy_id": "dep-dck1oelbedkc73bokm70",
     "status": "live",
     "calculator_browser_checks": "passed: official calculator evaluation, state retention, drag, expansion, mobile graph view, timer/autosave and logout cleanup",
     "console_errors": 0,
     "test_timer_before": "34:35",
     "test_timer_after": "34:05",
     "answer_preserved_after_calculator_and_reload": true,
-    "mobile_viewport_width": 390
+    "mobile_viewport_width": 390,
+    "functional_checks_passed": 13,
+    "account_checks_passed": 10,
+    "research_publication_checks_passed": 5
   },
   "ci": {
-    "url": "https://github.com/isamdps6-glitch/mathmind-ai/actions/runs/50660604512",
+    "url": "https://github.com/isamdps6-glitch/mathmind-ai/actions/runs/50662301034",
     "status": "success",
     "postgresql_tests": 1252,
     "sqlite_tests": 1251,
@@ -25,7 +29,41 @@
   "artifacts": {
     "final_manuscript_pages": 20,
     "frozen_archive_manuscript_pages": 17,
-    "publication_scope": "final academic Word/PDF plus unchanged frozen research archive; no raw learners, trained external models, credentials or student database"
+    "publication_scope": "final academic Word/PDF plus unchanged frozen research archive; no raw learners, trained external models, credentials or student database",
+    "github_assets_uploaded_and_downloaded": 6,
+    "all_six_downloaded_sha256_checks": "passed",
+    "manifest": "release-artifacts.json"
+  },
+  "production": {
+    "frontend_url": "https://mathmind-ai-6xwf.onrender.com",
+    "frontend_deploy_id": "dep-dck1pk8473hc73di474g",
+    "frontend_finished_at": "2026-12-20T18:22:29.417415Z",
+    "backend_url": "https://mathmind-api-tqxo.onrender.com",
+    "backend_deploy_id": "dep-dck1pk8473hc73di46v0",
+    "backend_finished_at": "2026-12-20T18:22:58.345668Z",
+    "both_deploys": "live at deployed_application_commit",
+    "database": "existing PostgreSQL; live-query health passed",
+    "read_only_functional_checks_passed": 5,
+    "publication_and_admin_boundary_checks_passed": 5,
+    "calculator_browser": "passed: actual Desmos load/evaluation in practice and active SAT assessment, mobile dialog, continued timer, saved-answer reload and logout cleanup",
+    "calculator_evaluation": "2 + 3 = 5",
+    "test_timer_before": "35:00",
+    "test_timer_after": "34:20",
+    "saved_answer_after_reload": "11",
+    "console_errors": 0,
+    "mobile_viewport_width": 390,
+    "mobile_dialog_width": 374.4,
+    "remaining_frames_after_sign_out": 0,
+    "qa_scope": "one new labelled account only; no existing learner writes or research enrolment; signed out"
+  },
+  "additional_verification": {
+    "research_tests_passed": 9,
+    "frozen_archive_hashed_files": 233,
+    "original_files_preserved": 44,
+    "documentation_guides_checked": 17,
+    "relative_link_targets_checked": 85,
+    "missing_relative_targets": 0,
+    "final_manuscript_integrity": "passed; 20 pages, six figures, nine unchanged table contents, 22 editable equations and 18 unchanged references"
   },
   "safeguards": {
     "existing_postgresql_and_environment_preserved": true,
