@@ -2,6 +2,7 @@ import { skillName } from '@/config/skills'
 import { NumericAnswer } from '@/components/questions/NumericAnswer'
 import { QuestionStimulus } from '@/components/questions/QuestionStimulus'
 import { QuestionSource } from '@/components/questions/QuestionSource'
+import { DesmosCalculator } from '@/components/questions/DesmosCalculator'
 import { validNumeric } from '@/lib/numeric'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -183,6 +184,7 @@ export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
   if (!q) return <p role="alert">No question is available. Reload to resume your saved session.</p>
   const answered = Object.values(answers).filter((a) => a != null).length
   return <div className="mx-auto max-w-4xl space-y-5">
+    <div className="flex justify-end"><DesmosCalculator /></div>
     <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="eyebrow">{session.mode === 'sat' ? 'SAT Maths simulation' : session.mode.replace('-', ' ')}</p>
       <h2 className="mt-1 font-semibold">Module {session.moduleIndex + 1} of {session.moduleCount} <span className="ml-2 text-sm font-normal text-charcoal-muted">{answered}/{session.questions.length} answered</span></h2></div>
       <div className={cx('flex items-center gap-2 rounded-lg border bg-white px-4 py-2 font-semibold tnum', remaining !== null && remaining < 300 && 'border-red-200 text-red-700')} aria-label="Time remaining"><Clock className="h-4 w-4" />{remaining === null ? 'Untimed' : mmss(remaining)}</div></div>

@@ -2,6 +2,7 @@ import { NumericAnswer } from '@/components/questions/NumericAnswer'
 import { QuestionStimulus } from '@/components/questions/QuestionStimulus'
 import { QuestionSource } from '@/components/questions/QuestionSource'
 import { QuestionTools } from '@/components/questions/QuestionTools'
+import { DesmosCalculator } from '@/components/questions/DesmosCalculator'
 import { validNumeric } from '@/lib/numeric'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -222,7 +223,7 @@ export function Practice() {
       <label className="test-label max-w-xs">Question selection<select value={filter ?? ''} onChange={(e) => { const next = new URLSearchParams(searchParams); next.delete('question'); e.target.value ? next.set('filter',e.target.value) : next.delete('filter'); setSearchParams(next) }}><option value="">Adaptive practice</option><option value="unseen">Unseen questions</option><option value="incorrect">Previously incorrect</option><option value="due">Due for review</option><option value="bookmarked">Bookmarked</option></select></label>
       {saveError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">Your answer is still on screen. Saving failed: {saveError} Try submitting again when connected.</p>}
       {/* Session header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-50 text-accent-600">
             <Brain className="h-4 w-4" />
@@ -238,7 +239,8 @@ export function Practice() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <DesmosCalculator />
           {topic && (
             <Button
               variant="ghost"
