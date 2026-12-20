@@ -10,6 +10,22 @@ sys.path.insert(0,str(REPO/'backend'))
 from app.services.bkt import update_mastery,BKTParameters
 
 class ValidationTests(unittest.TestCase):
+    def test_dkt_is_causal_before_response(self):
+        try:
+            import torch
+            from dkt import DKT,sequences,predict
+        except ImportError:
+            self.skipTest('Optional PyTorch CPU dependencies are not installed')
+        import tempfile
+        torch.set_num_threads(2);torch.manual_seed(13)
+        with tempfile.TemporaryDirectory() as d:
+            a=Path(d)/'a.npz';b=Path(d)/'b.npz'
+            y=np.arange(20)%2;changed=y.copy();changed[9:]=1-y[9:]
+            for path,outcome in [(a,y),(b,changed)]:
+                np.savez(path,students=np.zeros(20,dtype=np.int64),skills=np.ones(20,dtype=np.int64),outcomes=outcome)
+            m=DKT(2);first=predict(m,sequences(a),32,.5);second=predict(m,sequences(b),32,.5)
+            np.testing.assert_array_equal(first[:10],second[:10])
+            self.assertGreater(float(np.max(np.abs(first[10:]-second[10:]))),0)
     def test_default_trace_matches_versioned_backend(self):
         rng=np.random.default_rng(31);y=rng.integers(0,2,100);skills=rng.integers(1,5,100);sid=np.zeros(100,dtype=np.int64)
         q=trace(sid,skills,y,5,DEFAULT);state=np.full(5,.25)

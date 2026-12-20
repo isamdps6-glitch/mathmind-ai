@@ -49,12 +49,17 @@ results may be published on the website. Preserve the existing BKT equations.
    Negative findings retained. Paired Monte Carlo CIs are not participant CIs.
 5. Reports/figures/transfer decision — COMPLETE; bkt-default-v1 retained.
    No validated SAT transfer; no external parameters enabled or mastery rewrite.
-   All 44 preservation hashes PASS. Eight numerical/preservation unit tests PASS.
+   All 44 preservation hashes PASS. Nine numerical/preservation tests PASS,
+   including causal DKT future-label checks. Independent skill-vocabulary audit PASS.
    New report and four standalone PNG/SVG figures at research/validation/outputs.
-6. Model Validation dashboard/API IMPLEMENTED; regression/deployment IN PROGRESS.
+6. Model Validation dashboard/API IMPLEMENTED; deployment IN PROGRESS.
    First frontend build caught an ES target mismatch (replaceAll); fixed.
    First backend test invocation omitted the local sympy path; correcting the
-   test environment before rerunning. No application test failure established.
+   test environment corrected. Full local suite: 1,222 PASS; frontend build PASS;
+   local functional script: 13/13 PASS. GitHub CI run 50601981775 at checkpoint
+   57dd45d passed SQLite, PostgreSQL and frontend/Docker production builds.
+   Extra research verification and report-link fixes are being checkpointed;
+   no fitted model or question-bank change since that verified application build.
    Production database/environment unchanged. Staging remains the initial target.
 
 ## Planned evaluation safeguards

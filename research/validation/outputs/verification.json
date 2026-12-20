@@ -14,6 +14,7 @@
     "Student partitions disjoint",
     "Strict ordered timestamp representatives",
     "10\u2013200 event eligibility",
+    "Training-only skill vocabulary independently reconstructed",
     "All four metrics independently recalculated",
     "Brier student-cluster intervals independently reproduced",
     "Default predictions match unchanged backend",

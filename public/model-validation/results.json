@@ -8971,6 +8971,7 @@
       "Student partitions disjoint",
       "Strict ordered timestamp representatives",
       "10–200 event eligibility",
+      "Training-only skill vocabulary independently reconstructed",
       "All four metrics independently recalculated",
       "Brier student-cluster intervals independently reproduced",
       "Default predictions match unchanged backend",
@@ -9058,14 +9059,14 @@
   },
   "sourceHashes": {
     "ablation.py": "7b0e5c9f885c671f5b3be706deff2f0c58cc15920df1c8f33c63825e1d7e24db",
-    "build_report.py": "b98f9379d4b596e030eade29151405e829420cff696edf94a92bde37d5d34d1f",
+    "build_report.py": "824b605602fb94820e3b81dc5750ce854f14d8d1749399d1c3f2036087cb373e",
     "dkt.py": "7d8e7dbcb2085e95f71de11618f59f8040f4dfa282c5af19bf4928b35c98b3ce",
     "evaluate.py": "21f9ff4ecc44c4765f9a07d2749e6aa313d53be32362f84242bc024cf61a62f5",
     "fetch_junyi.py": "8f2f52186067bf88b472f4868dd804eb2fc537f94fb9ae0eb158e3f8e11010ab",
     "models.py": "61ef4788a046e5998ed0f5d52b940f45a6d97a1c986fcb547177f7ca6ed6029d",
     "preprocess.py": "8bb537cbdb589d9db4cf8d57ea5f2488ca27e42f5aac378d5875b9bcf86c5142",
-    "test_validation.py": "0528c8a80fe3b7edfb7189dde342eb5cff8e2a73490befec4ef54291db85712e",
-    "verify_outputs.py": "4ba73f4b58c958a5fb94256fec53c46eac034fa960dcb9b6b8184ab3e76c70a4",
+    "test_validation.py": "923160d09701650ec6c239c62345b391efddd9534db5830583b41ddfb153a0bc",
+    "verify_outputs.py": "8b57ea2c75729592edbce076df2a7b989aeb574ce3fd1d830ed3dbd24bbeb392",
     "protocol.json": "3d3053f5e8872250a0e2eeeadbba880d4ba708b5bc58ef01ca431bc74fd5f715"
   },
   "accessStatus": [

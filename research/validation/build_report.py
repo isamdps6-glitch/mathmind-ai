@@ -87,7 +87,7 @@ def run():
       '', '## Remaining limitations and next research', '',
       *['- '+x for x in e['limitations']],
       '', 'Obtain accessible ASSISTments/KDD terms and replicate on those corpora. Repeat student splits/refits and stronger DKT tuning in a preregistered follow-up. Establish SAT skill correspondence and collect appropriately consented SAT data before parameter transfer. Validate item difficulty, fixed assessment equivalence and learning outcomes separately with qualified review and an appropriately designed participant study. This report does not establish platform effectiveness.',
-      '', '## Reproduction', '', 'See ../README.md for the pinned environment, source verification, preprocessing, training, evaluation, independent checks and publication commands. Raw files and row-level predictions are deliberately excluded from the repository.', ''
+      '', '## Reproduction', '', 'See the [reproduction instructions](https://github.com/isamdps6-glitch/mathmind-ai/blob/codex/empirical-model-validation/research/validation/README.md) for the pinned environment, source verification, preprocessing, training, evaluation, independent checks and publication commands. Raw files and row-level predictions are deliberately excluded from the repository.', ''
     ])
     (OUT/'report.md').write_text(report,encoding='utf-8')
     versions={pkg:importlib.metadata.version(pkg) for pkg in ['numpy','pandas','scipy','scikit-learn','matplotlib','numba']}

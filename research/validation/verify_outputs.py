@@ -20,6 +20,11 @@ def run(private):
     assert audit.groupby('uuid').size().between(10,200).all()
     for name,info in prep['splits'].items():
         assert len(sets[name])==info['students'];assert (audit.split==name).sum()==info['interactions']
+    vocabulary={k:i+1 for i,k in enumerate(sorted(audit.loc[audit.split=='train','ucid'].unique()))}
+    assert len(vocabulary)+1==prep['nskills']
+    for split in ['train','validation','test']:
+        expected=audit.loc[audit.split==split,'ucid'].map(vocabulary).fillna(0).to_numpy(dtype=np.int64)
+        np.testing.assert_array_equal(expected,np.load(private/(split+'.npz'))['skills'])
     raw=np.load(private/'test.npz');pred=np.load(private/'test_predictions.npz');y=pred['outcomes'];npos=y.sum();nneg=len(y)-npos
     checks=[]
     for m in result['models']:
@@ -61,7 +66,7 @@ def run(private):
         for name in checks:
             p=pred[name][mask];ys=y[mask]
             strata[label]['models'][name]=dict(accuracy=float(((p>=.5)==ys).mean()),brier=float(((p-ys)**2).mean()))
-    output=dict(status='PASS',checked_models=checks,checks=['Student partitions disjoint','Strict ordered timestamp representatives','10–200 event eligibility','All four metrics independently recalculated','Brier student-cluster intervals independently reproduced','Default predictions match unchanged backend','All 44 preservation hashes unchanged'],preserved_files=len(manifest),post_hoc_strata=strata)
+    output=dict(status='PASS',checked_models=checks,checks=['Student partitions disjoint','Strict ordered timestamp representatives','10–200 event eligibility','Training-only skill vocabulary independently reconstructed','All four metrics independently recalculated','Brier student-cluster intervals independently reproduced','Default predictions match unchanged backend','All 44 preservation hashes unchanged'],preserved_files=len(manifest),post_hoc_strata=strata)
     (HERE/'outputs/verification.json').write_text(json.dumps(output,indent=2)+'\n');print(json.dumps({k:v for k,v in output.items() if k!='post_hoc_strata'},indent=2))
 
 if __name__=='__main__':
