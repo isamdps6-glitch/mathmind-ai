@@ -3,6 +3,7 @@ from pathlib import Path
 import numpy as np
 from models import DEFAULT,trace,histories
 from ablation import increment,simulate
+from preservation import original_path
 
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]
@@ -63,7 +64,7 @@ class ValidationTests(unittest.TestCase):
         import hashlib
         root=HERE.parents[3]
         for entry in json.loads((HERE/'preservation_manifest.json').read_text()):
-            path=root/entry['path']
+            path=original_path(root,entry)
             self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),entry['sha256'],entry['path'])
 
 if __name__=='__main__':unittest.main()

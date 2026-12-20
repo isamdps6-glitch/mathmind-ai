@@ -114,6 +114,43 @@ Do not modify the manuscript or deploy external fitted parameters on the basis
 of this result. Staging is ephemeral SQLite; research artifacts are committed,
 while existing production PostgreSQL remains the durable student store.
 
+## Authorised finalisation — 20 December 2026
+
+The user approved the validation results and explicitly authorised updating the
+targeted-edit manuscript. This supersedes the earlier no-manuscript-edit boundary
+for that document only. Its original 12-page DOCX/PDF and original archive are
+preserved in outputs/research-paper-targeted/baseline-source/ outside Git.
+The frozen original manuscript digest remains unchanged; preservation checks use
+an explicit baseline-file argument instead of replacing the original hash.
+
+- Branch: codex/mathmind-finalisation. No additional dataset or website feature.
+- Existing manuscript updated directly; 17-page Word/PDF, same title/subtitle,
+  original nine main sections, body type, styles and four original image bytes.
+  Six total figures, 11 editable native equations, 18 verified references.
+  Sixteen original paragraphs updated for consistency; 229 retain their text.
+- All eight models' 32 point estimates and 32 uncertainty intervals transcribed
+  and independently checked; fitted BKT parameters, calibration, timing and
+  paired ablation findings incorporated. Original study results unchanged.
+- Microsoft Word exported the PDF; Poppler rendered all 17 pages. Every page
+  inspected; final notation change affects only page 4 and was rechecked.
+  Source diagrams/styles are byte-preserved; table/caption/reference flow fixed.
+- Current publisher v9 metadata reconfirms CC BY-NC-SA 4.0. Attribution,
+  transformations, share-alike and noncommercial publication scope recorded in
+  research/finalization/PUBLICATION_TERMS.md and publication_receipt.json.
+- Original BKT, PostgreSQL schema, question bank and fixed forms remain identical
+  to production a5a72d3. No external rows or fitted model will be deployed.
+- Root README refreshed against actual features/configuration and real results.
+  Production rollback plan records both prior Render deploy IDs and source SHA.
+- Independent empirical verifier PASS after manuscript update, with original
+  manuscript explicitly resolved to its preserved baseline; all 44 hashes PASS.
+- Final source/CI checkpoint, archive packaging, staging confirmation and
+  production promotion/verification remain in progress.
+
+Remote main contains an additional merge-only commit (6605c81) whose tree adds
+no changes relative to the common source base. Preserve this history by merging
+it into the finalisation branch before any safe fast-forward of main; never force
+push or overwrite remote work.
+
 ## Planned evaluation safeguards
 
 - Fixed student-level train/validation/test partitions; chronological histories

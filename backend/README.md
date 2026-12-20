@@ -1,8 +1,11 @@
 # MathMind AI Backend v2
 
 See [v2 implementation and API notes](../docs/UPGRADE.md). The v1 historical
-architecture below is retained for context; v2 adds 265 active items, persistent
-test/practice sessions, per-skill mastery and consent-scoped research exports.
+architecture below is retained for context; the current release has 1,000 active
+items (960 practice and 40 fixed research items), persistent test/practice
+sessions, per-skill mastery and consent-scoped research exports. See the
+[current README](../README.md) and [release safeguards](../docs/PRODUCTION_RELEASE.md).
+Original BKT defaults remain deployed; external fitted parameters are research-only.
 
 Python/FastAPI backend designed to connect to the existing MathMind AI React frontend.
 

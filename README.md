@@ -1,164 +1,163 @@
 # MathMind AI
 
-Version 2 includes 1,000 active original SAT-style items (960 practice + 40 held-out research items),
-44-question adaptive SAT Maths simulations, persistent plans, lessons, mistake reviews,
-bookmarks, numeric entry, subtopic BKT and consent-scoped research analytics/exports.
-The 960 source-mapped practice items comprise 120 authored families with eight variants each;
-they target College Board's public framework and are not official or endorsed questions.
-See [content and validation](docs/CONTENT.md), [upgrade details](docs/UPGRADE.md)
-and [recovery record](docs/RECOVERY.md).
+MathMind AI is a free SAT Mathematics practice and research platform. Goal
+setting leads into a weekly study plan, focused drills, lessons, explanations,
+mistake review and adaptive tests.
 
-An adaptive mathematics learning platform frontend. MathMind AI is a research
-product exploring whether personalised practice can identify mathematical
-weaknesses and improve learning outcomes compared with conventional practice.
+[Production website](https://mathmind-ai-6xwf.onrender.com) ·
+[Staging review](https://mathmind-staging.onrender.com) ·
+[Backend health](https://mathmind-api-tqxo.onrender.com/api/health)
 
-This repository contains the **React frontend** and a local **FastAPI backend**
-(in [`backend/`](backend/)). The backend provides SQLite persistence, Bayesian
-Knowledge Tracing (BKT) mastery updates, a transparent adaptive question
-selector and a rule-based error-category baseline. A trained machine-learning
-error classifier and the research study are separate, future milestones.
+## Learning platform
 
-> **Note on data.** With the backend running (the default — see `.env`), every
-> page is computed from recorded attempts in SQLite. If no backend is reachable,
-> the app falls back to clearly labelled synthetic *demonstration data* marked
-> with a **Demonstration data** badge. Connection failures in live mode are shown as errors, preserving your work. Demo data does not represent real
-> students, trained models or research findings.
+- **Overview and plan:** optional starting score/test date, target Math score,
+  improvement priorities, study days and available minutes. Goals and
+  user-entered official practice scores are reference points, not predictions.
+- **Question bank:** 1,000 active original items: 960 practice questions and 40
+  held-out research items. Practice covers 19 published SAT Math skills through
+  120 authored families with eight variants each. [Content validation](docs/CONTENT.md)
+  documents source mapping and numerical/symbolic checks. These are original
+  aligned items, not official or College Board-endorsed questions.
+- **Practice and review:** subtopic targeting, equivalent numeric answers,
+  diagrams/tables, concept hints, lessons, explanations, bookmarks, mistake
+  logs, unseen/incorrect filters and scheduled retries.
+- **Tests:** topic, mixed and diagnostic tests, timed or untimed, with autosave,
+  resumable sessions, results and recommendations. SAT Math simulations contain
+  44 questions in two 35-minute modules; the illustrative 14/22 routing threshold
+  is a local heuristic, not official SAT scoring.
+- **Progress:** skill accuracy, pacing, coverage and first attempts versus
+  retries. Practice accuracy is not converted into an uncalibrated SAT score.
+- **Research:** separate external model-validation charts, synthetic ablations
+  and consent-scoped participant tools. Fixed pre/post forms have 20 items each;
+  those responses do not update practice mastery. Protected administrator
+  exports use keyed pseudonyms, not a claim of irreversible anonymity.
 
-## Tech stack
+## Verified research
 
-- React 18 + TypeScript + Vite
-- Tailwind CSS
-- Lucide React (icons)
-- Recharts (charts)
-- React Router
+The official Junyi Academy v9 release supplies genuine, de-identified
+mathematics interactions under **CC BY-NC-SA 4.0**. Whole-student sampling and
+chronological preprocessing yield 79,705 interactions from 1,607 learners.
+The test set contains 12,542 interactions from 253 learners. Student partitions
+are disjoint, choices use validation data, and predictions use only earlier
+responses. Outcome-blind timestamp representatives prevent file-order leakage.
 
-## Getting started
+| Frozen predictor | Accuracy | ROC-AUC | Log loss | Brier |
+|---|---:|---:|---:|---:|
+| Global accuracy | .6789 | .5000 | .6277 | .2180 |
+| Skill accuracy | .6844 | .6601 | .5940 | .2035 |
+| Student history | .6844 | .6444 | .6012 | .2065 |
+| Student + skill history | .6915 | .6808 | .5845 | .1998 |
+| Original BKT | .4533 | .5861 | .7492 | .2772 |
+| Calibrated BKT | .6778 | .5983 | .6117 | .2111 |
+| PFA / logistic | .7016 | .7058 | .5703 | .1941 |
+| Small CPU DKT | .5654 | .5430 | .7330 | .2615 |
 
-```bash
-npm install
-npm run dev      # start the dev server (http://localhost:5173)
-npm run build    # type-check and build for production
-npm run preview  # preview the production build
-```
+The [full report](research/validation/outputs/report.md) supplies learner-cluster
+95% intervals, paired differences, calibration, runtime and interpretation.
+Pooled fitted BKT parameters [L₀,T,G,S] are
+[.664669,.053197,.382506,.152191]; they remain research results.
 
-## Features
+The platform retains **bkt-default-v1**, with [.25,.12,.20,.10]. Junyi exercise
+IDs and recorded outcomes have not established SAT-domain transfer. A stronger
+external predictor alone does not justify replacing the deployed model or
+reinterpreting historical mastery. Unsupported versions fail closed; external
+fitted parameters are not loaded by the application.
 
-| Section | What it does |
-| --- | --- |
-| **Overview** | Personalised welcome, mastery/accuracy/streak stats, topic mastery, accuracy-over-time chart, weakness indicators and recommendations. |
-| **Diagnostic Assessment** | Interactive multiple-choice assessment with selectable length, timer, question navigation, and results (accuracy, per-topic performance, strengths/weaknesses, error categories). |
-| **Practice** | One adaptive question at a time with topic/difficulty labels, immediate feedback, step-by-step explanations and a session summary. |
-| **My Progress** | Accuracy trend, mastery radar, difficulty breakdown and session history. |
-| **Learning Insights** | Error distribution (from authored distractor metadata), recurring misconceptions, weakest topics, BKT mastery changes and recommendations. |
-| **Research** | Pre/post comparisons, adaptive vs. conventional cohorts, error reduction, and engagement/completion metrics. |
+The original 60-learner study is preserved. A paired extension uses 100 seeds,
+eight policies and six tracer settings. At default settings, combined selection
+without an extra bonus changes simulated post-score by −.055/20; an assumed .25
+efficiency bonus changes it by +.410/20. External response prediction, synthetic
+outcomes and real-world educational effectiveness are distinct evidence streams.
 
-## Backend integration
+ASSISTments and KDD were reviewed for access but not analysed; their unresolved
+terms/access are documented. No additional datasets are part of finalisation.
 
-The frontend targets a Python **FastAPI** backend. All network access is centralised
-in [`src/services/api.ts`](src/services/api.ts) and typed against
-[`src/types/index.ts`](src/types/index.ts).
+## Reproduce the research
 
-Implemented endpoints (see `backend/README.md`):
+- [Frozen protocol and commands](research/validation/README.md)
+- [Dataset provenance and licence](research/validation/DATA_LICENSE.md)
+- [Final publication terms check](research/finalization/PUBLICATION_TERMS.md)
+- [Model comparison CSV](research/validation/outputs/model_comparison.csv)
+- [Figures and aggregate outputs](research/validation/outputs)
+- [Manuscript and archive guide](research/finalization/README.md)
+- [Progress and deployment checkpoints](RESEARCH_PROGRESS.md)
 
-- `GET  /api/health`
-- `GET  /api/dashboard/{student_id}`
-- `GET  /api/questions`
-- `GET  /api/next-question/{student_id}`
-- `POST /api/attempts`
-- `GET  /api/insights/{student_id}`
-- `GET  /api/sessions/{student_id}`
-- `GET  /api/research`
+Use a separate Python 3.12 research environment. Raw learner records,
+demographic files, individual predictions and trained checkpoints are excluded
+from Git and the distribution archive. Official-source fetching is explicit
+and hash-verified; no external rows enter the application database. The archive
+retains original synthetic files, fixed configurations, scripts, verified
+aggregates, figures, environment records and checksum verification.
 
-### Configuration
+Attribution: P. J. Chen, M. E. Hsieh and T. Y. Tsai (2020), Junyi Academy
+Foundation, *Junyi Academy Online Learning Activity Dataset*, version 9.
+[Publisher](https://www.kaggle.com/datasets/junyiacademy/learning-activity-public-dataset-by-junyi-academy)
+and [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Applicable derived artifacts retain attribution, identify transformations and
+use the same licence. No publisher endorsement or trademark rights are implied.
 
-Copy `.env.example` to `.env` and set:
+## Run locally
 
-```env
-VITE_API_BASE_URL=http://localhost:8000   # FastAPI base URL
-VITE_USE_MOCK_DATA=true                    # "true" forces demo data; "false" uses the API
-VITE_DEFAULT_STUDENT_ID=stu_001
-```
-
-When `VITE_USE_MOCK_DATA=false` and a reachable `VITE_API_BASE_URL` is set, the app
-calls the backend. Otherwise it serves demonstration data so the UI is fully
-navigable offline.
-
-## Where the models plug in
-
-- **Adaptive selection** — `getNextQuestion()` posts the student id (and current
-  mastery) to `/api/next-question`. The offline build uses a transparent heuristic
-  placeholder (lowest-mastery topic, difficulty scaled to mastery), clearly marked
-  as *not* a trained engine.
-- **Error classification** — `Attempt.errorCategory` carries one of four labels
-  (conceptual / calculation / misinterpretation / time-pressure). The backend
-  assigns it from **authored distractor metadata** — each wrong option in the
-  question bank is tagged with the misconception it represents — not a trained
-  ML classifier. It is left `null` when the chosen distractor has no label. The
-  offline build uses a heuristic stand-in, labelled as demonstration data.
-- **BKT** — the backend updates topic mastery with the standard BKT response and learning-transition equations. Its initial parameters are illustrative and uncalibrated. The UI's `confidence` field is an evidence-count proxy, not posterior uncertainty.
-
-## Project structure
-
-```
-src/
-  components/
-    layout/      Sidebar, Topbar, Layout, navigation config
-    ui/          Card, Button, Badge, ProgressBar, StatCard, states, DemoBadge
-  config/        env + topic/difficulty metadata
-  hooks/         useAsync data-fetching hook
-  lib/           formatting helpers
-  pages/         Overview, Diagnostic, Practice, Progress, Insights, Research
-  services/      api.ts (centralised API), mockData.ts (labelled demo data)
-  types/         shared domain interfaces
-```
-
-## Run the full application with the local backend
-
-This project now includes a `backend/` directory. Start the backend first:
+Requires Node.js 22 and Python 3.12. The frontend uses React, TypeScript, Vite,
+Tailwind and Recharts; FastAPI uses SQLite locally and PostgreSQL on Render.
 
 ```powershell
 cd backend
-py -m venv .venv
-.venv\Scripts\Activate.ps1
+python -m venv .venv
+.venv/Scripts/Activate.ps1
 python -m pip install -r requirements.txt
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
 ```
 
-In a second terminal, from the project root:
+In another terminal at the repository root:
 
 ```powershell
-npm install
+Copy-Item .env.example .env
+# In .env: VITE_USE_MOCK_DATA=false and
+# VITE_API_BASE_URL=http://localhost:8000
+npm ci
 npm run dev
 ```
 
-The root `.env` is configured with `VITE_USE_MOCK_DATA=false` and points to `http://localhost:8000`. If you want to use the frontend without starting the backend, change it to `VITE_USE_MOCK_DATA=true` and restart Vite.
+For labelled demonstration mode set `VITE_USE_MOCK_DATA=true`. Live connection
+failures display errors and preserve work; they do not silently replace real
+activity with synthetic data. Keep `.env` files local.
 
-Backend API documentation: http://127.0.0.1:8000/docs
+## Verification and deployment
 
-See `backend/README.md` for endpoint details, model limitations and research caveats.
+```powershell
+# From backend/ with its app environment activated:
+python -m pip install -r requirements-test.txt
+python -m pytest -q
 
-## Deployment
+# From repository root:
+npm ci
+npm run build
+```
 
-Production deploys to Render (frontend → Static Site, backend → Web Service,
-PostgreSQL in production, SQLite locally). See [`DEPLOYMENT.md`](DEPLOYMENT.md)
-for the blueprint (`render.yaml`) and exact step-by-step dashboard instructions,
-including how to enable per-student data isolation before real participants.
+GitHub CI runs the full backend suite on SQLite and PostgreSQL 16, the frontend
+production build and the complete staging Docker build. The validated release
+passed **1,222 tests per database**, nine research checks, deployed functional
+and publication checks, and real-browser desktop/mobile workflows.
 
-## Research & project-integrity rules (Part C)
+[Production and rollback safeguards](docs/PRODUCTION_RELEASE.md) preserve the
+existing Render services, PostgreSQL database, environment and student records.
+This release changes no database schema, question bank, fixed form or BKT
+equation. Rollback uses the pinned prior application revision without resetting
+the database. See [DEPLOYMENT.md](DEPLOYMENT.md) for infrastructure details.
 
-The `research/` directory contains tooling for **synthetic** study data only.
-These rules are mandatory:
+The existing public deployment uses a **shared demonstration profile**; use
+example goals/scores there. An approved participant deployment must use the
+existing per-student token gate and privately issued tokens. Never compile a
+shared administrator or participant secret into frontend assets. Research
+administrator credentials remain server-side. Production promotion preserves
+the existing environment.
 
-- **Synthetic data is never inserted into the live application database.** The
-  analysis pipeline reads CSVs from `research/synthetic_data/` and writes only
-  to `research/analysis/outputs/`; it never touches `mathmind.db` or Postgres.
-- **Synthetic and (future) real research data are kept completely separate.**
-- **Simulated results are never presented as genuine findings.** Every output
-  is labelled `SYNTHETIC — NOT REAL RESEARCH DATA`.
-- **Existing database records are never deleted or reset.**
-- **Do not deploy with real participant data** until the data-isolation gate
-  (`MATHMIND_REQUIRE_AUTH=true` + per-student tokens) is enabled — see
-  `DEPLOYMENT.md` §4.
+## Repository guide
 
-See [`research/analysis/README.md`](research/analysis/README.md) to run the
-synthetic analysis.
+`src/` contains the frontend; `backend/` contains the API, persistence and tests.
+`research/analysis/` and the original synthetic folders preserve the initial
+study. `research/validation/` holds the empirical/ablation release;
+`research/finalization/` holds manuscript tooling and publication/archive notes.
+[UPGRADE.md](docs/UPGRADE.md) and [RECOVERY.md](docs/RECOVERY.md) retain the
+implementation and recovery history.

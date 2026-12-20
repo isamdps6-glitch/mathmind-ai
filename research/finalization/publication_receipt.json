@@ -1,0 +1,10 @@
+{
+  "checked": "2026-12-20",
+  "publisher": "junyiacademy",
+  "version": 9,
+  "license": "CC BY-NC-SA 4.0",
+  "metadata_source": "https://www.kaggle.com/api/v1/datasets/view/junyiacademy/learning-activity-public-dataset-by-junyi-academy",
+  "metadata_sha256": "311634cb197692c3531113234894b638dc1f018d5b1edf3aa1dd4374bcbc4e74",
+  "legal_code": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en",
+  "publication_scope": "Noncommercial aggregate research; attribution/share-alike and transformation notice; no raw rows or external trained model deployed"
+}

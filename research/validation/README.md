@@ -47,6 +47,12 @@ original workspace manifest. On another machine, verify repository entries
 against the original release/checkpoint and provide the separately preserved
 manuscript at its recorded relative path; do not fabricate a replacement hash.
 An absent external manuscript should be reported as unverifiable, not a pass.
+The finalisation phase explicitly authorised a manuscript revision. Preserve
+the original 12-page source separately, then set
+`MATHMIND_BASELINE_MANUSCRIPT` to that original file (or use the independent
+verifier's `--baseline-manuscript` argument). The frozen original SHA-256 must
+still match; this option never substitutes the revised manuscript's digest.
+All other preservation entries retain their original locations.
 To run portable numerical tests without this local-only preservation check:
 
 ```powershell

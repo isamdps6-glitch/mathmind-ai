@@ -7,10 +7,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy.stats import rankdata
+from preservation import original_path
 
 HERE=Path(__file__).resolve().parent
 
-def run(private):
+def run(private,baseline_manuscript=None):
     result=json.loads((HERE/'outputs/empirical.json').read_text());prep=result['preprocessing']
     audit=pd.read_csv(private/'ordering_audit.csv',dtype={'uuid':str,'ucid':str,'upid':str})
     sets={s:set(audit.loc[audit.split==s,'uuid']) for s in ['train','validation','test']}
@@ -55,7 +56,7 @@ def run(private):
     np.testing.assert_allclose(expected,pred['bkt_default'],atol=1e-12)
     manifest=json.loads((HERE/'preservation_manifest.json').read_text());root=HERE.parents[3]
     for entry in manifest:
-        assert hashlib.sha256((root/entry['path']).read_bytes()).hexdigest()==entry['sha256'],entry['path']
+        assert hashlib.sha256(original_path(root,entry,baseline_manuscript).read_bytes()).hexdigest()==entry['sha256'],entry['path']
     # Describe first-encounter/repeat differences post hoc; no retuning.
     encountered=set();cold=[]
     for sid,k in zip(raw['students'],raw['skills']):
@@ -70,4 +71,4 @@ def run(private):
     (HERE/'outputs/verification.json').write_text(json.dumps(output,indent=2)+'\n');print(json.dumps({k:v for k,v in output.items() if k!='post_hoc_strata'},indent=2))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--private',type=Path,required=True);run(p.parse_args().private)
+    p=argparse.ArgumentParser();p.add_argument('--private',type=Path,required=True);p.add_argument('--baseline-manuscript',type=Path);a=p.parse_args();run(a.private,a.baseline_manuscript)

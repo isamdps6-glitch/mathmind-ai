@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "pages": 17,
+  "renderer": "Microsoft Word PDF export; Poppler page rendering",
+  "original_figures_byte_preserved": 4,
+  "final_figures": 6,
+  "styles_byte_preserved": true,
+  "original_main_sections_preserved": [
+    "I. INTRODUCTION",
+    "II. LITERATURE REVIEW",
+    "III. THEORETICAL FRAMEWORK",
+    "IV. SYSTEM DESIGN AND IMPLEMENTATION",
+    "V. RESEARCH METHODOLOGY",
+    "VI. RESULTS AND ANALYSIS",
+    "VII. DISCUSSION",
+    "VIII. LIMITATIONS AND FUTURE WORK",
+    "IX. CONCLUSION"
+  ],
+  "native_editable_equations": 11,
+  "references": 18,
+  "empirical_point_estimates_checked": 32,
+  "empirical_intervals_checked": 32,
+  "ablation_rows_checked": 8,
+  "source_sha256": "52fcc2bdd9d5c0cee458115382ad1ededbefd53e3b252402692ec1e7d171499a",
+  "docx_sha256": "3ed028517a312d63159e39c4f8851f94b7323ccd923f064aca5aa67bff930a91",
+  "pdf_sha256": "53342a7af402c729b8826f2caa91e1a66e1aeb8d9c3684e823848ee73c1489e4",
+  "note": "Original manuscript preserved in a separate baseline copy; user authorised this revision during finalisation."
+}
