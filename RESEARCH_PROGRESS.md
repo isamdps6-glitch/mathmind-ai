@@ -176,8 +176,6 @@ Remote main's merge-only commit (6605c81) was merged without file changes into
 the finalisation branch, preserving its history. Both main and the existing
 production branch were safely fast-forwarded; no force push was used.
 
-## Planned evaluation safeguards
-
 ## Authorised individual-account follow-up — 20 December 2026
 
 The user explicitly requested individual student sign-in and authorised relaying
@@ -201,10 +199,22 @@ archive, empirical/synthetic output, question or BKT equation is changed.
   Focused account/token suite after follow-up safeguards: 32 PASS.
   Production frontend build PASS. Local socket HTTP attempts were blocked by
   host loopback connectivity; no successful local HTTP check is claimed.
-- Remaining: final CI on SQLite/PostgreSQL, staging HTTP/browser workflows,
-  verified production promotion and production account/database checks.
+- Application checkpoint 1f7a640 is LIVE on staging
+  (dep-dcjtemou01pc73ej99e0). CI runs 50631021010 and 50631020575 PASS on
+  SQLite/PostgreSQL (1,250 tests each), frontend production and Docker builds.
+- Staging checks PASS: ten account lifecycle/isolation checks, all 13 existing
+  functional checks (including fixed forms/exports) under an individual account,
+  and five publication/admin-boundary checks. The smoke script now selects an
+  active bank question instead of retired alg_001 and reuses HTTP connections
+  to avoid host DNS flakiness; no application correction was required.
+- Browser PASS: registration/recovery-code acknowledgement, fresh onboarding,
+  goal/focus/routine generation, refresh, test answer autosave/reload, sign-out,
+  return sign-in, server-stored profile edit/reload and sign-out all. Mobile
+  width is bounded (375px document within 390px viewport); no console errors.
+  Browser QA is signed out, and the temporary viewport override was reset.
+- Final source checkpoint/CI and production promotion/checks remain pending.
 
-### Frozen evaluation safeguards
+## Frozen evaluation safeguards
 
 - Fixed student-level train/validation/test partitions; chronological histories
   within each learner. Freeze global parameters before testing. Predictions use

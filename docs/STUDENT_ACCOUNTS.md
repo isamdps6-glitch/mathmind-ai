@@ -69,6 +69,16 @@ the exact verified application revision through the existing production branch.
 Use read-only checks for existing production learners; any account smoke data
 must be newly registered and labelled QA, outside research enrolment.
 
+```powershell
+# With backend dependencies installed, from the repository root:
+python backend/scripts/verify_accounts_deployment.py https://mathmind-staging.onrender.com
+python backend/scripts/verify_deployment.py https://mathmind-staging.onrender.com --full-staging
+python backend/scripts/verify_validation_deployment.py https://mathmind-staging.onrender.com
+# Production: account smoke uses only two new QA accounts, never existing rows.
+python backend/scripts/verify_accounts_deployment.py https://mathmind-api-tqxo.onrender.com
+python backend/scripts/verify_deployment.py https://mathmind-api-tqxo.onrender.com --frontend https://mathmind-ai-6xwf.onrender.com
+```
+
 Prefer a forward fix or rollback to a verified **account-enforcing** revision.
 Do not roll back to the earlier anonymous-demo artifact with its original auth
 setting: that could reopen access to student data. If an older artifact is

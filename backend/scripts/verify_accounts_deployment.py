@@ -7,27 +7,27 @@ import argparse
 import json
 import secrets
 from pathlib import Path
-from urllib.error import HTTPError
-from urllib.request import Request, urlopen
 from uuid import uuid4
+import httpx
 
 
 def verify(base):
+    with httpx.Client(base_url=base.rstrip('/'), timeout=60, transport=httpx.HTTPTransport(retries=2)) as client:
+        return run_checks(base, client)
+
+
+def run_checks(base, client):
     base = base.rstrip('/')
     checks = []
     def call(path, method='GET', body=None, token=None, expected=200):
-        req = Request(base+path,method=method,data=json.dumps(body).encode() if body is not None else None,
-                      headers={'Content-Type':'application/json',**({'X-Student-Token':token} if token else {})})
-        try:
-            with urlopen(req,timeout=60) as response:
-                status=response.status; data=json.load(response)
-                assert response.headers.get('Cache-Control') == 'no-store'
-        except HTTPError as exc:
-            status=exc.code; data=json.load(exc)
+        response=client.request(method,path,json=body,headers={'X-Student-Token':token} if token else {})
+        status=response.status_code; data=response.json()
+        assert response.headers.get('Cache-Control') == 'no-store'
         assert status == expected, (method,path,status,expected)
         return data
     assert call('/api/health')['studentAuth'] == 'accounts_required'
     checks.append('Mandatory account enforcement enabled')
+    qid=call('/api/questions?count=1')[0]['id']
     live_sessions=[]
     try:
         password=secrets.token_urlsafe(24)
@@ -46,13 +46,13 @@ def verify(base):
             call(f'/api/{endpoint}/{aid}',token=second['token'],expected=403)
         checks.append('Anonymous and cross-account reads denied on all principal learner surfaces')
         call('/api/study/'+aid+'/settings','PUT',{'goalScore':770},token=second['token'],expected=403)
-        call('/api/attempts','POST',{'studentId':aid,'questionId':'alg_001','selectedOptionId':'a','timeSpentSeconds':10},token=second['token'],expected=403)
-        call('/api/bookmarks/'+aid+'/alg_001','PUT',{'active':True},token=second['token'],expected=403)
+        call('/api/attempts','POST',{'studentId':aid,'questionId':qid,'selectedOptionId':'a','timeSpentSeconds':10},token=second['token'],expected=403)
+        call('/api/bookmarks/'+aid+'/'+qid,'PUT',{'active':True},token=second['token'],expected=403)
         checks.append('Cross-account plan, answer and bookmark writes denied')
         call('/api/study/'+aid+'/settings','PUT',{'goalScore':770},token=token)
-        call('/api/bookmarks/'+aid+'/alg_001','PUT',{'active':True},token=token)
+        call('/api/bookmarks/'+aid+'/'+qid,'PUT',{'active':True},token=token)
         assert call('/api/study/'+bid,token=second['token'])['settings']['goalScore'] != 770
-        assert not call('/api/bookmarks/'+bid+'/alg_001',token=second['token'])['bookmarked']
+        assert not call('/api/bookmarks/'+bid+'/'+qid,token=second['token'])['bookmarked']
         checks.append('Saved goals and bookmarks remain isolated')
         test=call('/api/tests/'+aid,'POST',{'mode':'mixed','count':5},token=token,expected=201)
         call('/api/tests/'+aid+'/'+test['id'],token=second['token'],expected=403)
@@ -61,7 +61,7 @@ def verify(base):
         login=call('/api/auth/login','POST',{'username':username,'password':password})
         live_sessions.append(login['token'])
         assert call('/api/study/'+aid,token=login['token'])['settings']['goalScore'] == 770
-        assert call('/api/bookmarks/'+aid+'/alg_001',token=login['token'])['bookmarked']
+        assert call('/api/bookmarks/'+aid+'/'+qid,token=login['token'])['bookmarked']
         checks.append('Independent login reads the same persisted personal work')
         new_password=secrets.token_urlsafe(24)
         recovery={'username':username,'password':new_password,'recoveryCode':account['recoveryCode']}
