@@ -78,6 +78,42 @@ results may be published on the website. Preserve the existing BKT equations.
 - A reusable read-only research publication/access-control smoke script added.
   Final staging verification will be recorded after this checkpoint deploys.
 
+## Final verified review release
+
+- Deployed application commit **f315d89efee03dd45da818a3ccf50f16e509faed**.
+  Render staging deploy **dep-dcjp75gn74is739976p0** is LIVE.
+  Review: https://mathmind-staging.onrender.com/research
+- Final CI **50602739071** PASS: all 1,222 backend tests on SQLite and all
+  1,222 on PostgreSQL, frontend production build and complete Docker build.
+- Final deployed HTTP checks PASS: 13 functional checks plus five publication
+  and administrator-access checks. Missing/invalid admin credentials rejected.
+- Real browser PASS on final release: example-score onboarding and generated
+  weekly plan, hint/bookmark, wrong answer/explanation, saved session, mistake
+  filtering, successful retry, diagnostic autosave/flag/submit/results and
+  recommendations. Research controls/charts render; no console errors.
+  At 390px, page width stays within viewport and both wide tables have bounded,
+  keyboard-focusable scroll regions. Viewport override reset after testing.
+- Unchanged production read-only checks PASS: frontend/assets/routes, public
+  question/lesson inventory and PostgreSQL-connected health. No production
+  deploy, database migration, environment change or student write performed.
+- BKT source, question bank, original research and manuscript hashes remain
+  preserved (44-file verification). No external row-level data is in Git or
+  the platform DB. bkt-default-v1 remains the only enabled model.
+- Evidence/report bundle: workspace outputs/model-validation/. Detailed
+  methodology and results are also in research/validation/outputs/report.md.
+
+### Explicit remaining research limitations
+
+The implemented Junyi benchmark and simulation publication are verified. The
+requested ASSISTments/KDD replications remain BLOCKED by unverified full terms
+and/or access, not completed. No validated SAT-domain transfer, independent
+educator validation, participant intervention effect or learning-gain claim is
+established. DKT is a limited five-epoch CPU comparison; additional tuning and
+multi-split/refit uncertainty belong in a separately frozen follow-up protocol.
+Do not modify the manuscript or deploy external fitted parameters on the basis
+of this result. Staging is ephemeral SQLite; research artifacts are committed,
+while existing production PostgreSQL remains the durable student store.
+
 ## Planned evaluation safeguards
 
 - Fixed student-level train/validation/test partitions; chronological histories
