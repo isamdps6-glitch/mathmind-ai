@@ -1,104 +1,106 @@
-# MathMind AI Backend v2
+# MathMind AI backend
 
-See [v2 implementation and API notes](../docs/UPGRADE.md). The v1 historical
-architecture below is retained for context; the current release has 1,000 active
-items (960 practice and 40 fixed research items), persistent test/practice
-sessions, per-skill mastery and consent-scoped research exports. See the
-[current README](../README.md) and [release safeguards](../docs/PRODUCTION_RELEASE.md).
-Original BKT defaults remain deployed; external fitted parameters are research-only.
-Individual sign-in and server-enforced record isolation are now mandatory;
-see [student accounts](../docs/STUDENT_ACCOUNTS.md) and the
-[verified deployment record](../docs/STUDENT_ACCOUNTS_RELEASE.json).
+The completed FastAPI backend powers the [live platform](https://mathmind-ai-6xwf.onrender.com),
+with individual student accounts, study plans, adaptive practice, tests, mastery,
+review and research tools. It uses SQLite locally and the existing PostgreSQL
+database in production. See the [project README](../README.md) and
+[documentation index](../docs/README.md) for the full release.
 
-Python/FastAPI backend designed to connect to the existing MathMind AI React frontend.
+## Setup
 
-## What v1 includes
-
-- FastAPI endpoints matching the frontend API service.
-- SQLite persistence for students, questions, attempts and topic mastery.
-- 16 original starter mathematics questions across the four frontend domains.
-- Bayesian Knowledge Tracing (BKT) mastery updates after every submitted attempt.
-- A transparent adaptive selector using current BKT mastery, topic and difficulty.
-- A conservative error-category baseline using authored distractor labels. It only classifies a wrong answer when the selected distractor has an explicitly assigned label; otherwise it returns `null`.
-- Dashboard and learning-insight aggregates based on recorded attempts. The displayed `confidence` value is only a simple evidence-count proxy (`n / (n + 5)`), not a calibrated BKT uncertainty estimate.
-- Research endpoint returns empty/zero aggregates until real study data exists. It does not fabricate experimental results.
-
-## Important research limitations
-
-1. BKT parameters (`p_init`, `p_learn`, `p_guess`, `p_slip`) are initial illustrative defaults, not fitted or validated. They must be calibrated and evaluated using suitable labelled longitudinal data.
-2. Error labels are authored metadata for selected distractors, not predictions from a trained ML classifier. A trained classifier is a later milestone and requires an ethically collected, labelled dataset.
-3. The frontend now sends explicit practice/test session boundaries. `/api/sessions/{student_id}` returns recorded sessions and persisted result summaries.
-4. `/api/research` reports no participants and no results until an approved study is conducted and data is entered.
-5. Question answers are mathematically checked. Difficulty labels and research forms are uncalibrated, and the material is not official SAT content.
-6. The v1 backend had no account system. The current release supersedes that
-   limitation with individual accounts and authenticated student ownership.
-
-## Setup on Windows (PowerShell)
-
-Open a terminal in this `backend` folder:
+Use Python 3.12. From this `backend/` directory:
 
 ```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-uvicorn app.main:app --reload
+python -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe -m uvicorn app.main:app --reload
 ```
 
-If PowerShell blocks activation, run this for the current terminal only, then activate again:
+On macOS/Linux use `.venv/bin/python` instead. Defaults create a local
+`backend/mathmind.db`; never point local testing at production. Optional settings
+are documented in [.env.example](.env.example). If using that file, copy it to
+`.env` and pass `--env-file .env` to Uvicorn. Keep real environment files private.
+
+- Local API documentation: <http://localhost:8000/docs>.
+- Local health: <http://localhost:8000/api/health>.
+- Frontend root `.env`: `VITE_API_BASE_URL=http://localhost:8000` and
+  `VITE_USE_MOCK_DATA=false`; then run `npm ci` and `npm run dev` at the repo root.
+
+Create a new account through the website. Save the displayed recovery code.
+No shared default student's history is assigned to a registration.
+
+## Configuration and ownership
+
+| Setting | Purpose |
+|---|---|
+| `MATHMIND_DATABASE_URL` / `DATABASE_URL` | Explicit database URL / Render fallback; SQLite when neither is set |
+| `MATHMIND_CORS_ORIGINS` | Comma-separated allowed frontend origins; local default `http://localhost:5173` |
+| `MATHMIND_SECRET_KEY` | Existing server secret for legacy research credentials and export-key fallback; keep stable |
+| `MATHMIND_RESEARCH_TOKEN` | Separate research administrator credential, server-side |
+| `MATHMIND_EXPORT_KEY` | Stable keyed pseudonyms for consent-scoped exports |
+| `MATHMIND_KT_MODEL` | `bkt-default-v1`; unsupported model versions fail closed |
+| `MATHMIND_REQUIRE_AUTH` | Legacy participant setting; false does **not** disable account ownership |
+| `MATHMIND_ALLOW_UNAUTHENTICATED_DEMO` | Disposable local fixtures only; false by default and forbidden on Render |
+
+Student requests carry their individual session in `X-Student-Token`. The API
+checks both authenticated student ownership and test/practice session ownership,
+including IDs supplied in request bodies. Passwords use Argon2id; random sessions
+expire after eight hours and can be revoked. Recovery consumes and replaces its
+code and revokes old sessions. Auth timestamps use PostgreSQL double precision.
+Profiles persist server-side; cohort and administrator access cannot be changed
+through a student profile. [Account design and rollback](../docs/STUDENT_ACCOUNTS.md)
+documents the full contract and legacy participant compatibility.
+
+## API groups
+
+| Area | Principal endpoints |
+|---|---|
+| Public health/content | `GET /api/health`, `/api/questions`, `/api/question-bank`, `/api/lessons` |
+| Accounts | `POST /api/auth/register`, `/login`, `/recover`, `/logout`, `/logout-all`, `/participant`; `GET /api/auth/me`; `PUT /api/auth/profile` |
+| Personal learning | `/api/dashboard/{student_id}`, `/api/skills/{student_id}`, `/api/next-question/{student_id}`, `POST /api/attempts` |
+| Tests | `POST /api/tests/{student_id}`; load, autosave and submit under `/api/tests/{student_id}/{session_id}` |
+| Practice sessions | `/api/practice-sessions/{student_id}` and session `/end` |
+| Plan/review | `/api/study/{student_id}`, `/settings`, `/introduction`, `/analytics`; `/api/review/{student_id}` and `/api/bookmarks/{student_id}/{question_id}` |
+| Personal research | `/api/research/consent/{student_id}` and `/api/research/export/{student_id}` |
+| Administrator research | `/api/research-admin/analytics`, `/export`, `/calibration`, with separate administrator authentication |
+| Public model validation | `GET /api/model-validation`; aggregate research only |
+
+Use the generated OpenAPI documentation for payloads and endpoint methods.
+Obtain item IDs from the active question API rather than copying retired starter
+IDs. The bank has 960 active practice items and 40 held-out research items;
+historical question rows remain available to their recorded attempts.
+
+## Models and research
+
+The original BKT equations and defaults `[.25,.12,.20,.10]` remain deployed.
+Skill evidence counts and cold-start priors are displayed without claiming
+calibrated mastery probabilities. The error-category baseline uses authored
+distractor metadata; it is not a trained misconception classifier. Practice
+accuracy is not converted into an official SAT score.
+
+External fitted BKT, PFA and DKT artifacts are research-only. The application
+loads verified aggregate results, not raw external learners or fitted model
+checkpoints. Original simulations, empirical prediction results and participant
+activity remain separate; only consent-scoped records enter research exports.
+See the [research index](../research/README.md).
+
+## Tests and deployment
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+# From backend/, with the app environment activated:
+python -m pip install -r requirements-test.txt
+python -m pytest -q
 ```
 
-If `py` is not recognised, install Python 3.11 or 3.12 from https://www.python.org/downloads/ and select **Add Python to PATH** during setup.
+Tests allocate disposable databases; they do not reset or seed the live database.
+GitHub CI runs both SQLite and PostgreSQL 16: **1,251 SQLite passes plus one
+PostgreSQL-only skip**, and **1,252 PostgreSQL passes** at the verified application
+checkpoint. The frontend and complete staging image also build in CI.
 
-API docs: http://127.0.0.1:8000/docs
-Health check: http://127.0.0.1:8000/api/health
-
-## Connect the existing frontend
-
-In the frontend root `.env`, set:
-
-```env
-VITE_API_BASE_URL=http://localhost:8000
-VITE_USE_MOCK_DATA=false
-```
-
-Restart the Vite dev server after changing `.env`:
-
-```powershell
-npm run dev
-```
-
-The existing frontend `src/services/api.ts` expects the endpoints implemented here. It can continue using its mock data by setting `VITE_USE_MOCK_DATA=true`.
-
-## Main endpoints
-
-- `GET /api/health`
-- `GET /api/dashboard/{student_id}`
-- `GET /api/questions?count=9`
-- `GET /api/next-question/{student_id}?topic=algebra&exclude=alg_001,alg_002`
-- `POST /api/attempts`
-- `GET /api/insights/{student_id}`
-- `GET /api/sessions/{student_id}`
-- `GET /api/research`
-- `GET /api/assessment/sample`
-
-Example attempt body:
-
-```json
-{
-  "studentId": "stu_001",
-  "questionId": "alg_001",
-  "selectedOptionId": "a",
-  "timeSpentSeconds": 42
-}
-```
-
-## Run tests
-
-```powershell
-python -m pytest
-```
-
-The SQLite database file (`mathmind.db`) is created automatically in this folder and is ignored by Git.
+Production uses the existing Render service rooted at `backend/`, with
+`pip install -r requirements.txt` and
+`python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
+Read [deployment](../DEPLOYMENT.md) before promotion. Keep existing database,
+environment values and student records; never replace them to resolve a build.
+Account schema additions are idempotent, and only the new auth timestamp columns
+are widened when upgrading the early account schema.

@@ -1,123 +1,101 @@
-# Deploying MathMind AI on Render
+# MathMind AI deployment
 
-This repo is configured for Render with a Blueprint (`render.yaml`):
+The completed project is deployed on the existing Render services in the
+user-confirmed **isam’s workspace**. Update those resources in place; do not
+provision a replacement database or overwrite existing environment values.
 
-- **Frontend** (React + Vite) → Render **Static Site**
-- **Backend** (FastAPI) → Render **Web Service**
-- **Database** → Render **managed PostgreSQL** in production; **SQLite** stays
-  the default locally (no code changes needed to switch — it is driven by the
-  `MATHMIND_DATABASE_URL` / `DATABASE_URL` env var).
+| Service | URL | Source/build |
+|---|---|---|
+| Production frontend | [MathMind AI](https://mathmind-ai-6xwf.onrender.com) | `deploy/render-postgres`, repo root, `npm ci && npm run build`, publish `dist` |
+| Production API | [Health](https://mathmind-api-tqxo.onrender.com/api/health) | `deploy/render-postgres`, root `backend`, `pip install -r requirements.txt` |
+| Isolated staging | [Staging](https://mathmind-staging.onrender.com) | `codex/mathmind-upgrade`, `Dockerfile.staging`, ephemeral SQLite |
 
-> Existing production services must be updated in place. Preserve the PostgreSQL
-> database, all existing environment values and student records. The isolated
-> staging deployment uses `Dockerfile.staging`; see [v2 deployment notes](docs/UPGRADE.md).
+The API start command is
+`python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
+Production keeps its existing PostgreSQL connection. Staging never connects to
+that database; its review data may disappear on redeploy.
 
----
+## Repository paths and configuration
 
-## 0. Repository layout (read this — it explains the earlier error)
+The repository root contains `render.yaml`, `package.json`, `src/` and `backend/`.
+For a service created directly in Render, use **`backend` for the API Root
+Directory**, and the repository root for the static frontend. For a fresh
+Blueprint setup, locate `render.yaml` at the repository root; its per-service
+`rootDir` values already select the correct directories. There is no
+`mathmind_ai_full/` prefix in GitHub. Do not layer that obsolete prefix onto
+either service path.
 
-**The GitHub repo root *is* the app root.** `render.yaml`, `backend/`,
-`package.json`, `src/` all live directly at the top of the repo
-(`isamdps6-glitch/mathmind-ai`). There is **no `mathmind_ai_full/` folder inside
-the repo** — that name is only the local working-directory on one machine.
+The existing frontend uses `VITE_API_BASE_URL` for the API and
+`VITE_USE_MOCK_DATA=false`. The backend allows the frontend origin through
+`MATHMIND_CORS_ORIGINS`. Vite values are build-time settings, so a deliberate
+frontend configuration change needs a rebuild. No configuration change is
+needed for this completed release.
 
-Therefore **every Root Directory field in Render must be left BLANK** (repo
-root). `render.yaml` already points each service at the right subpath:
+Keep the database URL, server secret, export key, research administrator token,
+existing CORS origins and participant configuration stable. Never put account,
+participant or administrator credentials in a `VITE_` variable. Individual
+accounts are mandatory independently of the legacy `MATHMIND_REQUIRE_AUTH`
+setting. The anonymous fixture bypass is forbidden on hosted services.
 
-| Service        | `render.yaml` `rootDir` | resolves to (in repo)          |
-|----------------|-------------------------|--------------------------------|
-| `mathmind-api` | `backend`               | `<repo>/backend` ✅            |
-| `mathmind-web` | `.`                     | `<repo>/` (frontend) ✅        |
+## Promotion
 
-> ### ⚠️ Cause of `Root directory "backend" does not exist` / `mathmind_ai_full/backend`
-> A **Root Directory override of `mathmind_ai_full`** was set in the Render UI
-> (an earlier version of this guide wrongly instructed that). Render then
-> prepends it to the blueprint's `rootDir: backend`, producing the nonexistent
-> path `mathmind_ai_full/backend`. **Fix = remove that override** (see §1B).
+1. Work on a separate branch and preserve remote history. Run the backend suites
+   on SQLite/PostgreSQL, frontend production build and complete Docker build.
+2. Fast-forward the existing staging branch to the tested revision. Its push
+   triggers automatic deployment; do not issue a duplicate trigger.
+3. Wait for the intended staging deploy to become live. Run the staging checks
+   below and inspect onboarding, practice, test saving, return sign-in and
+   mobile layout in a browser.
+4. Fast-forward `main` and `deploy/render-postgres` to the approved, tested
+   source. Keep an account-enforcing release tag as the rollback floor.
+5. Wait for **both** production services to become live at the intended commit.
+   Check API/database health, frontend assets/routes, authenticated isolation
+   and browser flows before reporting completion.
 
-- The code is committed on branch **`deploy/render-postgres`** and pushed to
-  GitHub. Nothing secret is committed; secrets are set in the Render dashboard.
+An accepted push or build trigger is not a verified deployment. The
+[project status](docs/PROJECT_STATUS.md) and
+[account release receipt](docs/STUDENT_ACCOUNTS_RELEASE.json) retain evidence.
 
----
+## Verification commands
 
-## 1A. Create the Blueprint (fresh setup)
+With backend dependencies installed, run from the repository root:
 
-1. Render Dashboard → **New +** → **Blueprint**.
-2. Connect the GitHub repo `isamdps6-glitch/mathmind-ai`, branch
-   `deploy/render-postgres`.
-3. **Leave Root Directory BLANK.** `render.yaml` is at the repo root, which is
-   where Render requires it. Do **not** type `mathmind_ai_full` anywhere.
-4. Render detects three resources: `mathmind-db`, `mathmind-api`,
-   `mathmind-web`. Click **Apply**. The DB connection string is injected into
-   the backend automatically (`MATHMIND_DATABASE_URL` ← `mathmind-db`).
+```powershell
+# Full writes and fixed research-form/export checks: isolated staging only.
+python backend/scripts/verify_deployment.py https://mathmind-staging.onrender.com --full-staging
+python backend/scripts/verify_accounts_deployment.py https://mathmind-staging.onrender.com
+python backend/scripts/verify_validation_deployment.py https://mathmind-staging.onrender.com
 
-The backend creates its tables and seeds questions automatically on first boot
-(FastAPI lifespan → `init_db()` + `seed_questions()`), so no manual migration
-is required.
+# Production public/read-only checks.
+python backend/scripts/verify_deployment.py https://mathmind-api-tqxo.onrender.com --frontend https://mathmind-ai-6xwf.onrender.com
+python backend/scripts/verify_validation_deployment.py https://mathmind-api-tqxo.onrender.com --frontend https://mathmind-ai-6xwf.onrender.com
 
-## 1B. Fix an EXISTING blueprint that shows `mathmind_ai_full/backend`
+# Optional production account lifecycle smoke: two NEW labelled QA accounts only.
+python backend/scripts/verify_accounts_deployment.py https://mathmind-api-tqxo.onrender.com
+```
 
-Correct the existing services in place under Settings → Root Directory:
+Production health must report `status: ok`, `database: postgres` and
+`studentAuth: accounts_required`. Missing authentication and cross-account IDs
+must be rejected. Keep production checks read-only for existing learners; never
+submit answers or research consent on their behalf. Synthetic QA registrations
+are separate from research enrolment and their sessions are revoked after checks.
 
-- `mathmind-api`: `backend` (no `mathmind_ai_full` prefix).
-- Frontend static site: blank (repository root).
+## Database and rollback safeguards
 
-Redeploy after correcting the paths. If a Blueprint sync restores a bad override,
-correct the Blueprint setting as well. Do not delete/recreate the PostgreSQL
-database or reset student records to fix a build-directory issue.
+Startup idempotently seeds the unchanged question bank and adds missing tables.
+The account release adds three auth tables and widens only early auth epoch
+columns to double precision. It does not rewrite existing learner attempts,
+mastery, consent or fixed assessment records. No database reset, dump or restore
+is required for normal deployment.
 
----
+Prefer a forward fix or a verified **account-enforcing** rollback revision.
+`mathmind-student-accounts-verified-20261220` pins the tested account implementation.
+Do not restore the older anonymous-demo artifact with its old auth setting
+against current records. [Student account rollback rules](docs/STUDENT_ACCOUNTS.md)
+explain the guarded historical fallback. Preserve all PostgreSQL records and
+environment values, including newly created accounts and sessions.
 
-## 2. Wire the two cross-URLs (one-time, after first deploy)
-
-The frontend and backend URLs are only known after creation, so two env vars
-are marked `sync: false` and must be filled in:
-
-1. **Backend** (`mathmind-api`) → Environment → set
-   `MATHMIND_CORS_ORIGINS` = the static site URL,
-   e.g. `https://mathmind-web.onrender.com` (no trailing slash). Save → redeploy.
-2. **Frontend** (`mathmind-web`) → Environment → set
-   `VITE_API_BASE_URL` = the backend URL,
-   e.g. `https://mathmind-api.onrender.com`. Save → **Clear build cache &
-   deploy** (Vite bakes env vars at build time, so a rebuild is required).
-
-`VITE_USE_MOCK_DATA` is already `false` in the blueprint, so the deployed
-frontend talks to the live backend rather than mock data.
-
----
-
-## 3. Verify the deployment
-
-Open the frontend and create an individual QA account on staging. Verify sign-in,
-refresh, onboarding, practice, saved tests and sign-out. Anonymous requests to
-student endpoints must return 403; a different account cannot read or write the
-QA learner's records. Health must report `accounts_required` and the intended
-database. Run the account, functional and publication check scripts documented in
-[STUDENT_ACCOUNTS.md](docs/STUDENT_ACCOUNTS.md).
-
-Production verification must preserve existing records. Use read-only checks;
-any lifecycle smoke accounts must be newly registered and clearly labelled QA.
-Never submit attempts or research consent on behalf of an existing learner.
-
-## 4. Individual accounts and existing research participants
-
-Account isolation is mandatory by default, independently of the legacy
-MATHMIND_REQUIRE_AUTH flag. Do not enable MATHMIND_ALLOW_UNAUTHENTICATED_DEMO on
-hosted services. The login screen creates a fresh student identity and shows a
-private recovery code. No default/shared identity is assigned to registrations.
-
-Existing participants may use their individually issued credentials on the
-research participant sign-in form. Keep their existing server secret stable.
-Never set VITE_STUDENT_TOKEN or embed any participant/admin credential in a
-frontend build. See [STUDENT_ACCOUNTS.md](docs/STUDENT_ACCOUNTS.md) for expiry,
-revocation, recovery, rate limits, migration and privacy-safe rollback.
-
----
-## Secrets & safety
-
-- No credentials are committed. `MATHMIND_SECRET_KEY` and the DB connection
-  string live only in Render's environment.
-- Production uses Postgres; your local SQLite `mathmind.db` is never read,
-  written or reset by the deploy.
-- Synthetic research data (`research/`) is never loaded into the application
-  database.
+A Render artifact rollback does not restore database state and may disable
+automatic deployments. Check the resulting service settings and live commit;
+re-enable the intended deployment workflow only after resolving the regression.
+Historical research release notes remain in [PRODUCTION_RELEASE.md](docs/PRODUCTION_RELEASE.md).

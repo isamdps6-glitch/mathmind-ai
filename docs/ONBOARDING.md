@@ -1,6 +1,7 @@
 # Overview and plan setup
 
-The root URL opens Overview. New students can build a plan through three steps:
+The root URL first requires individual sign-in. After sign-in it opens Overview.
+New accounts start with fresh learning history and can build a plan through three steps:
 their optional starting Math score, goal and test date; learning approach and
 focus domains; then daily time and available weekdays. The introduction saves
 atomically through the existing student-token boundary. Starting scores are
@@ -24,8 +25,9 @@ progress. Diagnostic, sources, insights and research remain in Resources &
 research. Human-readable skill names replace internal slugs in plans and review.
 Technical model claims remain documented without dominating the study flow.
 
-Existing production authentication is not changed. Overview identifies a shared
-public preview deployment and asks for example metrics there. Participant
-connection remains available for deployments using individually issued tokens.
-The full introduction and learning flows are tested on isolated staging; public
-production verification does not extract student records.
+Production uses mandatory individual accounts. No visitor is assigned the shared
+default student's plan or history. Research participants can use the dedicated
+sign-in option with their privately issued credentials. Full introduction and
+learning flows passed staging browser checks; production registration, practice,
+progress persistence and return sign-in passed using clearly labelled new QA
+accounts. Existing student records were not extracted or changed for verification.

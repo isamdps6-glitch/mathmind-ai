@@ -257,6 +257,46 @@ archive, empirical/synthetic output, question or BKT equation is changed.
 - Final documentation-only checkpoint follows without redeploying production.
   Individual-account follow-up complete.
 
+## Repository completion and Desmos follow-up — 20 December 2026
+
+The user requested final GitHub publication/current README updates, then added
+an explicit requirement for openable Desmos access during question solving before
+the final push. Work is on codex/project-completion; existing manuscripts,
+question/model content, research estimates and student records remain intact.
+
+- Calculator checkpoint dbb1c9bdf5e91791e7d41fb4263224175b58227a is LIVE on
+  staging (dep-dck1h4gu01pc73eopaqg). Full CI runs 50660604512 and 50660604252
+  PASS: SQLite/PostgreSQL suites, frontend production and complete Docker builds.
+- On-demand official Desmos College Board testing calculator is embedded in a
+  sandboxed, no-referrer frame. No account/question data or API key is passed.
+  Practice and all active assessment modes expose the same calculator control.
+- Staging real-browser PASS: actual Desmos load and 3/12=0.25 evaluation;
+  close/reopen and next-practice-question state retention; keyboard movement,
+  pointer drag constrained to viewport, expansion/restoration and focus return.
+  SAT answer 11 saved before opening and survived reload; timer continued from
+  34:35 to 34:05 during the calculator checks. Mobile dialog bounds stay within
+  390px viewport; graph/expression switching, modal inert boundary and closure
+  were checked. No console errors; sign-out removed all calculator frames.
+- Current root/backend/research guides and deployment/onboarding/content notes
+  are being updated for the completed platform. The three original synthetic
+  READMEs are frozen preservation inputs and remain byte-identical; a current
+  research index explains their historical scope.
+- The separately completed 20-page academic revision and its local verification
+  report were inspected. Final publication will supply its Word/PDF alongside
+  the unchanged frozen ZIP (which retains its 17-page integration checkpoint).
+  No editorial or research result is being rewritten in this publication pass.
+- Artifact publication checks PASS: current Word/PDF match the academic-pass
+  digests; 20 PDF pages, six figures, nine unchanged table contents, 22 native
+  equations and 18 unchanged references. A public verification copy omits local
+  machine paths. Original documents are not edited; release assets are copies.
+- Frozen archive unpack/portable verifier PASS: 233 file hashes, 44 preserved
+  original files, eight empirical models and 48 ablation summaries. All nine
+  research tests PASS after documentation edits. Relative-link check PASS across
+  17 current guides and 85 local targets. Frozen synthetic READMEs are unchanged.
+- Six release downloads are prepared, with SHA256SUMS.txt and a tracked public
+  artifact manifest. Remaining: final source CI/staging, verified production
+  promotion and GitHub release upload/download verification.
+
 ## Frozen evaluation safeguards
 
 - Fixed student-level train/validation/test partitions; chronological histories

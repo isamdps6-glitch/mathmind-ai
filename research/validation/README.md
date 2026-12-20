@@ -1,8 +1,13 @@
 # Reproducible model validation
 
-These scripts extend the preserved study without editing its manuscript,
-simulator, original datasets or result files. External predictive evaluation,
+The empirical comparison, ablation extension and aggregate publication are
+complete and verified. These analysis scripts preserve the original
+simulator, original datasets and result files. External predictive evaluation,
 synthetic ablation and live participant outcomes are separate evidence sources.
+Subsequent manuscript integration and academic editing are documented in the
+[finalisation guide](../finalization/README.md); they do not change these estimates.
+See the [current research index](../README.md) and
+[project status](../../docs/PROJECT_STATUS.md) for the completed release.
 
 Read [DATA_LICENSE.md](DATA_LICENSE.md) and [protocol.json](protocol.json) first.
 The latter was checkpointed before model evaluation. The timestamp amendment
@@ -100,9 +105,12 @@ There is no automatic parameter loading from these results. No schema migration
 or mastery rewrite occurs. Historical rows lacking model-version columns are
 not represented as newly versioned observations.
 
-To roll back this publication, deploy the prior verified application commit
-`a5a72d38a4a1988c272beae426ea897664d554e3` using the existing database/environment.
-Both versions use the same BKT mathematics and database schema. Research files
-and production records must be retained. A future model change requires SAT
+The historical pre-validation revision was
+`a5a72d38a4a1988c272beae426ea897664d554e3`. It predates mandatory student
+accounts and must not be restored with its old anonymous-demo setting against
+current records. Use an account-enforcing revision and the current
+[rollback safeguards](../../docs/STUDENT_ACCOUNTS.md), preserving all research
+files and PostgreSQL records. The model remains the original BKT; the later
+account tables do not reinterpret historical mastery. A future model change requires SAT
 transfer evidence, a separate version, explicit state interpretation and a
 tested migration/replay or fresh-state policy before enablement.

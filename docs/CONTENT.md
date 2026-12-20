@@ -67,16 +67,16 @@ update mastery or enter the mistake scheduler.
 
 # Access and release checks
 
-New student routes use the existing token dependency. The browser can connect
-with an individually issued token kept in session storage; local display profiles
-are scoped to participant ID. Administrator credentials stay server-side.
-Existing deployment authentication settings are preserved: a public demo is not
-ready for confidential participant collection until the established authentication
-gate is enabled and tokens issued. No new paid service or self-service account
-provisioning is introduced. Feedback is recorded for review, not auto-correction.
+All student routes enforce authenticated ownership. The browser uses an
+individual, expiring session; new accounts start with fresh history and display
+profiles persist server-side. Existing privately issued research credentials
+remain compatible. Administrator credentials stay server-side. No new paid
+service was introduced. Feedback is recorded for review, not auto-correction.
 
 CI runs the complete backend suite on SQLite and PostgreSQL 16 and builds the
-frontend. Deployment write checks run only on isolated staging. Production
-verification is read-only against public content, health and frontend assets.
+frontend. Full assessment/research write checks run on isolated staging.
+Production checks use public content, health and frontend assets; account and
+browser lifecycle checks use newly registered, labelled QA accounts only, never
+existing students or automatic research enrolment.
 Environment variables, database connections, research files and historical
 question content are retained.

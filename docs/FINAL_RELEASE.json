@@ -1,0 +1,35 @@
+{
+  "status": "staging_verified; final production publication pending",
+  "release_tag": "mathmind-final-2026-12-20",
+  "application_feature_commit": "dbb1c9bdf5e91791e7d41fb4263224175b58227a",
+  "prior_verified_account_commit": "4288a2f3c1ffee69b656d81e2262768aa56520b0",
+  "staging": {
+    "deploy_id": "dep-dck1h4gu01pc73eopaqg",
+    "status": "live",
+    "calculator_browser_checks": "passed: official calculator evaluation, state retention, drag, expansion, mobile graph view, timer/autosave and logout cleanup",
+    "console_errors": 0,
+    "test_timer_before": "34:35",
+    "test_timer_after": "34:05",
+    "answer_preserved_after_calculator_and_reload": true,
+    "mobile_viewport_width": 390
+  },
+  "ci": {
+    "url": "https://github.com/isamdps6-glitch/mathmind-ai/actions/runs/50660604512",
+    "status": "success",
+    "postgresql_tests": 1252,
+    "sqlite_tests": 1251,
+    "sqlite_skipped_postgresql_only_test": 1,
+    "frontend_production_build": "passed",
+    "complete_docker_build": "passed"
+  },
+  "artifacts": {
+    "final_manuscript_pages": 20,
+    "frozen_archive_manuscript_pages": 17,
+    "publication_scope": "final academic Word/PDF plus unchanged frozen research archive; no raw learners, trained external models, credentials or student database"
+  },
+  "safeguards": {
+    "existing_postgresql_and_environment_preserved": true,
+    "question_bank_and_bkt_unchanged": true,
+    "research_originals_and_frozen_archive_preserved": true
+  }
+}

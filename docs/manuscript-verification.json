@@ -1,0 +1,159 @@
+{
+  "status": "PASS",
+  "pages": 20,
+  "renderer": "Microsoft Word PDF export; Poppler page rendering",
+  "main_title_preserved": true,
+  "main_sections_preserved": [
+    "I. INTRODUCTION",
+    "II. LITERATURE REVIEW",
+    "III. THEORETICAL FRAMEWORK",
+    "IV. SYSTEM DESIGN AND IMPLEMENTATION",
+    "V. RESEARCH METHODOLOGY",
+    "VI. RESULTS AND ANALYSIS",
+    "VII. DISCUSSION",
+    "VIII. LIMITATIONS AND FUTURE WORK",
+    "IX. CONCLUSION"
+  ],
+  "subtitle_updated": true,
+  "styles_byte_preserved": true,
+  "all_9_table_contents_preserved": true,
+  "all_18_references_preserved": true,
+  "original_figures_1_2_5_6_byte_preserved": true,
+  "figure_3": "Current live research dashboard screenshot, captured 20 December 2026; profile/navigation cropped out",
+  "figure_4": "Same-policy hard null separated from adaptive-policy bonus curve; archived numerical aggregates unchanged",
+  "native_editable_equations": 22,
+  "empirical_models": 8,
+  "empirical_point_estimates_checked": 32,
+  "empirical_intervals_checked": 32,
+  "calibration_values_checked": 8,
+  "ablation_rows_checked": 8,
+  "new_experiments": false,
+  "website_changes": false,
+  "page_summary": [
+    {
+      "page": 1,
+      "characters": 3881,
+      "images": 0
+    },
+    {
+      "page": 2,
+      "characters": 3896,
+      "images": 0
+    },
+    {
+      "page": 3,
+      "characters": 4011,
+      "images": 0
+    },
+    {
+      "page": 4,
+      "characters": 3708,
+      "images": 0
+    },
+    {
+      "page": 5,
+      "characters": 2088,
+      "images": 0
+    },
+    {
+      "page": 6,
+      "characters": 1544,
+      "images": 1
+    },
+    {
+      "page": 7,
+      "characters": 2660,
+      "images": 1
+    },
+    {
+      "page": 8,
+      "characters": 2338,
+      "images": 1
+    },
+    {
+      "page": 9,
+      "characters": 3990,
+      "images": 0
+    },
+    {
+      "page": 10,
+      "characters": 4620,
+      "images": 0
+    },
+    {
+      "page": 11,
+      "characters": 4283,
+      "images": 0
+    },
+    {
+      "page": 12,
+      "characters": 3157,
+      "images": 0
+    },
+    {
+      "page": 13,
+      "characters": 2051,
+      "images": 1
+    },
+    {
+      "page": 14,
+      "characters": 2065,
+      "images": 1
+    },
+    {
+      "page": 15,
+      "characters": 1914,
+      "images": 1
+    },
+    {
+      "page": 16,
+      "characters": 5168,
+      "images": 0
+    },
+    {
+      "page": 17,
+      "characters": 4394,
+      "images": 0
+    },
+    {
+      "page": 18,
+      "characters": 4187,
+      "images": 0
+    },
+    {
+      "page": 19,
+      "characters": 4383,
+      "images": 0
+    },
+    {
+      "page": 20,
+      "characters": 3121,
+      "images": 0
+    }
+  ],
+  "source_docx_sha256": "3ed028517a312d63159e39c4f8851f94b7323ccd923f064aca5aa67bff930a91",
+  "docx_sha256": "2fc07afb0a0697cde1b4d2550d6920e5478a8ae7eb7d77223303869b2248e0b7",
+  "pdf_sha256": "cc2c548c542804522481f25b10b5e855e68403b2723eb19951f370e5d9a17f81",
+  "visual_review": {
+    "all_pages_inspected": 20,
+    "last_revision_changed_pages": [
+      2,
+      15,
+      20
+    ],
+    "other_pages_identical_to_previously_reviewed_renders": 17
+  },
+  "research_archive_sha256_unchanged": "3f327072f9ab96c01a446b8418a80dcf206e270c6560fc10a63126810fe1365a",
+  "publication_integrity_checks": {
+    "delivered_hashes_match_academic_verification": true,
+    "pdf_pages": 20,
+    "figures": 6,
+    "tables": 9,
+    "native_equations": 22,
+    "references": 18,
+    "original_title_and_styles_preserved": true,
+    "all_table_contents_and_references_match_frozen_integration_revision": true,
+    "frozen_research_archive_unchanged": true,
+    "scope": "File/content integrity checks; original every-page visual review is recorded above, not rerun or fabricated here."
+  }
+}

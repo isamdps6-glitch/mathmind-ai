@@ -4,12 +4,28 @@ MathMind AI is a free SAT Mathematics practice and research platform. Goal
 setting leads into a weekly study plan, focused drills, lessons, explanations,
 mistake review and adaptive tests.
 
+**Project status: completed release, deployed and verified.** The implemented
+platform, model-validation study, manuscript and release documentation are
+complete. Scientific evidence boundaries and future research opportunities are
+documented in the research guides.
+
 [Production website](https://mathmind-ai-6xwf.onrender.com) ·
 [Staging review](https://mathmind-staging.onrender.com) ·
 [Backend health](https://mathmind-api-tqxo.onrender.com/api/health)
 
+[Release downloads](https://github.com/isamdps6-glitch/mathmind-ai/releases/tag/mathmind-final-2026-12-20) ·
+[Documentation index](docs/README.md) · [Changelog](CHANGELOG.md)
+
+Create your own account on the live site and save its recovery code. New
+accounts begin with an empty history; plans and learning records remain separate
+for each student. No email or real name is required.
+
 ## Learning platform
 
+- **Individual accounts:** registration, sign-in, persistent server identity,
+  saved profiles, eight-hour revocable sessions, sign-out across sessions and
+  single-use recovery codes. The API enforces student ownership for reads and
+  writes; privately issued research credentials remain compatible.
 - **Overview and plan:** optional starting score/test date, target Math score,
   improvement priorities, study days and available minutes. Goals and
   user-entered official practice scores are reference points, not predictions.
@@ -21,6 +37,10 @@ mistake review and adaptive tests.
 - **Practice and review:** subtopic targeting, equivalent numeric answers,
   diagrams/tables, concept hints, lessons, explanations, bookmarks, mistake
   logs, unseen/incorrect filters and scheduled retries.
+- **Desmos while solving:** an on-demand graphing calculator on practice and
+  active test questions, including diagnostics and SAT simulations. The official
+  College Board testing calculator opens in a movable/expandable desktop panel
+  or a mobile dialog, with a new-tab fallback. [Calculator guide](docs/CALCULATOR.md).
 - **Tests:** topic, mixed and diagnostic tests, timed or untimed, with autosave,
   resumable sessions, results and recommendations. SAT Math simulations contain
   44 questions in two 35-minute modules; the illustrative 14/22 routing threshold
@@ -69,8 +89,23 @@ without an extra bonus changes simulated post-score by −.055/20; an assumed .2
 efficiency bonus changes it by +.410/20. External response prediction, synthetic
 outcomes and real-world educational effectiveness are distinct evidence streams.
 
-ASSISTments and KDD were reviewed for access but not analysed; their unresolved
-terms/access are documented. No additional datasets are part of finalisation.
+ASSISTments and KDD were reviewed for access but not analysed; their
+terms/access status is documented. The completed empirical comparison uses Junyi.
+
+## Manuscript and release downloads
+
+The completed academic manuscript is **20 pages**, including its reproducibility
+appendix, with six figures, nine tables, 22 editable equations and 18 references.
+The final editorial pass retains the verified research values. Download the
+[editable Word document](https://github.com/isamdps6-glitch/mathmind-ai/releases/download/mathmind-final-2026-12-20/MathMind_AI_manuscript.docx),
+[PDF](https://github.com/isamdps6-glitch/mathmind-ai/releases/download/mathmind-final-2026-12-20/MathMind_AI_manuscript.pdf)
+and [frozen research archive](https://github.com/isamdps6-glitch/mathmind-ai/releases/download/mathmind-final-2026-12-20/Research_reproducibility.zip).
+
+The archive preserves the earlier 17-page research-integration manuscript and
+its original source checkpoint. It is intentionally unchanged. The release's
+separate Word/PDF are the final 20-page editorial revision; the release tag and
+GitHub source downloads contain the completed platform with individual accounts.
+[Artifact versions and verification](docs/MANUSCRIPT.md) distinguish these files.
 
 ## Reproduce the research
 
@@ -136,12 +171,15 @@ npm run build
 ```
 
 GitHub CI runs the full backend suite on SQLite and PostgreSQL 16, the frontend
-production build and the complete staging Docker build. The validated release
-passed **1,222 tests per database**, nine research checks, deployed functional
-and publication checks, and real-browser desktop/mobile workflows.
-The final individual-account follow-up passes **1,252 PostgreSQL tests** and
+production build and the complete staging Docker build. The completed release
+passes **1,252 PostgreSQL tests** and
 **1,251 SQLite tests** (one PostgreSQL-only migration check skipped on SQLite),
 including ownership, precise expiry, recovery and legacy research compatibility.
+Nine research checks and independent numerical/preservation verification passed.
+Staging passed 10 account, 13 functional and five publication checks. Production
+passed account isolation, live PostgreSQL health, frontend/API publication and
+real-browser desktop/mobile checks. [Release status](docs/PROJECT_STATUS.md)
+links the recorded evidence.
 
 [Production and rollback safeguards](docs/PRODUCTION_RELEASE.md) preserve the
 existing Render services, PostgreSQL database, environment and student records.
@@ -163,8 +201,8 @@ frontend assets. Research administrator credentials remain server-side.
 ## Repository guide
 
 `src/` contains the frontend; `backend/` contains the API, persistence and tests.
-`research/analysis/` and the original synthetic folders preserve the initial
-study. `research/validation/` holds the empirical/ablation release;
+The [research index](research/README.md) distinguishes the frozen original study,
+empirical evaluation and synthetic ablations. `research/validation/` holds the empirical/ablation release;
 `research/finalization/` holds manuscript tooling and publication/archive notes.
 [UPGRADE.md](docs/UPGRADE.md) and [RECOVERY.md](docs/RECOVERY.md) retain the
 implementation and recovery history.

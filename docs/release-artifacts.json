@@ -1,0 +1,26 @@
+{
+  "release_tag": "mathmind-final-2026-12-20",
+  "artifacts": {
+    "Academic_edit_summary.md": {
+      "sha256": "4361c527427316a2c48f364c3b9d7c2681546dd51f4b0bf6174c6efa6402f68e",
+      "bytes": 2236
+    },
+    "Manuscript_verification.json": {
+      "sha256": "9ffabac6f930f962b2aa99ac11473689535a925d5138f5233100677a820c65d4",
+      "bytes": 3892
+    },
+    "MathMind_AI_manuscript.docx": {
+      "sha256": "2fc07afb0a0697cde1b4d2550d6920e5478a8ae7eb7d77223303869b2248e0b7",
+      "bytes": 1025554
+    },
+    "MathMind_AI_manuscript.pdf": {
+      "sha256": "cc2c548c542804522481f25b10b5e855e68403b2723eb19951f370e5d9a17f81",
+      "bytes": 1223052
+    },
+    "Research_reproducibility.zip": {
+      "sha256": "3f327072f9ab96c01a446b8418a80dcf206e270c6560fc10a63126810fe1365a",
+      "bytes": 6613852
+    }
+  },
+  "checksums_sha256": "cdcfd9aa33c14f2b7c57e9c5bfd663f7c49696220fa026a70b90b5b2da5b84cc"
+}

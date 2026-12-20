@@ -1,5 +1,10 @@
 # MathMind v2
 
+Completed implementation notes. The [current documentation index](README.md)
+and [project status](PROJECT_STATUS.md) cover the final platform, model-validation
+publication, manuscript and mandatory student accounts. Original recovery and
+scientific artifacts are preserved separately.
+
 ## Questions and assessment design
 
 The bank holds 1,000 active items: 960 original, source-mapped practice items
@@ -60,7 +65,8 @@ Identifiers are stable keyed pseudonyms. Names, email addresses, raw student IDs
 and exact timestamps are omitted. Dates, time spent, item IDs, cohort and outcomes
 remain, so these files are pseudonymised rather than irreversibly anonymous.
 Only activity after consent is exported. Keep the key stable across exports.
-Personal exports require the existing student token when authentication is on;
+Personal exports require the authenticated student's individual session or
+privately issued research credential;
 all-participant exports always require the separate research administrator key.
 
 ## Deployment
@@ -70,7 +76,7 @@ remain intact. Never recreate/delete the production database to deploy this
 upgrade. Existing Render services track `deploy/render-postgres`; staging uses
 the separate `codex/mathmind-upgrade` branch.
 
-`Dockerfile.staging` builds an isolated same-origin demo (frontend + API) using
+`Dockerfile.staging` builds an isolated same-origin review service (frontend + API) using
 Node 22 and Python 3.12. Its SQLite database is intentionally ephemeral and
 contains review activity only; it never connects to the production PostgreSQL
 database. The normal production frontend remains a Render Static Site and API
@@ -80,10 +86,11 @@ The frontend build emits index entry files for every client route. This supports
 direct URL reloads even when an existing manually configured Render static site
 has not applied the Blueprint's SPA rewrite.
 
-Production participant authentication retains its existing setting. Before real
-participant collection, enable the existing per-student authentication gate and
-distribute individual tokens. Do not put a research administrator token in any
-`VITE_` environment variable. New optional server keys are documented in
-`backend/.env.example`; existing values must not be replaced.
+Individual account ownership is mandatory in production, independently of the
+retained legacy participant setting. Existing research participants may sign in
+with their privately issued credentials; registrations start with fresh history.
+Never put a participant or research administrator token in any `VITE_` variable.
+Optional server keys are documented in `backend/.env.example`; preserve existing
+values. See [student accounts](STUDENT_ACCOUNTS.md) for recovery and rollback.
 
 SAT structure reference: https://satsuite.collegeboard.org/sat/whats-on-the-test/structure

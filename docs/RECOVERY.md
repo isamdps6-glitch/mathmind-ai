@@ -1,5 +1,11 @@
 # Recovery baseline
 
+Historical recovery checkpoint, retained as an audit trail. Recovery and the
+subsequent platform upgrade are complete. For the current bank, tests, student
+accounts and deployment, see the [project README](../README.md) and
+[final project status](PROJECT_STATUS.md). Counts and environment details below
+describe the initial recovery baseline, not the current release.
+
 Development branch: `codex/mathmind-upgrade`, based on `879ad1b`.
 
 The original checkout remains unchanged. This checkout includes its Git history,
