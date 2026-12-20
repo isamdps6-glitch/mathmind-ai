@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/Button'
 import { cx } from '@/lib/format'
 import { initialsFrom, useStudent, type EditableProfile } from '@/context/StudentContext'
 import { TOPICS } from '@/config/topics'
+import { isMockMode } from '@/services/api'
+import { useAccount } from '@/context/AccountContext'
 
 interface ProfileDialogProps {
   open: boolean
@@ -14,6 +16,9 @@ const GRADE_OPTIONS = ['Grade 9', 'Grade 10', 'Grade 11', 'Grade 12', 'First yea
 
 export function ProfileDialog({ open, onClose }: ProfileDialogProps) {
   const { student, updateStudent, resetStudent } = useStudent()
+  const {account} = useAccount()
+  const [error,setError] = useState('')
+  const [saving,setSaving] = useState(false)
   const [form, setForm] = useState<EditableProfile>({
     name: student.name,
     email: student.email,
@@ -35,14 +40,14 @@ export function ProfileDialog({ open, onClose }: ProfileDialogProps) {
 
   if (!open) return null
 
-  function save() {
-    updateStudent({
+  async function save() {
+    setSaving(true); setError('')
+    try { await updateStudent({
       name: form.name.trim() || student.name,
       email: form.email.trim(),
       gradeLevel: form.gradeLevel,
       cohort: form.cohort,
-    })
-    onClose()
+    }); onClose() } catch(e) { setError((e as Error).message) } finally { setSaving(false) }
   }
 
   const previewInitials = initialsFrom(form.name || student.name)
@@ -87,7 +92,7 @@ export function ProfileDialog({ open, onClose }: ProfileDialogProps) {
             />
           </Field>
 
-          <Field label="Email">
+          {isMockMode && <Field label="Email">
             <input
               value={form.email}
               type="email"
@@ -95,7 +100,7 @@ export function ProfileDialog({ open, onClose }: ProfileDialogProps) {
               className={inputCls}
               placeholder="you@example.com"
             />
-          </Field>
+          </Field>}
 
           <div className="grid grid-cols-2 gap-3">
             <Field label="Grade level">
@@ -115,7 +120,7 @@ export function ProfileDialog({ open, onClose }: ProfileDialogProps) {
               </select>
             </Field>
 
-            <Field label="Study cohort">
+            {isMockMode && <Field label="Study cohort">
               <select
                 value={form.cohort}
                 onChange={(e) =>
@@ -126,29 +131,31 @@ export function ProfileDialog({ open, onClose }: ProfileDialogProps) {
                 <option value="adaptive">Adaptive</option>
                 <option value="conventional">Conventional</option>
               </select>
-            </Field>
+            </Field>}
           </div>
 
-          <p className="text-[11px] leading-relaxed text-charcoal-faint">
+          {isMockMode && <p className="text-[11px] leading-relaxed text-charcoal-faint">
             The study cohort is used by the research dashboard to compare adaptive and
             conventional practice. There are {TOPICS.length} assessed topics in total.
-          </p>
+          </p>}
+          {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+          {account?.participant && <p className="text-xs text-charcoal-muted">Your study administrator manages this participant profile.</p>}
         </div>
 
         <div className="flex items-center justify-between border-t border-line px-5 py-4">
-          <button
+          {isMockMode && <button
             onClick={resetStudent}
             className="inline-flex items-center gap-1.5 text-xs font-medium text-charcoal-muted hover:text-charcoal"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset to default
-          </button>
+          </button>}
           <div className="flex gap-2">
             <Button variant="secondary" size="sm" onClick={onClose}>
               Cancel
             </Button>
-            <Button size="sm" onClick={save}>
-              Save changes
+            <Button size="sm" disabled={saving || !!account?.participant} onClick={save}>
+              {saving ? 'Saving…' : 'Save changes'}
             </Button>
           </div>
         </div>

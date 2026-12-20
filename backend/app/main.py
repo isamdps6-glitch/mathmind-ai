@@ -12,13 +12,21 @@ from app.services.learning import session_history, record_attempt_in_transaction
 from app.services.testing import lock_session
 from app.routes_tests import router as testing_router
 from app.routes_study import router as study_router
+from app.routes_accounts import router as accounts_router
 from pathlib import Path
 from fastapi.responses import FileResponse
+from fastapi.responses import JSONResponse
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.staticfiles import StaticFiles
 from app.services.learning import dashboard, ensure_student, insights, record_attempt
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    import os
+    from app.core.config import ALLOW_UNAUTHENTICATED_DEMO
+    if os.getenv('RENDER') and ALLOW_UNAUTHENTICATED_DEMO:
+        raise RuntimeError('Anonymous fixture access is forbidden on hosted services')
     from app.services.model_validation import current_model
     current_model()  # Fail closed rather than mislabel mastery under an unknown model.
     init_db()
@@ -30,6 +38,22 @@ app=FastAPI(title="MathMind AI API",version="2.0.0",description="Research-orient
 app.add_middleware(CORSMiddleware,allow_origins=CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 app.include_router(testing_router)
 app.include_router(study_router)
+app.include_router(accounts_router)
+
+@app.exception_handler(RequestValidationError)
+async def safe_validation_error(request, exc):
+    if request.url.path.startswith('/api/auth/'):
+        # Pydantic normally echoes invalid input; never reflect passwords/codes.
+        return JSONResponse(status_code=422, content={'detail': 'Check your account fields: username 3–32 allowed characters, password 15–128 characters, and a nonempty display name when registering.'})
+    return await request_validation_exception_handler(request, exc)
+
+@app.middleware('http')
+async def private_api_responses(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith('/api/'):
+        response.headers['Cache-Control'] = 'no-store'
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+    return response
 
 class AttemptPayload(BaseModel):
     studentId: str = Field(min_length=1,max_length=100)
@@ -45,13 +69,13 @@ def root():
 
 @app.get("/api/health")
 def health():
-    from app.core.config import REQUIRE_AUTH
+    from app.core.config import ALLOW_UNAUTHENTICATED_DEMO
     from app.db.database import IS_POSTGRES
     with connect() as db:
         db.execute('SELECT 1').fetchone()
         count=len(active_rows(db))
     return {"status":"ok","version":"2.0.0","questionCount":count,"service":"mathmind-ai-api","database":"postgres" if IS_POSTGRES else "sqlite",
-            "studentAuth":"enforced" if REQUIRE_AUTH else "disabled_demo_mode",
+            "studentAuth":"disabled_demo_mode" if ALLOW_UNAUTHENTICATED_DEMO else "accounts_required",
             "models":{"bkt":"configured_defaults_unvalidated","error_classifier":"metadata_baseline_only","adaptive_selector":"bkt_mastery_heuristic"}}
 
 @app.get("/api/dashboard/{student_id}")

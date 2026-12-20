@@ -10,9 +10,11 @@ import {
 import type { Student } from '@/types'
 import { MOCK_STUDENT } from '@/services/mockData'
 import { config } from '@/config/env'
+import { useAccount } from './AccountContext'
+import { request } from '@/services/api'
 
-const STORAGE_KEY = `mathmind.student.profile.${config.defaultStudentId}`
-const BASE_STUDENT: Student = { ...MOCK_STUDENT, id: config.defaultStudentId, ...(config.useMockData ? {} : { name: 'MathMind Student', email: '', avatarInitials: 'MS' }) }
+const STORAGE_KEY = 'mathmind.student.profile.local_demo'
+const BASE_STUDENT: Student = { ...MOCK_STUDENT, id: 'local_demo' }
 
 /** Derive up-to-two-letter initials from a display name. */
 export function initialsFrom(name: string): string {
@@ -28,7 +30,7 @@ export type EditableProfile = Pick<Student, 'name' | 'email' | 'gradeLevel' | 'c
 interface StudentContextValue {
   student: Student
   /** Merge-update the editable profile fields; initials are kept in sync. */
-  updateStudent: (patch: Partial<EditableProfile>) => void
+  updateStudent: (patch: Partial<EditableProfile>) => Promise<void>
   /** Restore the default demonstration profile. */
   resetStudent: () => void
 }
@@ -37,8 +39,7 @@ const StudentContext = createContext<StudentContextValue | null>(null)
 
 function loadInitial(): Student {
   try {
-    const legacy = !sessionStorage.getItem('mathmind.participant.id') ? localStorage.getItem('mathmind.student.profile') : null
-    const raw = localStorage.getItem(STORAGE_KEY) || legacy
+    const raw = localStorage.getItem(STORAGE_KEY)
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<Student>
       return { ...BASE_STUDENT, ...parsed, id: config.defaultStudentId }
@@ -50,9 +51,11 @@ function loadInitial(): Student {
 }
 
 export function StudentProvider({ children }: { children: ReactNode }) {
-  const [student, setStudent] = useState<Student>(loadInitial)
+  const { account } = useAccount()
+  const [student, setStudent] = useState<Student>(() => account ? { ...account.student, avatarInitials: initialsFrom(account.student.name) } : loadInitial())
 
   useEffect(() => {
+    if (!config.useMockData) return
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(student))
     } catch {
@@ -60,13 +63,12 @@ export function StudentProvider({ children }: { children: ReactNode }) {
     }
   }, [student])
 
-  const updateStudent = useCallback((patch: Partial<EditableProfile>) => {
-    setStudent((prev) => {
-      const next = { ...prev, ...patch }
-      if (patch.name) next.avatarInitials = initialsFrom(patch.name)
-      return next
-    })
-  }, [])
+  const updateStudent = useCallback(async (patch: Partial<EditableProfile>) => {
+    if (!config.useMockData) {
+      const value = await request<{student:Student}>('/api/auth/profile',{method:'PUT',body:JSON.stringify({name:patch.name ?? student.name,gradeLevel:patch.gradeLevel ?? student.gradeLevel})})
+      setStudent({...value.student,avatarInitials:initialsFrom(value.student.name)})
+    } else setStudent(prev => ({...prev,...patch,avatarInitials:initialsFrom(patch.name ?? prev.name)}))
+  }, [student])
 
   const resetStudent = useCallback(() => setStudent(BASE_STUDENT), [])
 

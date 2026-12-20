@@ -19,14 +19,13 @@ export const config = {
    */
   useMockData: rawUseMock === 'true' || (rawUseMock !== 'false' && rawBaseUrl === ''),
 
-  get defaultStudentId() { return sessionStorage.getItem('mathmind.participant.id') || import.meta.env.VITE_DEFAULT_STUDENT_ID?.trim() || 'stu_001' },
+  get defaultStudentId() { try { return sessionStorage.getItem('mathmind.participant.id') || (this.useMockData ? 'local_demo' : '') } catch { return this.useMockData ? 'local_demo' : '' } },
 
   /**
-   * Per-student access token sent as the `X-Student-Token` header. Only needed
-   * when the backend runs with MATHMIND_REQUIRE_AUTH=true (real participant
-   * data). Left empty for the public demo / mock mode.
+   * Opaque session token from an individual sign-in. Never read credentials
+   * from frontend build variables. The server always checks student ownership.
    */
-  get studentToken() { return sessionStorage.getItem('mathmind.participant.token') || import.meta.env.VITE_STUDENT_TOKEN?.trim() || '' },
+  get studentToken() { try { return sessionStorage.getItem('mathmind.participant.token') || '' } catch { return '' } },
 } as const
 
 export type AppConfig = typeof config

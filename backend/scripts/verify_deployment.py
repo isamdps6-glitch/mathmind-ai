@@ -10,9 +10,10 @@ from uuid import uuid4
 
 def verify(base, full=False, frontend=None):
     checks=[]
+    session_token=os.getenv('MATHMIND_SMOKE_STUDENT_TOKEN','')
     def call(path,method='GET',body=None):
         headers={'Content-Type':'application/json'}
-        if os.getenv('MATHMIND_SMOKE_STUDENT_TOKEN'): headers['X-Student-Token']=os.environ['MATHMIND_SMOKE_STUDENT_TOKEN']
+        if session_token: headers['X-Student-Token']=session_token
         req=Request(base.rstrip('/')+path,data=json.dumps(body).encode() if body is not None else None,method=method,headers=headers)
         with urlopen(req,timeout=60) as response: return json.load(response)
     health=call('/api/health'); assert health['status']=='ok' and health['questionCount']==960
@@ -35,7 +36,10 @@ def verify(base, full=False, frontend=None):
     if full:
         bank=json.loads((Path(__file__).resolve().parents[1]/'data/questions.json').read_text(encoding='utf-8'))
         keys={q['id']:q['correctOptionId'] for q in bank}
-        sid='staging_qa_'+uuid4().hex[:12]
+        import secrets
+        account=call('/api/auth/register','POST',{'username':'staging_qa_'+uuid4().hex[:12],
+                     'name':'Staging QA','password':secrets.token_urlsafe(24)})
+        sid=account['student']['id']; session_token=account['token']
         from datetime import date,timedelta
         intro={'testDate':(date.today()+timedelta(days=45)).isoformat(),'goalScore':740,'baselineScore':580,
                'minutesPerDay':30,'studyDays':[0,1,2,3,4,5,6],'priority':'pacing','focusTopics':['geometry-trig']}
@@ -99,11 +103,12 @@ def verify(base, full=False, frontend=None):
             done=call(f'/api/tests/{sid}/{s["id"]}/submit','POST',{'moduleIndex':0,'answers':{q['id']:keys[q['id']] for q in s['questions']}})
             assert done['result']['correctCount']==20
         export=call(f'/api/research/export/{sid}'); assert len(export['records'])==40 and sid not in json.dumps(export)
-        with urlopen(base.rstrip('/')+f'/api/research/export/{sid}?format=csv',timeout=60) as response:
+        with urlopen(Request(base.rstrip('/')+f'/api/research/export/{sid}?format=csv',headers={'X-Student-Token':session_token}),timeout=60) as response:
             assert response.read().decode().startswith('participant,cohort,')
         checks.append('Fixed pre/post assessments and pseudonymous JSON/CSV exports work')
         for test_id in created: assert call(f'/api/tests/{sid}/{test_id}')['status']=='completed'
         checks.append('Completed assessments remain retrievable across independent requests')
+        call('/api/auth/logout-all','POST')
     return {'baseUrl':base,'frontendUrl':url,'database':health['database'],'version':health['version'],'checks':checks,'passed':len(checks)}
 
 if __name__=='__main__':

@@ -46,10 +46,10 @@ export interface TestSession {
   result: TestResult | null
   researchVersion?: string
 }
-const base = `/api/tests/${encodeURIComponent(config.defaultStudentId)}`
-export const startTest = (settings: TestConfig) => request<TestSession>(base, { method: 'POST', body: JSON.stringify(settings) })
-export const loadTest = (id: string) => request<TestSession>(`${base}/${encodeURIComponent(id)}`)
+const base = () => `/api/tests/${encodeURIComponent(config.defaultStudentId)}`
+export const startTest = (settings: TestConfig) => request<TestSession>(base(), { method: 'POST', body: JSON.stringify(settings) })
+export const loadTest = (id: string) => request<TestSession>(`${base()}/${encodeURIComponent(id)}`)
 export const saveTest = (s: TestSession, answers: TestSession['answers'], times: TestSession['times'], submit = false) =>
-  request<TestSession>(`${base}/${s.id}/${submit ? 'submit' : 'answers'}`, {
+  request<TestSession>(`${base()}/${s.id}/${submit ? 'submit' : 'answers'}`, {
     method: submit ? 'POST' : 'PUT', body: JSON.stringify({ moduleIndex: s.moduleIndex, answers, times }),
   })

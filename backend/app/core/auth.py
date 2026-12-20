@@ -1,26 +1,15 @@
-"""Per-student access control.
+"""Mandatory student ownership checks using opaque account sessions.
 
-The v1 API identified students purely by an id in the URL/body, with no
-authentication. That is acceptable for a mock/demo deployment, but it means any
-caller could read or write any student's records - unsafe once real participant
-data exists.
-
-This module adds an opt-in, enforceable control. When ``REQUIRE_AUTH`` is set,
-every student-scoped request must carry an ``X-Student-Token`` header whose
-value is the HMAC-SHA256 of the student id under ``SECRET_KEY``. A caller can
-therefore only act as a student whose token they have been issued, which
-isolates each participant's data from the others.
-
-Tokens are minted out-of-band with :func:`make_student_token` (e.g. a small
-admin script) and handed to each participant's client. No token store is needed
-because the HMAC is verifiable from the secret alone.
+Individually issued HMAC research credentials remain supported server-side.
+Their browser sign-in exchanges them for an expiring, revocable session.
+Only explicitly disposable local fixtures may opt into the demo bypass.
 """
 import hmac
 from hashlib import sha256
 
 from fastapi import Header, HTTPException
 
-from app.core.config import REQUIRE_AUTH, SECRET_KEY
+from app.core.config import REQUIRE_AUTH, SECRET_KEY, ALLOW_UNAUTHENTICATED_DEMO
 
 
 def make_student_token(student_id: str, secret: str | None = None) -> str:
@@ -32,15 +21,24 @@ def make_student_token(student_id: str, secret: str | None = None) -> str:
 def authorize_student(student_id: str, token: str | None) -> None:
     """Raise HTTPException unless ``token`` authorises ``student_id``.
 
-    No-op when auth is disabled, preserving the demo and local test behaviour.
+    The default is fail closed. REQUIRE_AUTH is retained for legacy configuration;
+    setting it false never disables account isolation on a deployed application.
     """
-    if not REQUIRE_AUTH:
+    if token and token.startswith('acct_'):
+        from app.services.accounts import session_account
+        account = session_account(token)
+        if account['student_id'] != student_id:
+            raise HTTPException(403, "This account cannot access another student's records")
         return
-    if not SECRET_KEY:
+    if not REQUIRE_AUTH and ALLOW_UNAUTHENTICATED_DEMO:
+        return
+    if not token:
+        raise HTTPException(403, "Sign in to access your learning records")
+    if not SECRET_KEY and REQUIRE_AUTH:
         # Fail closed: auth is required but the server is misconfigured.
         raise HTTPException(500, "Server auth is required but MATHMIND_SECRET_KEY is not set")
-    expected = make_student_token(student_id)
-    if not token or not hmac.compare_digest(token, expected):
+    expected = make_student_token(student_id) if SECRET_KEY else ''
+    if not SECRET_KEY or not hmac.compare_digest(token.encode(), expected.encode()):
         raise HTTPException(403, "Provided token does not authorise this student")
 
 

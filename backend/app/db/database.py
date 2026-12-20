@@ -205,4 +205,17 @@ def init_db():
           student_id TEXT NOT NULL REFERENCES students(id), question_id TEXT NOT NULL REFERENCES questions(id),
           policy TEXT NOT NULL, selected_at TEXT NOT NULL, PRIMARY KEY(student_id,question_id)
         );
+        CREATE TABLE IF NOT EXISTS student_accounts (
+          username TEXT PRIMARY KEY, student_id TEXT NOT NULL UNIQUE REFERENCES students(id),
+          password_hash TEXT NOT NULL, recovery_hash TEXT NOT NULL,
+          created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS account_sessions (
+          token_hash TEXT PRIMARY KEY, student_id TEXT NOT NULL REFERENCES students(id),
+          created_at REAL NOT NULL, expires_at REAL NOT NULL, revoked INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE INDEX IF NOT EXISTS idx_account_sessions_student ON account_sessions(student_id);
+        CREATE TABLE IF NOT EXISTS account_rate_limits (
+          bucket_key TEXT PRIMARY KEY, hits INTEGER NOT NULL, expires_at REAL NOT NULL
+        );
         """)

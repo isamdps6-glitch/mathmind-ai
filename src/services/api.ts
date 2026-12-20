@@ -79,6 +79,9 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
     )
   }
   if (!res.ok) {
+    if (res.status === 401 && config.studentToken && !['/api/auth/login','/api/auth/recover','/api/auth/register'].includes(path)) {
+      window.dispatchEvent(new Event('mathmind-session-expired'))
+    }
     const detail = await res.json().catch(() => null)
     throw new ApiError(typeof detail?.detail === 'string' ? detail.detail : `Request to ${path} failed (${res.status})`, res.status)
   }

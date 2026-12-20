@@ -19,7 +19,6 @@ import type { TopicId } from '@/types'
 import { request } from '@/services/api'
 import type { Skill } from '@/components/SkillMastery'
 
-const STORAGE = `mathmind.active-test.${config.defaultStudentId}`
 const MODES: { id: TestMode; title: string; detail: string }[] = [
   { id: 'sat', title: 'SAT Maths simulation', detail: '44 questions · 70 minutes · two adaptive modules' },
   { id: 'mixed', title: 'Mixed practice test', detail: 'A varied selection across all four domains' },
@@ -28,6 +27,7 @@ const MODES: { id: TestMode; title: string; detail: string }[] = [
 ]
 
 export function Tests({ diagnostic = false }: { diagnostic?: boolean }) {
+  const STORAGE = `mathmind.active-test.${config.defaultStudentId}`
   const [params,setParams] = useSearchParams()
   const requested = params.get('mode')
   const requestedSession = params.get('session')

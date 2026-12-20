@@ -5,10 +5,19 @@ import { isMockMode } from '@/services/api'
 import { useStudent } from '@/context/StudentContext'
 import { ProfileDialog } from '@/components/profile/ProfileDialog'
 import { titleForPath } from './navigation'
+import { useAccount } from '@/context/AccountContext'
 
 export function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
   const { pathname } = useLocation()
   const { student } = useStudent()
+  const { account, signOut } = useAccount()
+  const [logoutError, setLogoutError] = useState('')
+  const [signingOut, setSigningOut] = useState(false)
+  async function logout(all=false) {
+    setSigningOut(true); setLogoutError('')
+    try { await signOut(all) } catch { setLogoutError('Could not sign out on the server. Check your connection and retry.') }
+    finally { setSigningOut(false) }
+  }
   const [notifOpen, setNotifOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const [editOpen, setEditOpen] = useState(false)
@@ -129,12 +138,13 @@ export function Topbar({ onOpenSidebar }: { onOpenSidebar: () => void }) {
                     className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-charcoal hover:bg-ink-50"
                   >
                     <Settings className="h-4 w-4 text-charcoal-muted" />
-                    Edit profile
+                    {account?.participant ? 'Participant profile' : 'Edit profile'}
                   </button>
                   <div className="flex items-center gap-2 px-3 py-1.5 text-[11px] text-charcoal-faint">
                     <UserRound className="h-3 w-3" />
-                    Saved to this browser
+                    {isMockMode ? 'Saved to this browser' : account?.participant ? 'Research participant' : 'Saved to your account'}
                   </div>
+                  {!isMockMode && <><button disabled={signingOut} onClick={() => logout()} className="min-h-11 w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-ink-50">{signingOut ? 'Signing out…' : 'Sign out'}</button>{!account?.participant && <button disabled={signingOut} onClick={() => logout(true)} className="min-h-11 w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-ink-50">Sign out all sessions</button>}{logoutError && <p role="alert" className="p-3 text-xs text-red-700">{logoutError}</p>}</>}
                 </div>
               </div>
             </>

@@ -17,12 +17,12 @@ CORS_ORIGINS = [x.strip() for x in os.getenv("MATHMIND_CORS_ORIGINS", "http://lo
 DEFAULT_STUDENT_ID = os.getenv("MATHMIND_DEFAULT_STUDENT_ID", "stu_001")
 
 # --- Participant data isolation -------------------------------------------
-# When REQUIRE_AUTH is true, every student-scoped request must present a valid
-# per-student token (see app.core.auth). This prevents one student from reading
-# or writing another student's records. It defaults to OFF so the public demo
-# and the local test-suite keep working with clearly-labelled, non-real data.
-#
-# IMPORTANT: Set MATHMIND_REQUIRE_AUTH=true AND a strong MATHMIND_SECRET_KEY
-# before any real participant data is collected.
+# Legacy setting retained for compatibility. Accounts are independently
+# mandatory; false no longer enables anonymous access. SECRET_KEY still validates
+# individually issued research credentials and must remain server-side/stable.
 REQUIRE_AUTH = os.getenv("MATHMIND_REQUIRE_AUTH", "false").strip().lower() == "true"
 SECRET_KEY = os.getenv("MATHMIND_SECRET_KEY", "").strip()
+
+# Account access is mandatory by default, independent of legacy participant mode.
+# This escape hatch is for disposable local fixtures only, never live records.
+ALLOW_UNAUTHENTICATED_DEMO = os.getenv("MATHMIND_ALLOW_UNAUTHENTICATED_DEMO", "false").strip().lower() == "true"

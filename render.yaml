@@ -10,10 +10,9 @@
 #   * mathmind-api -> MATHMIND_CORS_ORIGINS  = https://<mathmind-web URL>
 #   * mathmind-web -> VITE_API_BASE_URL      = https://<mathmind-api URL>
 #
-# SECURITY: MATHMIND_REQUIRE_AUTH is "false" so the deploy starts as a demo with
-# NO real student data. Before collecting real participant data, set it to
-# "true" (the secret key is auto-generated) and distribute per-student tokens
-# with backend/scripts/mint_student_token.py.
+# SECURITY: individual accounts are mandatory regardless of the legacy
+# MATHMIND_REQUIRE_AUTH value. Keep the existing server secret for individually
+# issued research credentials; never enable the anonymous fixture bypass.
 
 databases:
   - name: mathmind-db
@@ -46,7 +45,7 @@ services:
       - key: MATHMIND_CORS_ORIGINS
         sync: false            # set to the mathmind-web URL after first deploy
       - key: MATHMIND_REQUIRE_AUTH
-        value: "false"         # flip to "true" before real participant data
+        value: "false"         # legacy flag; accounts independently required
       - key: MATHMIND_SECRET_KEY
         generateValue: true    # used to sign per-student tokens
       - key: MATHMIND_DEFAULT_STUDENT_ID
@@ -65,7 +64,7 @@ services:
       - key: VITE_USE_MOCK_DATA
         value: "false"
       - key: VITE_DEFAULT_STUDENT_ID
-        value: stu_001
+        value: stu_001          # legacy value ignored by account-aware frontend
     routes:
       # SPA fallback so client-side routes resolve to index.html.
       - type: rewrite

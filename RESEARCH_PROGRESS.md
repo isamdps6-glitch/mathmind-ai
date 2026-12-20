@@ -178,6 +178,34 @@ production branch were safely fast-forwarded; no force push was used.
 
 ## Planned evaluation safeguards
 
+## Authorised individual-account follow-up — 20 December 2026
+
+The user explicitly requested individual student sign-in and authorised relaying
+the targeted privacy requirement to this development thread. Work is isolated
+on codex/student-sign-in from finalisation checkpoint dd59840. No manuscript,
+archive, empirical/synthetic output, question or BKT equation is changed.
+
+- Implemented fresh username/password accounts; Argon2id passwords, opaque
+  eight-hour revocable sessions, one-use saved recovery codes, database-backed
+  per-IP/per-user limits and server-stored display profiles.
+- Frontend gates personal routes and restores the server identity on reload;
+  no shared/default identity or compiled credential fallback. API checks all
+  student ownership, including request-body IDs and assessment sessions.
+- Existing research credentials exchange for expiring browser sessions; direct
+  privately issued credentials remain compatible. New accounts cannot claim
+  existing student/demo history. Research administrator gate is unchanged.
+- Migration is three additive tables plus an index only. Preserve existing
+  PostgreSQL rows/environment, model equations and fixed forms. Account rollback
+  must preserve isolation; see docs/STUDENT_ACCOUNTS.md.
+- Local backend suite: 1,250 PASS (one upstream deprecation warning).
+  Focused account/token suite after follow-up safeguards: 32 PASS.
+  Production frontend build PASS. Local socket HTTP attempts were blocked by
+  host loopback connectivity; no successful local HTTP check is claimed.
+- Remaining: final CI on SQLite/PostgreSQL, staging HTTP/browser workflows,
+  verified production promotion and production account/database checks.
+
+### Frozen evaluation safeguards
+
 - Fixed student-level train/validation/test partitions; chronological histories
   within each learner. Freeze global parameters before testing. Predictions use
   only earlier responses, with the same online-history allowance for every model.

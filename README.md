@@ -142,16 +142,20 @@ and publication checks, and real-browser desktop/mobile workflows.
 
 [Production and rollback safeguards](docs/PRODUCTION_RELEASE.md) preserve the
 existing Render services, PostgreSQL database, environment and student records.
-This release changes no database schema, question bank, fixed form or BKT
-equation. Rollback uses the pinned prior application revision without resetting
-the database. See [DEPLOYMENT.md](DEPLOYMENT.md) for infrastructure details.
+The subsequent [individual-account release](docs/STUDENT_ACCOUNTS.md) adds only
+account/session/rate-limit tables, preserving the existing records, question
+bank, fixed forms and BKT equations. Its privacy-preserving rollback rules
+supersede the older anonymous-demo rollback procedure. See
+[DEPLOYMENT.md](DEPLOYMENT.md) for infrastructure details.
 
-The existing public deployment uses a **shared demonstration profile**; use
-example goals/scores there. An approved participant deployment must use the
-existing per-student token gate and privately issued tokens. Never compile a
-shared administrator or participant secret into frontend assets. Research
-administrator credentials remain server-side. Production promotion preserves
-the existing environment.
+Live students must create an individual username/password account or sign in
+with privately issued research credentials. A registration always gets a new
+student ID and empty history; existing demo records are retained separately.
+Passwords use Argon2id; eight-hour opaque sessions are revocable. Save the
+one-use recovery code shown at registration to reset a forgotten password.
+Plans, attempts, bookmarks, mastery and progress are isolated by authenticated
+student ownership. Never compile participant or administrator credentials into
+frontend assets. Research administrator credentials remain server-side.
 
 ## Repository guide
 
