@@ -3,7 +3,7 @@
   "license": "CC BY-NC-SA 4.0",
   "source": "https://www.kaggle.com/datasets/junyiacademy/learning-activity-public-dataset-by-junyi-academy",
   "attribution": "P. J. Chen, M. E. Hsieh, T. Y. Tsai (2020), Junyi Academy Foundation",
-  "transformations": "Deterministic whole-student 1/20 sample; math exercise IDs used as single-skill proxies; conservative tied-time exclusion; first 200 eligible events; minimum 10 events; student-disjoint split.",
+  "transformations": "Deterministic whole-student 1/20 sample; math exercise IDs used as single-skill proxies; one outcome-blind hashed representative per student/timestamp batch; first 200 eligible events; minimum 10 events; student-disjoint split.",
   "outcome": "Logged is_correct for a problem record; not established as first-attempt unaided correctness.",
   "timestamp_note": "Publisher field timestamp_TW is used for relative order only; no claim about absolute timezone.",
   "audit": {
@@ -15,32 +15,34 @@
     "non_math_or_unknown_content": 0,
     "invalid_outcome": 0,
     "invalid_timestamp": 0,
-    "duplicate_event_keys": 14974,
-    "ambiguous_timestamp_events": 764695,
-    "history_cap_excluded": 0,
-    "short_history_events": 4792
+    "conflicting_event_key_outcomes": 12663,
+    "duplicate_event_keys": 13243,
+    "events_in_tied_timestamp_batches": 753758,
+    "timestamp_batch_representatives_excluded": 669922,
+    "history_cap_excluded": 6100,
+    "short_history_events": 7088
   },
   "splits": {
     "train": {
-      "students": 155,
-      "interactions": 3049,
-      "positive_rate": 0.5050836339783535,
+      "students": 1137,
+      "interactions": 55929,
+      "positive_rate": 0.6798619678520982,
       "unknown_skill_events": 0
     },
     "validation": {
-      "students": 31,
-      "interactions": 580,
-      "positive_rate": 0.5275862068965518,
-      "unknown_skill_events": 75
+      "students": 217,
+      "interactions": 11234,
+      "positive_rate": 0.6763396831048603,
+      "unknown_skill_events": 12
     },
     "test": {
-      "students": 35,
-      "interactions": 631,
-      "positive_rate": 0.46909667194928684,
-      "unknown_skill_events": 79
+      "students": 253,
+      "interactions": 12542,
+      "positive_rate": 0.6789188327220539,
+      "unknown_skill_events": 4
     }
   },
-  "nskills": 856,
+  "nskills": 1304,
   "receipts": {
     "Info_Content.csv": {
       "source": "https://www.kaggle.com/api/v1/datasets/download/junyiacademy/learning-activity-public-dataset-by-junyi-academy/Info_Content.csv?datasetVersionNumber=9",
@@ -53,5 +55,5 @@
       "sha256": "1418b6ad219a437a1b884ace60586f39f01456993f169e90749770ab055084a3"
     }
   },
-  "elapsed_seconds": 144.80012980000174
+  "elapsed_seconds": 181.10405549999268
 }

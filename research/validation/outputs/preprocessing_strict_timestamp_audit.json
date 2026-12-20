@@ -1,0 +1,57 @@
+{
+  "dataset": "Junyi Academy Online Learning Activity Dataset v9",
+  "license": "CC BY-NC-SA 4.0",
+  "source": "https://www.kaggle.com/datasets/junyiacademy/learning-activity-public-dataset-by-junyi-academy",
+  "attribution": "P. J. Chen, M. E. Hsieh, T. Y. Tsai (2020), Junyi Academy Foundation",
+  "transformations": "Deterministic whole-student 1/20 sample; math exercise IDs used as single-skill proxies; conservative tied-time exclusion; first 200 eligible events; minimum 10 events; student-disjoint split.",
+  "outcome": "Logged is_correct for a problem record; not established as first-attempt unaided correctness.",
+  "timestamp_note": "Publisher field timestamp_TW is used for relative order only; no claim about absolute timezone.",
+  "audit": {
+    "source_rows": 16217311,
+    "source_students": 72758,
+    "sampled_rows": 788721,
+    "sampled_students": 3614,
+    "missing_required": 0,
+    "non_math_or_unknown_content": 0,
+    "invalid_outcome": 0,
+    "invalid_timestamp": 0,
+    "duplicate_event_keys": 14974,
+    "ambiguous_timestamp_events": 764695,
+    "history_cap_excluded": 0,
+    "short_history_events": 4792
+  },
+  "splits": {
+    "train": {
+      "students": 155,
+      "interactions": 3049,
+      "positive_rate": 0.5050836339783535,
+      "unknown_skill_events": 0
+    },
+    "validation": {
+      "students": 31,
+      "interactions": 580,
+      "positive_rate": 0.5275862068965518,
+      "unknown_skill_events": 75
+    },
+    "test": {
+      "students": 35,
+      "interactions": 631,
+      "positive_rate": 0.46909667194928684,
+      "unknown_skill_events": 79
+    }
+  },
+  "nskills": 856,
+  "receipts": {
+    "Info_Content.csv": {
+      "source": "https://www.kaggle.com/api/v1/datasets/download/junyiacademy/learning-activity-public-dataset-by-junyi-academy/Info_Content.csv?datasetVersionNumber=9",
+      "bytes": 389397,
+      "sha256": "f4ecd9d60f17bbe1e2fe84af7aade405297844e9173abd899278708f3455743e"
+    },
+    "Log_Problem.csv": {
+      "source": "https://www.kaggle.com/api/v1/datasets/download/junyiacademy/learning-activity-public-dataset-by-junyi-academy/Log_Problem.csv?datasetVersionNumber=9",
+      "bytes": 1612248609,
+      "sha256": "1418b6ad219a437a1b884ace60586f39f01456993f169e90749770ab055084a3"
+    }
+  },
+  "elapsed_seconds": 144.80012980000174
+}

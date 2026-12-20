@@ -1,5 +1,7 @@
 {
-  "version": "2026-12-20-v1",
+  "version": "2026-12-20-v2",
+  "timestamp_policy": "One outcome-independent SHA256(exercise:problem) representative per learner/timestamp batch; conflicting labels for the same event key excluded. Earlier discarded batch events never enter model histories.",
+  "pre_outcome_amendment": "Schema audit found most timestamps tied; strict all-tie removal left 221 students. Before model evaluation, change to outcome-blind batch representatives. Initial strict audit retained separately; no test model scores inspected.",
   "purpose": "Noncommercial educational model-validation research; no claim of learning effectiveness",
   "dataset": "Junyi Academy Online Learning Activity Dataset, publisher release v9",
   "license": "CC BY-NC-SA 4.0",

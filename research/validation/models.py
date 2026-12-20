@@ -15,9 +15,9 @@ def trace(students, skills, outcomes, nskills, params):
             state[:] = params[0]; previous = students[i]
         k = skills[i]
         if k == 0: state[k] = params[0]  # unseen skills never share a pooled state
-        p = min(max(state[k], 1e-6), 1 - 1e-6)
         guess, slip = params[2], params[3]
-        pred[i] = p * (1 - slip) + (1 - p) * guess
+        pred[i] = state[k] * (1 - slip) + (1 - state[k]) * guess
+        p = min(max(state[k], 1e-6), 1 - 1e-6)
         num = p * ((1 - slip) if outcomes[i] else slip)
         den = num + (1-p) * (guess if outcomes[i] else (1-guess))
         post = num / den

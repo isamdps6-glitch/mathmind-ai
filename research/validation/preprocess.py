@@ -33,11 +33,18 @@ def run(raw,private):
     exclude(~data.is_correct.isin(['True','False']),'invalid_outcome')
     data['time']=pd.to_datetime(data.timestamp_TW.str.replace(' UTC','',regex=False),format='%Y-%m-%d %H:%M:%S',errors='coerce')
     exclude(data.time.isna(),'invalid_timestamp')
-    exclude(data.duplicated(['uuid','ucid','upid','timestamp_TW','is_correct']),'duplicate_event_keys')
-    # Minute-resolution ties have no trustworthy within-batch ordering. Remove
-    # every event in a tied student/time batch, instead of arbitrarily letting
-    # one outcome inform a supposedly earlier simultaneous prediction.
-    exclude(data.duplicated(['uuid','time'],keep=False),'ambiguous_timestamp_events')
+    key=['uuid','ucid','upid','timestamp_TW']
+    conflict=data.groupby(key).is_correct.transform('nunique')>1
+    exclude(conflict,'conflicting_event_key_outcomes')
+    exclude(data.duplicated(key),'duplicate_event_keys')
+    audit['events_in_tied_timestamp_batches']=int(data.duplicated(['uuid','time'],keep=False).sum())
+    # Publisher timestamps are coarse: never manufacture an order from rows
+    # that are sorted by response outcome. Select ONE representative per time
+    # batch using an outcome-independent digest of exercise/problem IDs.
+    # Other events are not allowed into later model histories either.
+    data['tie_priority']=[hashlib.sha256((a+':'+b).encode()).hexdigest() for a,b in zip(data.ucid,data.upid)]
+    data=data.sort_values(['uuid','time','tie_priority'],kind='stable')
+    exclude(data.duplicated(['uuid','time']),'timestamp_batch_representatives_excluded')
     data=data.sort_values(['uuid','time','ordinal'],kind='stable')
     before=len(data);data=data.groupby('uuid',sort=False).head(cfg['maximum_history']).copy();audit['history_cap_excluded']=before-len(data)
     counts=data.groupby('uuid').size();allowed=set(counts[counts>=cfg['minimum_history']].index)
@@ -60,7 +67,7 @@ def run(raw,private):
         r=json.loads((raw/(name+'.receipt.json')).read_text());receipts[name]={k:r[k] for k in ['source','bytes','sha256']}
     result=dict(dataset='Junyi Academy Online Learning Activity Dataset v9',license='CC BY-NC-SA 4.0',source='https://www.kaggle.com/datasets/junyiacademy/learning-activity-public-dataset-by-junyi-academy',
         attribution='P. J. Chen, M. E. Hsieh, T. Y. Tsai (2020), Junyi Academy Foundation',
-        transformations='Deterministic whole-student 1/20 sample; math exercise IDs used as single-skill proxies; conservative tied-time exclusion; first 200 eligible events; minimum 10 events; student-disjoint split.',
+        transformations='Deterministic whole-student 1/20 sample; math exercise IDs used as single-skill proxies; one outcome-blind hashed representative per student/timestamp batch; first 200 eligible events; minimum 10 events; student-disjoint split.',
         outcome='Logged is_correct for a problem record; not established as first-attempt unaided correctness.',
         timestamp_note='Publisher field timestamp_TW is used for relative order only; no claim about absolute timezone.',
         audit=audit,splits=summary,nskills=len(vocab)+1,receipts=receipts,elapsed_seconds=time.perf_counter()-start)

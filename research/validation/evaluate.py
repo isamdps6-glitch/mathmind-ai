@@ -52,8 +52,12 @@ def run(private):
         }
     start=time.perf_counter();val=predict(data['validation'],'validation');validation_seconds=time.perf_counter()-start
     start=time.perf_counter();pred=predict(data['test'],'test');all_predict_seconds=time.perf_counter()-start+history_seconds['test']
+    dkt_meta=None
+    if (private/'dkt_predictions.npz').exists():
+        dkt=np.load(private/'dkt_predictions.npz');pred['dkt']=dkt['test'];val['dkt']=dkt['validation']
+        dkt_meta=json.loads((HERE/'outputs/dkt.json').read_text())
     d=data['test'];y=d[2];students=d[0];num=int(students.max()+1)
-    labels=['global_accuracy','skill_accuracy','student_history','student_skill_history','bkt_default','bkt_calibrated','pfa']
+    labels=list(pred)
     # Separate warm prediction costs; shared feature cost is included for history/PFA.
     functions={
       'global_accuracy':lambda:np.full(len(y),rate),'skill_accuracy':lambda:skillrate[d[1]],
@@ -67,6 +71,7 @@ def run(private):
         for _ in range(5):
             start=time.perf_counter();fn();values.append(time.perf_counter()-start)
         timings[name]=float(np.median(values))
+    if dkt_meta:timings['dkt']=dkt_meta['predict_seconds']
     # Multiplicity weights are equivalent to concatenating sampled student
     # histories and preserve within-student dependence for every metric.
     rng=np.random.default_rng(cfg['seed']+10);boot={k:{m:[] for m in cfg['metrics']} for k in labels}
@@ -83,7 +88,7 @@ def run(private):
           paired_difference_from_default={metric:dict(mean=float(scores(y,p)[metric]-scores(y,pred['bkt_default'])[metric]),
             ci95=np.quantile(np.array(values)-np.array(boot['bkt_default'][metric]),[.025,.975]).tolist()) for metric,values in boot[name].items()},
           calibration=calibration(y,p),predict_seconds=timings[name],test_interactions_per_second=float(len(y)/max(timings[name],1e-9)),
-          train_seconds=bkt_seconds if name=='bkt_calibrated' else best[3] if name=='pfa' else 0.)
+          train_seconds=bkt_seconds if name=='bkt_calibrated' else best[3] if name=='pfa' else dkt_meta['train_seconds'] if name=='dkt' else 0.)
         fpr,tpr,_=roc_curve(y,p);indices=np.unique(np.linspace(0,len(fpr)-1,min(150,len(fpr))).astype(int));item['roc']=[dict(fpr=float(fpr[i]),tpr=float(tpr[i])) for i in indices]
         item['ece']=float(sum(v['count']*abs(v['observed']-v['predicted']) for v in item['calibration'])/len(y))
         results.append(item)
@@ -92,6 +97,7 @@ def run(private):
       bootstrap=dict(unit='student',replicates=cfg['bootstrap_replicates'],interval='paired percentile 95%; exploratory, no multiplicity correction',estimand='interaction-weighted predictive performance'),
       environment=dict(python=platform.python_version(),platform=platform.platform(),processor=platform.processor(),jit_warmup_seconds=jit,all_predictions_seconds=all_predict_seconds,validation_seconds=validation_seconds),
       deployed_model='bkt-default-v1',transfer_decision='Retain original BKT; Junyi exercise IDs are not validated SAT skills and external predictive accuracy establishes neither SAT calibration nor learning gains.',
+      dkt=dkt_meta,
       limitations=['One student-disjoint split and one deterministically sampled external dataset; no independent replication.',
        'Exercise identifiers proxy skills; no validated alignment to the SAT skill framework.',
        'Logged problem outcome is not verified as first-attempt unaided accuracy.',
