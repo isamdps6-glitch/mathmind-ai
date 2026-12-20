@@ -213,6 +213,12 @@ archive, empirical/synthetic output, question or BKT equation is changed.
   width is bounded (375px document within 390px viewport); no console errors.
   Browser QA is signed out, and the temporary viewport override was reset.
 - Final source checkpoint/CI and production promotion/checks remain pending.
+- 840c9e6 passed final CI/staging and was promoted to production. During final
+  source review, PostgreSQL REAL timestamp precision was identified in the new
+  auth tables. Follow-up widens only their epoch fields to DOUBLE PRECISION;
+  adds exact expiry-boundary and early-auth-schema preservation checks. No
+  historical student/BKT columns or values are touched. Final verification
+  continues on that correction before completion.
 
 ## Frozen evaluation safeguards
 

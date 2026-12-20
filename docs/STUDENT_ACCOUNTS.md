@@ -53,8 +53,10 @@ workflow. Never distribute a shared/default token to ordinary students.
 ## Migration, deployment and rollback
 
 Startup adds three tables using CREATE TABLE IF NOT EXISTS: student_accounts,
-account_sessions and account_rate_limits, plus a session lookup index. Existing
-tables/rows and BKT state are not migrated, reinterpreted or deleted. New
+account_sessions and account_rate_limits, plus a session lookup index. Auth
+timestamps use double precision so PostgreSQL can enforce expiry accurately;
+early single-precision columns in those new auth tables are widened in place.
+Existing student tables/rows and BKT state are not migrated, reinterpreted or deleted. New
 registration writes only its own student and account baseline. PostgreSQL remains
 the existing durable store; no database dump or student-data export is needed.
 Keep existing environment values, secrets, CORS and database URL unchanged.

@@ -212,10 +212,19 @@ def init_db():
         );
         CREATE TABLE IF NOT EXISTS account_sessions (
           token_hash TEXT PRIMARY KEY, student_id TEXT NOT NULL REFERENCES students(id),
-          created_at REAL NOT NULL, expires_at REAL NOT NULL, revoked INTEGER NOT NULL DEFAULT 0
+          created_at DOUBLE PRECISION NOT NULL, expires_at DOUBLE PRECISION NOT NULL, revoked INTEGER NOT NULL DEFAULT 0
         );
         CREATE INDEX IF NOT EXISTS idx_account_sessions_student ON account_sessions(student_id);
         CREATE TABLE IF NOT EXISTS account_rate_limits (
-          bucket_key TEXT PRIMARY KEY, hits INTEGER NOT NULL, expires_at REAL NOT NULL
+          bucket_key TEXT PRIMARY KEY, hits INTEGER NOT NULL, expires_at DOUBLE PRECISION NOT NULL
         );
         """)
+        if IS_POSTGRES:
+            # PostgreSQL REAL is float32: epoch seconds lose minute-level
+            # precision. Widen only these new auth columns on an early v1 DB;
+            # every historical student/mastery field remains untouched.
+            for table, column in [('account_sessions', 'created_at'), ('account_sessions', 'expires_at'), ('account_rate_limits', 'expires_at')]:
+                row = db.execute('''SELECT data_type FROM information_schema.columns
+                    WHERE table_schema=current_schema() AND table_name=? AND column_name=?''', (table, column)).fetchone()
+                if row and row['data_type'] == 'real':
+                    db.execute(f'ALTER TABLE {table} ALTER COLUMN {column} TYPE DOUBLE PRECISION')

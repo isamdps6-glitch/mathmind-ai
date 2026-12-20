@@ -7,7 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 from app.main import app
 from app.core import auth
-from app.db.database import connect
+from app.db.database import connect, init_db, IS_POSTGRES
 from app.services import accounts
 
 PASSWORD = 'test-account-passphrase-2026'
@@ -170,6 +170,17 @@ def test_wrong_password_unknown_user_and_rate_limits(client):
     assert client.get('/api/auth/me',headers={'X-Student-Token':'invalid'}).status_code == 401
 
 
+def test_subsecond_expiry_boundary_is_precise_on_both_databases(client, monkeypatch):
+    account = register(client)
+    expiry = 1_800_000_010.25
+    with connect() as db:
+        db.execute('UPDATE account_sessions SET expires_at=? WHERE token_hash=?', (expiry, accounts.digest(account['token'])))
+    monkeypatch.setattr(accounts.time, 'time', lambda: expiry - .01)
+    assert client.get('/api/auth/me', headers=headers(account)).status_code == 200
+    monkeypatch.setattr(accounts.time, 'time', lambda: expiry)
+    assert client.get('/api/auth/me', headers=headers(account)).status_code == 401
+
+
 def test_legacy_participant_preserved_without_assigning_history(client,monkeypatch):
     monkeypatch.setattr(auth,'SECRET_KEY','synthetic-qa-only-secret')
     student_id = 'legacy_'+uuid4().hex
@@ -187,3 +198,20 @@ def test_legacy_participant_preserved_without_assigning_history(client,monkeypat
     assert client.get('/api/dashboard/'+student_id,headers=headers(account)).status_code == 403
     assert client.post('/api/auth/participant',json={'studentId':student_id,'token':'bad'}).status_code == 403
     assert client.get('/api/research-admin/export',headers=headers(account)).status_code in {403,503}
+
+
+@pytest.mark.skipif(not IS_POSTGRES, reason='PostgreSQL early-auth-column migration')
+def test_widen_early_auth_timestamps_preserves_records_and_sessions(client):
+    account = register(client)
+    with connect() as db:
+        before = {table: db.execute(f'SELECT COUNT(*) n FROM {table}').fetchone()['n']
+                  for table in ['students','attempts','mastery','student_accounts','account_sessions']}
+        db.execute('ALTER TABLE account_sessions ALTER COLUMN created_at TYPE REAL, ALTER COLUMN expires_at TYPE REAL')
+        db.execute('ALTER TABLE account_rate_limits ALTER COLUMN expires_at TYPE REAL')
+    init_db()
+    with connect() as db:
+        after = {table: db.execute(f'SELECT COUNT(*) n FROM {table}').fetchone()['n'] for table in before}
+        assert before == after
+        types = db.execute("SELECT data_type FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='account_sessions' AND column_name IN ('created_at','expires_at')").fetchall()
+        assert len(types) == 2 and all(row['data_type']=='double precision' for row in types)
+    assert client.get('/api/auth/me',headers=headers(account)).status_code == 200
