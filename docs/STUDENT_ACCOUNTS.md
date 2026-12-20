@@ -1,5 +1,11 @@
 # Individual student accounts
 
+Verified production commit: `4288a2f3c1ffee69b656d81e2262768aa56520b0`.
+Frontend and API are live; account, database, publication and browser checks pass.
+Full evidence is in [STUDENT_ACCOUNTS_RELEASE.json](STUDENT_ACCOUNTS_RELEASE.json).
+The account-enforcing release is pinned by
+`mathmind-student-accounts-verified-20261220` for subsequent safe rollbacks.
+
 This targeted account/privacy release follows the verified research release.
 It does not change research results, manuscript/archive files, BKT mathematics,
 question content, fixed assessments or existing participant consent.

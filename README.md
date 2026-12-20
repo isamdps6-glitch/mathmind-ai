@@ -139,8 +139,9 @@ GitHub CI runs the full backend suite on SQLite and PostgreSQL 16, the frontend
 production build and the complete staging Docker build. The validated release
 passed **1,222 tests per database**, nine research checks, deployed functional
 and publication checks, and real-browser desktop/mobile workflows.
-The individual-account follow-up passes **1,250 tests per database**, including
-account ownership, expiry, recovery and legacy research compatibility.
+The final individual-account follow-up passes **1,252 PostgreSQL tests** and
+**1,251 SQLite tests** (one PostgreSQL-only migration check skipped on SQLite),
+including ownership, precise expiry, recovery and legacy research compatibility.
 
 [Production and rollback safeguards](docs/PRODUCTION_RELEASE.md) preserve the
 existing Render services, PostgreSQL database, environment and student records.

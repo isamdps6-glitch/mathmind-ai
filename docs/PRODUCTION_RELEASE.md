@@ -1,5 +1,11 @@
 # Production promotion and rollback
 
+This document records the historical research release at a500231. The subsequent
+mandatory-account release is recorded in [STUDENT_ACCOUNTS_RELEASE.json](STUDENT_ACCOUNTS_RELEASE.json).
+For live promotion/rollback, follow [STUDENT_ACCOUNTS.md](STUDENT_ACCOUNTS.md):
+preserve account enforcement, and never restore the old anonymous-demo artifact
+with its old authentication setting against current student records.
+
 The validated research build is promoted through the existing Render services
 in the user-confirmed **isam’s workspace** (`tea-dchs3t8n74is73arqgcg`).
 

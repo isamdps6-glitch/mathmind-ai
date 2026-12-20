@@ -4,8 +4,9 @@ Usage (from the backend/ directory, with the production secret set):
 
     MATHMIND_SECRET_KEY=... python -m scripts.mint_student_token stu_001
 
-The printed value is given to that participant's client as VITE_STUDENT_TOKEN
-(frontend) or the X-Student-Token header. It only authorises the named student.
+Give the printed value privately to the named, already-provisioned research
+participant for the participant sign-in form, or use X-Student-Token in their
+approved research client. Never compile it into a frontend build variable.
 """
 import os
 import sys

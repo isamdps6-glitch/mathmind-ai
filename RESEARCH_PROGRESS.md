@@ -212,13 +212,45 @@ archive, empirical/synthetic output, question or BKT equation is changed.
   return sign-in, server-stored profile edit/reload and sign-out all. Mobile
   width is bounded (375px document within 390px viewport); no console errors.
   Browser QA is signed out, and the temporary viewport override was reset.
-- Final source checkpoint/CI and production promotion/checks remain pending.
+- The first production promotion was subsequently corrected and fully verified
+  as recorded below; there are no remaining implementation/deployment steps.
 - 840c9e6 passed final CI/staging and was promoted to production. During final
   source review, PostgreSQL REAL timestamp precision was identified in the new
   auth tables. Follow-up widens only their epoch fields to DOUBLE PRECISION;
   adds exact expiry-boundary and early-auth-schema preservation checks. No
   historical student/BKT columns or values are touched. Final verification
   continues on that correction before completion.
+
+### Final verified account release
+
+- Deployed commit 4288a2f3c1ffee69b656d81e2262768aa56520b0. Final CI run
+  50632341580 PASS: PostgreSQL 1,252 tests, SQLite 1,251 tests with the one
+  PostgreSQL-only check skipped, frontend production and full Docker builds.
+  The PostgreSQL job confirms the early auth-column upgrade preserves records
+  and active sessions; the expiry boundary test passes on both databases.
+- Corrected staging dep-dcjtknm0tbcc7390m6qg LIVE: ten account checks and all 13
+  functional checks PASS. Five publication/admin checks also PASS. Frontend
+  application code/assets are unchanged from the fully browser-tested release.
+- Production frontend dep-dcjtlmks728c73c6vfhg and backend
+  dep-dcjtlmks728c73c6vfc0 LIVE at the final deployed SHA. Existing PostgreSQL,
+  secrets, CORS and all environment values retained. Only new auth tables and
+  their timestamp widening are applied; existing learner/mastery rows preserved.
+- Production checks PASS: ten account lifecycle/isolation checks using two new
+  QA learners only; five read-only functional checks with live PostgreSQL health;
+  five research publication/admin-boundary checks. No existing learner writes,
+  research enrolment, credential exposure or research-statistic changes.
+- Production real browser PASS with one additional new, clearly labelled QA
+  learner: cross-origin registration, recovery-code acknowledgement, fresh
+  overview, refresh identity restoration, adaptive question delivery, correct
+  answer/explanation, completed session, progress persistence across refresh
+  and sign-out/sign-in, then sign-out all. No console errors. Mobile page width
+  375px within 390px viewport; temporary override reset. Browser QA signed out.
+- Authenticated rollback tag mathmind-student-accounts-verified-20261220 pushed.
+  docs/STUDENT_ACCOUNTS_RELEASE.json records deployment IDs, test evidence and
+  immutable manuscript/PDF/archive hashes. Research source, outputs, question
+  bank, BKT equations and all three final manuscript/archive hashes unchanged.
+- Final documentation-only checkpoint follows without redeploying production.
+  Individual-account follow-up complete.
 
 ## Frozen evaluation safeguards
 

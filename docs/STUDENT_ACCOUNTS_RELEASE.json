@@ -1,0 +1,70 @@
+{
+  "date_utc": "2026-12-20",
+  "application_commit": "4288a2f3c1ffee69b656d81e2262768aa56520b0",
+  "development_branch": "codex/student-sign-in",
+  "production_branch": "deploy/render-postgres",
+  "frontend": {
+    "url": "https://mathmind-ai-6xwf.onrender.com",
+    "deploy_id": "dep-dcjtlmks728c73c6vfhg",
+    "status": "live",
+    "finished_at": "2026-12-20T13:41:04.40947Z"
+  },
+  "backend": {
+    "url": "https://mathmind-api-tqxo.onrender.com",
+    "deploy_id": "dep-dcjtlmks728c73c6vfc0",
+    "status": "live",
+    "finished_at": "2026-12-20T13:41:29.934568Z",
+    "database": "existing PostgreSQL; live-query health passed",
+    "student_auth": "accounts_required"
+  },
+  "staging": {
+    "url": "https://mathmind-staging.onrender.com",
+    "deploy_id": "dep-dcjtknm0tbcc7390m6qg",
+    "status": "live",
+    "account_checks_passed": 10,
+    "functional_checks_passed": 13,
+    "research_publication_checks_passed": 5
+  },
+  "ci": {
+    "url": "https://github.com/isamdps6-glitch/mathmind-ai/actions/runs/50632341580",
+    "postgresql": "1252 passed",
+    "sqlite": "1251 passed; one PostgreSQL-only migration check skipped",
+    "warning": "One upstream Starlette/httpx deprecation warning",
+    "frontend_production_build": "passed",
+    "full_docker_build": "passed",
+    "early_auth_schema_upgrade_and_expiry_boundary": "passed"
+  },
+  "production_http": {
+    "account_lifecycle_and_isolation_checks_passed": 10,
+    "read_only_functional_checks_passed": 5,
+    "research_publication_and_admin_boundary_checks_passed": 5,
+    "qa_scope": "two newly registered labelled QA accounts; no research enrolment; sessions revoked"
+  },
+  "production_browser": {
+    "scope": "one new labelled QA account; no existing student writes or research enrolment",
+    "registration_and_recovery_code_acknowledgement": "passed",
+    "fresh_overview_and_identity_restoration": "passed",
+    "adaptive_question_answer_explanation_completed_session": "passed",
+    "personal_history_refresh_and_return_sign_in": "passed",
+    "sign_out_all": "passed; QA browser signed out",
+    "console_errors": 0,
+    "mobile_viewport_override": 390,
+    "mobile_client_and_scroll_width": 375,
+    "viewport_override_reset": true
+  },
+  "safeguards": {
+    "existing_student_and_mastery_rows_preserved": true,
+    "existing_environment_values_changed": false,
+    "new_auth_tables": ["student_accounts", "account_sessions", "account_rate_limits"],
+    "new_auth_epoch_columns": "double precision; early REAL columns widened without deleting rows",
+    "deployed_model": "bkt-default-v1; equations and parameters unchanged",
+    "rollback_tag": "mathmind-student-accounts-verified-20261220",
+    "rollback_rule": "retain account enforcement and all PostgreSQL records; never reset or restore the database",
+    "legacy_research_credentials": "preserved; browser sign-in exchanges for revocable eight-hour sessions"
+  },
+  "unchanged_research_deliverables_sha256": {
+    "MathMind_AI_original_targeted_edits.docx": "3ed028517a312d63159e39c4f8851f94b7323ccd923f064aca5aa67bff930a91",
+    "MathMind_AI_original_targeted_edits.pdf": "53342a7af402c729b8826f2caa91e1a66e1aeb8d9c3684e823848ee73c1489e4",
+    "Research_reproducibility.zip": "3f327072f9ab96c01a446b8418a80dcf206e270c6560fc10a63126810fe1365a"
+  }
+}

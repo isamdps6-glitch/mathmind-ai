@@ -6,6 +6,9 @@ items (960 practice and 40 fixed research items), persistent test/practice
 sessions, per-skill mastery and consent-scoped research exports. See the
 [current README](../README.md) and [release safeguards](../docs/PRODUCTION_RELEASE.md).
 Original BKT defaults remain deployed; external fitted parameters are research-only.
+Individual sign-in and server-enforced record isolation are now mandatory;
+see [student accounts](../docs/STUDENT_ACCOUNTS.md) and the
+[verified deployment record](../docs/STUDENT_ACCOUNTS_RELEASE.json).
 
 Python/FastAPI backend designed to connect to the existing MathMind AI React frontend.
 
@@ -27,7 +30,8 @@ Python/FastAPI backend designed to connect to the existing MathMind AI React fro
 3. The frontend now sends explicit practice/test session boundaries. `/api/sessions/{student_id}` returns recorded sessions and persisted result summaries.
 4. `/api/research` reports no participants and no results until an approved study is conducted and data is entered.
 5. Question answers are mathematically checked. Difficulty labels and research forms are uncalibrated, and the material is not official SAT content.
-6. This version is a local development backend, not production-ready authentication or multi-user hosting.
+6. The v1 backend had no account system. The current release supersedes that
+   limitation with individual accounts and authenticated student ownership.
 
 ## Setup on Windows (PowerShell)
 
@@ -58,7 +62,6 @@ In the frontend root `.env`, set:
 ```env
 VITE_API_BASE_URL=http://localhost:8000
 VITE_USE_MOCK_DATA=false
-VITE_DEFAULT_STUDENT_ID=stu_001
 ```
 
 Restart the Vite dev server after changing `.env`:
