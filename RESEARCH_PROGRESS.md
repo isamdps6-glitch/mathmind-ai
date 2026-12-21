@@ -335,3 +335,9 @@ question/model content, research estimates and student records remain intact.
 
 Update this file at every checkpoint with commands, result paths and any blocks.
 Do not present planned or pending experiments as completed results.
+
+## Server wake-up recovery checkpoint
+- Added an anonymous health preflight, bounded automatic retries, visible cold-start/offline status and manual/online retry. Existing pages stay mounted during later reconnects; writes are never replayed.
+- Local: 15 connection safeguards passed; TypeScript/Vite production build passed. Backend, question bank, manuscript and research results unchanged.
+- Deployment verification pending; see docs/CONNECTION.md.
+

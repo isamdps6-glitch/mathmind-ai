@@ -20,6 +20,11 @@ Create your own account on the live site and save its recovery code. New
 accounts begin with an empty history; plans and learning records remain separate
 for each student. No email or real name is required.
 
+The free backend can sleep after a quiet period. The app displays a connection
+screen and checks automatically for up to 90 seconds, with a manual retry and
+offline recovery. Account creation and answer submissions are never replayed.
+See [connection behaviour](docs/CONNECTION.md).
+
 ## Learning platform
 
 - **Individual accounts:** registration, sign-in, persistent server identity,

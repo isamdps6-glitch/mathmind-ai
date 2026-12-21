@@ -43,6 +43,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run test:connection
       - run: npm run build
       - name: Build complete staging image
         run: docker build -f Dockerfile.staging -t mathmind-staging-check .

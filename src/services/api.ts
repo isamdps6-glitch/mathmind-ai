@@ -2,9 +2,9 @@
  * Centralised API service for MathMind AI.
  *
  * Every network interaction with the FastAPI backend goes through this module.
- * When `config.useMockData` is true (the default when no backend is reachable),
+ * When `config.useMockData` is true (explicit demo mode or no configured backend),
  * the same functions resolve with clearly-labelled demonstration data so the
- * UI is fully functional offline.
+ * UI is fully functional offline. A slow live connection never switches to demo data.
  *
  * Backend endpoints this layer targets (all implemented by the FastAPI backend
  * in `backend/`):
@@ -20,6 +20,7 @@
 
 import { equalNumeric } from '@/lib/numeric'
 import { config } from '@/config/env'
+import { backendConnection } from './connection'
 import type {
   AssessmentResult,
   Attempt,
@@ -64,7 +65,8 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const url = `${config.apiBaseUrl}${path}`
   let res: Response
   try {
-    res = await fetch(url, {
+    const send = path === '/api/health' ? fetch : backendConnection.run.bind(backendConnection)
+    res = await send(url, {
       ...init,
       headers: {
         'Content-Type': 'application/json',
