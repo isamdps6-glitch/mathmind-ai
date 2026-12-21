@@ -31,3 +31,6 @@ remain unchanged.
 Run `npm run test:connection` for recovery, timeout, concurrency, offline,
 cancelled-action and duplicate-write safeguards. CI runs these alongside the
 backend matrix, frontend production build and staging Docker build.
+
+[Deployed verification receipt](CONNECTION_VERIFICATION.json) records the tested
+application revision, deployments and browser checks.

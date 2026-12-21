@@ -341,3 +341,10 @@ Do not present planned or pending experiments as completed results.
 - Local: 15 connection safeguards passed; TypeScript/Vite production build passed. Backend, question bank, manuscript and research results unchanged.
 - Deployment verification pending; see docs/CONNECTION.md.
 
+
+## Server wake-up recovery verified
+- Deployed application fe7afb83b09b1b3616dae357b76a1975bc00ce94 to staging and production. Receipt: docs/CONNECTION_VERIFICATION.json.
+- CI passed: 15 connection tests, 1,252 PostgreSQL tests, 1,251 SQLite tests (one PostgreSQL-only skip), frontend and Docker builds.
+- Staging: 13 functional and 10 account checks. Production: five read-only API/frontend/PostgreSQL checks. Browser: automatic recovery, prolonged-outage retry, one fixture sign-in write, staging and production entry/reload passed.
+- No backend source, hosting plan, environment, student records, manuscript, bank or research results changed. Mobile viewport override did not apply in the test browser; no mobile browser result claimed.
+

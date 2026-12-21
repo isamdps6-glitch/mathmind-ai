@@ -1,0 +1,49 @@
+{
+  "feature": "Free-tier API wake-up and reconnection experience",
+  "applicationCommit": "fe7afb83b09b1b3616dae357b76a1975bc00ce94",
+  "website": "https://mathmind-ai-6xwf.onrender.com/",
+  "stagingDeploy": "dep-dckc5pc9v7es73bfiah0",
+  "productionFrontendDeploy": "dep-dckc92om7kps73ajh140",
+  "productionBackend": "Existing live artifact retained; backend source unchanged",
+  "ci": {
+    "featureRun": 50740856029,
+    "mainRun": 50741766161,
+    "productionBranchRun": 50741766062,
+    "allPassed": true,
+    "postgresqlTestsPassed": 1252,
+    "sqliteTestsPassed": 1251,
+    "sqlitePostgresOnlySkip": 1,
+    "connectionTestsPassed": 15,
+    "frontendProductionBuild": "passed",
+    "stagingDockerBuild": "passed"
+  },
+  "deployedChecks": {
+    "stagingFunctional": 13,
+    "stagingAccounts": 10,
+    "productionReadOnly": 5,
+    "productionDatabase": "postgres",
+    "mandatoryAccounts": true
+  },
+  "browser": {
+    "controlledLocal503WakeThenAutomaticSignIn": "passed",
+    "controlledProlongedOutageThenManualRetry": "passed",
+    "fixtureSignInWritesObserved": 1,
+    "stagingConnectionScreenThenSignIn": "passed",
+    "productionConnectionScreenThenSignIn": "passed",
+    "productionDirectPracticeLinkAndReload": "passed",
+    "productionConsoleErrors": 0,
+    "mobileViewportVerified": false,
+    "mobileViewportNote": "The browser viewport override did not apply (DOM remained 1280px); no mobile browser result is claimed. Override was reset."
+  },
+  "safeguards": {
+    "hostingPlanChanged": false,
+    "environmentChanged": false,
+    "backendSourceChanged": false,
+    "productionLearnerWrites": false,
+    "researchOrManuscriptChanged": false,
+    "questionBankChanged": false,
+    "automaticWriteReplay": false,
+    "databaseResetOrRestore": false
+  },
+  "rollback": "Use the preceding account-enforcing Render frontend artifact. This feature requires no database migration. Preserve current environment and PostgreSQL records."
+}
