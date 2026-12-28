@@ -348,3 +348,10 @@ Do not present planned or pending experiments as completed results.
 - Staging: 13 functional and 10 account checks. Production: five read-only API/frontend/PostgreSQL checks. Browser: automatic recovery, prolonged-outage retry, one fixture sign-in write, staging and production entry/reload passed.
 - No backend source, hosting plan, environment, student records, manuscript, bank or research results changed. Mobile viewport override did not apply in the test browser; no mobile browser result claimed.
 
+
+## Free hosting continuity preparation
+- User requires zero recurring charges. Proposed Neon Free PostgreSQL migration; published no fixed trial expiry, subject to usage quotas.
+- Source Render database remains available and unchanged; expires 2027-01-17 22:26:37 UTC. External allowlist remains closed. No records exported or copied.
+- Prepared docs/FREE_HOSTING.md with complete backup/restore verification, final write pause, preserved credentials and rollback safeguards. Runtime code, manuscript and research outputs unchanged.
+- Blocked on Neon account connection and Render dashboard authentication; production is not yet migrated.
+
