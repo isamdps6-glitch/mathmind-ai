@@ -8,6 +8,8 @@ Start with the [project README](../README.md) for features, setup and research r
 | [Project status](PROJECT_STATUS.md) | Completed scope, verification and release records |
 | [Backend](../backend/README.md) | Local setup, API groups, configuration and tests |
 | [Render deployment](../DEPLOYMENT.md) | Existing services, build paths, promotion and safe verification |
+| [Free hosting](FREE_HOSTING.md) | Neon Free migration, usage limits, private backups and database rollback |
+| [Free-hosting verification](FREE_HOSTING_RELEASE.json) | Exact deployed commits, CI, data-preservation and live-check evidence |
 | [Student accounts](STUDENT_ACCOUNTS.md) | Ownership, sessions, recovery, legacy participants and rollback |
 | [Account deployment evidence](STUDENT_ACCOUNTS_RELEASE.json) | Verified account-release commit, CI and deployed checks |
 | [Content validation](CONTENT.md) | Question counts, source alignment, checks and evidence boundaries |

@@ -1,5 +1,24 @@
 # Changelog
 
+## Free hosting continuity — 28 December 2026
+
+- Migrated complete production PostgreSQL records from the expiring Render Free
+  database to user-owned Neon Free. Rehearsed privately, froze writes for the
+  final consistent export, restored transactionally and verified all 21 tables
+  and row/schema fingerprints again after real production startup.
+- Preserved accounts, sessions, archived questions, mastery, fixed forms,
+  research data and server keys. Retained the old database and a private backup;
+  removed the temporary single-IP export rule after copying.
+- Added a tested maintenance guard and efficient health aggregation; `/healthz`
+  lets internal probes leave idle Neon compute asleep. Kept verified TLS using
+  Render's explicit Linux CA bundle after resolving its default trust-path issue.
+- Verified SQLite/PostgreSQL suites, frontend/Docker builds, staging workflows,
+  live account isolation/recovery, research publication and real browser saving,
+  return sign-in and Desmos loading. Updated deployment and rollback safeguards.
+- Kept Render and Neon on free plans. Cold starts and free usage caps remain;
+  no fixed Neon trial expiry or paid upgrade was introduced. Research outputs,
+  manuscript and question content are unchanged.
+
 ## Completed release — 20 December 2026
 
 - Recovered and preserved the interrupted 65-question implementation, original

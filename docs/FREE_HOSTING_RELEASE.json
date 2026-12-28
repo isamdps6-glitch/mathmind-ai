@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "status": "verified_live",
+  "verifiedAtUtc": "2026-12-28T15:50:54.899497+00:00",
+  "applicationCommit": "4fe54f8d27331295ab5691d20326d9d4f5762702",
+  "ci": {
+    "url": "https://github.com/isamdps6-glitch/mathmind-ai/actions/runs/52325240572",
+    "postgresPassed": 1255,
+    "sqlitePassed": 1254,
+    "sqlitePostgresOnlySkipped": 1,
+    "connectionTestsPassed": 15,
+    "frontendProductionBuild": "PASS",
+    "completeStagingDockerBuild": "PASS",
+    "renderBlueprintJsonSchema": "PASS",
+    "renderCliValidation": "not run; CLI not installed"
+  },
+  "deployment": {
+    "frontendUrl": "https://mathmind-ai-6xwf.onrender.com",
+    "apiUrl": "https://mathmind-api-tqxo.onrender.com",
+    "frontendDeploy": "dep-dcp7vgk9v7es73edt0gg",
+    "backendDeploy": "dep-dcp867vlot8c73cn1uv0",
+    "neonFrozenStartupDeploy": "dep-dcp857dckfvc73avt9i0",
+    "stagingDeploy": "dep-dcp7vr6k1f9s73e009k0",
+    "backendLiveAtUtc": "2026-12-28T15:42:08.191486Z",
+    "healthStatus": "ok",
+    "database": "postgres",
+    "studentAuth": "accounts_required",
+    "practiceQuestionCount": 960,
+    "activeBankCount": 1000,
+    "currentModel": "bkt-default-v1",
+    "maintenance": false,
+    "internalProcessProbe": "/healthz",
+    "frontendDatabaseProbe": "/api/health",
+    "tls": "verify-full; explicit Render Linux system CA bundle"
+  },
+  "migration": {
+    "destinationPlan": "Neon Free",
+    "postgresMajorVersion": 16,
+    "region": "aws-us-west-2",
+    "fixedComputeCu": 0.25,
+    "idleSuspension": "Free plan default (5 minutes)",
+    "tablesVerified": 21,
+    "consistentSourceSnapshot": true,
+    "transactionalRestoreIntoEmptyDestination": true,
+    "completeRowFingerprintsMatchBeforeStartup": true,
+    "completeRowFingerprintsMatchAfterStartupBeforeReopen": true,
+    "schemaConstraintsIndexesSequencesMatch": true,
+    "postStartupVerifiedAtUtc": "2026-12-28T15:40:57.418546+00:00",
+    "originalDatabasePreserved": true,
+    "originalExternalIpAllowlistRestoredEmpty": true,
+    "privateBackupRetainedOutsideRepository": true,
+    "serverSigningAndResearchKeysUnchanged": true,
+    "privateRehearsal": {
+      "baseUrl": "private-rehearsal",
+      "checks": [
+        "Mandatory account enforcement enabled",
+        "Registration allocates distinct fresh learner identities",
+        "Identity restoration and fresh onboarding work",
+        "Anonymous and cross-account reads denied on all principal learner surfaces",
+        "Cross-account plan, answer and bookmark writes denied",
+        "Saved goals and bookmarks remain isolated",
+        "Test session ID cannot cross account ownership",
+        "Independent login reads the same persisted personal work",
+        "Single-use recovery rotates its code and revokes every old session",
+        "Recovered account retains work; single/all-session logout revoke access"
+      ],
+      "passed": 10,
+      "scope": "new synthetic QA accounts only; no research enrolment or existing student writes",
+      "health_database": "postgres",
+      "startup_bank_reseeding_skipped_for_private_request_checks": true,
+      "all_preexisting_non_rate_limit_rows_preserved": true
+    },
+    "resolvedDeploymentIssue": "Default bundled-driver trust path failed certificate verification; explicit Linux CA bundle passed without weakening TLS.",
+    "idleSuspensionObserved": {
+      "productionState": "idle",
+      "productionSuspendedAtUtc": "2026-12-28T15:52:31Z",
+      "rehearsalState": "idle",
+      "observedAtUtc": "2026-12-28T16:01:00Z"
+    },
+    "idleRecovery": {
+      "status": "PASS",
+      "elapsedSeconds": 26.73,
+      "windowSeconds": 90,
+      "database": "postgres",
+      "mandatoryAccounts": true,
+      "practiceQuestionCount": 960,
+      "frontendLoads": true,
+      "scope": "one-off public readiness check following observed idle suspension; no scheduled keep-alive"
+    }
+  },
+  "staging": {
+    "functional": {
+      "baseUrl": "https://mathmind-staging.onrender.com",
+      "frontendUrl": "https://mathmind-staging.onrender.com",
+      "database": "sqlite",
+      "version": "2.0.0",
+      "checks": [
+        "API health performs a live database query",
+        "960 public practice questions with unique IDs",
+        "1,000 active items, 120 practice families, 19 source-mapped skills and lessons",
+        "Deployed frontend HTML and production assets load",
+        "Direct SPA route reload works for tests, plan, review, lessons, bank and practice",
+        "Overview setup persists goals, baseline, focus and schedule and changes generated study tasks",
+        "Both adaptive SAT routes produce 44 distinct questions and persisted explanations",
+        "Varied tests, autosave, reload and persisted results work",
+        "Timed topic tests honour their filters",
+        "Practice session tracking and skill BKT updates persist",
+        "Persisted planner, numeric equivalence, mistake retry schedule, bookmarks, feedback and first/retry analytics",
+        "Fixed pre/post assessments and pseudonymous JSON/CSV exports work",
+        "Completed assessments remain retrievable across independent requests"
+      ],
+      "passed": 13
+    },
+    "accounts": {
+      "baseUrl": "https://mathmind-staging.onrender.com",
+      "checks": [
+        "Mandatory account enforcement enabled",
+        "Registration allocates distinct fresh learner identities",
+        "Identity restoration and fresh onboarding work",
+        "Anonymous and cross-account reads denied on all principal learner surfaces",
+        "Cross-account plan, answer and bookmark writes denied",
+        "Saved goals and bookmarks remain isolated",
+        "Test session ID cannot cross account ownership",
+        "Independent login reads the same persisted personal work",
+        "Single-use recovery rotates its code and revokes every old session",
+        "Recovered account retains work; single/all-session logout revoke access"
+      ],
+      "passed": 10,
+      "scope": "new synthetic QA accounts only; no research enrolment or existing student writes"
+    },
+    "research": {
+      "baseUrl": "https://mathmind-staging.onrender.com",
+      "frontendUrl": "https://mathmind-staging.onrender.com",
+      "checks": [
+        "Verified aggregate API, eight empirical models, 48 ablation summaries and unchanged BKT version",
+        "Public downloadable results exactly match the backend aggregate snapshot",
+        "Methodology and all four standalone empirical/synthetic figure files load",
+        "Research direct-route reload serves the production SPA",
+        "Administrator analytics and exports reject missing/invalid tokens (403 or disabled 503)"
+      ],
+      "passed": 5
+    },
+    "maintenanceFreezeAndRecovery": "PASS"
+  },
+  "production": {
+    "functional": {
+      "baseUrl": "https://mathmind-api-tqxo.onrender.com",
+      "frontendUrl": "https://mathmind-ai-6xwf.onrender.com",
+      "database": "postgres",
+      "version": "2.0.0",
+      "checks": [
+        "API health performs a live database query",
+        "960 public practice questions with unique IDs",
+        "1,000 active items, 120 practice families, 19 source-mapped skills and lessons",
+        "Deployed frontend HTML and production assets load",
+        "Direct SPA route reload works for tests, plan, review, lessons, bank and practice"
+      ],
+      "passed": 5
+    },
+    "accounts": {
+      "baseUrl": "https://mathmind-api-tqxo.onrender.com",
+      "checks": [
+        "Mandatory account enforcement enabled",
+        "Registration allocates distinct fresh learner identities",
+        "Identity restoration and fresh onboarding work",
+        "Anonymous and cross-account reads denied on all principal learner surfaces",
+        "Cross-account plan, answer and bookmark writes denied",
+        "Saved goals and bookmarks remain isolated",
+        "Test session ID cannot cross account ownership",
+        "Independent login reads the same persisted personal work",
+        "Single-use recovery rotates its code and revokes every old session",
+        "Recovered account retains work; single/all-session logout revoke access"
+      ],
+      "passed": 10,
+      "scope": "new synthetic QA accounts only; no research enrolment or existing student writes"
+    },
+    "research": {
+      "baseUrl": "https://mathmind-api-tqxo.onrender.com",
+      "frontendUrl": "https://mathmind-ai-6xwf.onrender.com",
+      "checks": [
+        "Verified aggregate API, eight empirical models, 48 ablation summaries and unchanged BKT version",
+        "Public downloadable results exactly match the backend aggregate snapshot",
+        "Methodology and all four standalone empirical/synthetic figure files load",
+        "Research direct-route reload serves the production SPA",
+        "Administrator analytics and exports reject missing/invalid tokens (403 or disabled 503)"
+      ],
+      "passed": 5
+    }
+  },
+  "browser": {
+    "scope": "new labelled synthetic QA learner only; no research enrolment or existing student writes",
+    "checks": [
+      "Fresh registration and recovery-code onboarding",
+      "Goal-led overview and generated personalised study plan",
+      "Target, baseline and routine persisted after refresh",
+      "Adaptive geometry practice and bookmark saving",
+      "Correct numeric answer, explanation and completed session saved",
+      "Progress history retained after sign-out and return sign-in",
+      "Official Desmos College Board iframe loaded while question remained open",
+      "All QA browser sessions revoked and signed-out gate restored"
+    ],
+    "consoleErrorsObserved": 0
+  },
+  "billing": {
+    "renderWorkspacePlan": "Hobby",
+    "renderPaymentMethod": "none on file at verification",
+    "renderMonthToDateUsd": 0,
+    "renderProjectedMonthUsd": 0,
+    "neonOrganizationPlan": "free_v3",
+    "paidPlansOrPaymentMethodsAdded": false,
+    "limitations": "Free usage caps and cold starts remain; no unlimited availability promise."
+  },
+  "preservedResearch": "No manuscript, frozen research input/output, question content or BKT equation/default change.",
+  "rollback": "Retain current Neon DSN and keys on code redeploy. An old Render artifact can restore its old DSN. Reconcile new writes under maintenance before any database switchback."
+}

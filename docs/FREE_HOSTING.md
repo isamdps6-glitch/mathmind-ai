@@ -1,30 +1,35 @@
-# Free hosting continuity: migration checkpoint
+# Free hosting continuity
 
-**Status: rehearsal in progress; production not yet migrated.** Production
-still uses the existing Render Postgres instance. A private PostgreSQL backup
-has been restored to an isolated Neon rehearsal branch and all 21 application
-tables match, including complete row fingerprints, schema, constraints,
-indexes and sequences. No database has been deleted or billing plan changed.
+**Status: migrated and verified live on 28 December 2026.** Production now uses
+Neon Free PostgreSQL. All 21 application tables matched the final frozen source
+snapshot, including complete row fingerprints, schema, constraints, indexes and
+sequences. The comparison passed again after the real production startup,
+before student access reopened. No database was deleted or paid plan enabled.
+The [verification receipt](FREE_HOSTING_RELEASE.json) records CI, deployments,
+functional checks and browser evidence. The website URL is unchanged.
 
-## Confirmed source and intended destination
+## Current hosting and preserved source
 
 - Existing Render workspace: `tea-dchs3t8n74is73arqgcg` (isam's workspace).
 - Production API: `srv-dcir6p8n74is739oh4v0`, Oregon, free compute.
 - Production frontend: `srv-dciqj1ss728c73dv0mm0`, free static site.
-- Source database: `dpg-dcir679ksfps739f127g-a` (`mathmind-db`), PostgreSQL 16.
+- Retained source database: `dpg-dcir679ksfps739f127g-a` (`mathmind-db`), PostgreSQL 16.
 - Source expiry reported by Render: **2027-01-17 22:26:37 UTC**.
 - Replacement: user-owned **Neon Free** PostgreSQL 16 project
-  `square-forest-72118441`, Oregon (`aws-us-west-2`), with
-  no payment method, paid plan, paid add-on or automatic paid upgrade.
+  `square-forest-72118441`, Oregon (`aws-us-west-2`). No payment method was added
+  and no paid plan, paid add-on or automatic paid upgrade was enabled.
 - The existing backend supports a standard PostgreSQL DSN through
   `MATHMIND_DATABASE_URL` (first precedence) or `DATABASE_URL`; psycopg is already
   installed in production. No BKT, account or question-bank replacement is needed.
 
-Neon's published Free offer has no fixed trial expiry. At the time of planning,
-its published allowances are 1 GB storage, 100 CU-hours/month and 5 GB egress per
-project. Confirm the actual account's allowances before provisioning. Scale to
-zero remains enabled. A free tier is subject to usage limits and provider policy,
-not a promise of permanent availability.
+Neon's published Free offer has no fixed trial expiry. Its current allowances
+are 1 GB storage, 100 CU-hours/month and 5 GB egress per project; the connected
+account is Free and its project storage limit is 1 GB. Compute is fixed at
+0.25 CU with the plan's default five-minute idle suspension. Render billing was
+checked: Hobby, no card on file, $0 month-to-date/projected charges. Free tiers
+remain subject to usage limits and provider policy, not permanent unlimited
+availability. The retained Render database can still show an expiry warning;
+the live app no longer depends on it.
 
 Sources: [Neon pricing](https://neon.com/pricing),
 [Neon plans](https://neon.com/docs/introduction/plans),
@@ -34,16 +39,26 @@ Sources: [Neon pricing](https://neon.com/pricing),
 ## Verified preparation
 
 1. Connected the user's Neon account and confirmed Free plan, 1 GB storage and
-   a fixed 0.25 CU endpoint using the plan's default idle suspension. The empty
-   production branch is reserved for the final source snapshot.
+   a fixed 0.25 CU endpoint using the plan's default idle suspension. The dedicated
+   production branch received the final source snapshot after private rehearsal.
 2. The user explicitly authorised a temporary source-database allowlist entry
-   limited to the exporting computer's current public IP (/32). Remove it after
-   the final copy; the original source allowlist was empty.
+   limited to the exporting computer's current public IP (/32). This rule was
+   removed after the final copy; the original empty allowlist is restored.
 3. Downloaded the official PostgreSQL 16.16 Windows toolchain and checked its
    published SHA-256. The read-only source transaction exports one consistent
    snapshot for the custom-format dump and complete verification manifest.
 4. A transactional restore to the private rehearsal branch passed the complete
    schema/data comparison. This branch is never served by public staging.
+5. Private rehearsal request checks passed all 10 account/isolation/recovery
+   checks and preserved pre-existing non-rate-limit rows. Only bank reseeding
+   was skipped for those long-distance local checks. The actual unchanged seed
+   and schema startup subsequently ran successfully on the colocated Render
+   production instance; the full post-startup fingerprint comparison passed.
+6. The first Neon deployment failed certificate verification under the bundled
+   driver's default trust path. The successful deployment explicitly uses
+   `sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt` on Render
+   Linux. Certificate and hostname verification were never disabled. The app
+   uses Neon's pooled URL; native export/restore checks use direct connections.
 
 Credentials, source records, dumps and restored copies must stay out of Git,
 chat output, public artifacts and research publication archives. Keep database
@@ -77,9 +92,11 @@ variables. Use verified TLS for the external destination.
    original database intact for recovery.
 7. Update only the effective database environment variable on the production
    API to the pooled Neon DSN with verified TLS, retaining all other environment
-   values and mandatory authentication. Set maintenance back to `false` in the
-   same deployment. The previous instance remains frozen until its replacement
-   is ready. Verify API health performs a real PostgreSQL query.
+   values and mandatory authentication. Keep maintenance `true` during that
+   deployment. Wait for startup, verify the complete restored data again, then
+   deploy maintenance `false` to reopen access. The previous instance remains
+   frozen until its replacement is ready. Verify API health performs a real
+   PostgreSQL query, rather than relying on the process probe alone.
 8. Verify existing accounts and persisted work without changing student records;
    use labelled synthetic QA accounts for write checks. Verify isolation,
    onboarding, adaptive tests, BKT, practice and research export compatibility.
@@ -92,11 +109,17 @@ Before reopening writes, a failed cutover can restore the original database
 setting and application artifact. **After new writes reach the replacement,
 switching back to the old copy alone would lose those writes.** Reconcile or
 reverse-migrate them under another write pause before such a rollback.
+Render artifact rollbacks can restore historical environment variables. Prefer
+a normal deployment of compatible, account-enforcing code that retains the
+current Neon DSN and stable server keys; never point at the stale source copy
+by rolling back an old artifact. See [deployment safeguards](../DEPLOYMENT.md).
 
 ## Remaining free-hosting conditions
 
 - Render API cold starts still exist; the deployed wake-up/retry UI handles
   the waiting experience without continuous artificial keep-alive traffic.
+  Both production and private rehearsal Neon compute were subsequently observed
+  idle; production suspended at 15:52:31 UTC on the verification day.
 - Configure Render's internal process probe as `/healthz`. Startup still checks
   the database; the frontend's `/api/health` still executes a real database
   query. Frequent internal probes should not prevent Neon's five-minute idle
@@ -108,6 +131,6 @@ reverse-migrate them under another write pause before such a rollback.
 - Store periodic private backups outside ephemeral service disks. Rehearse a
   restore before relying on a backup. Do not publish student data to GitHub.
 
-Do not claim the expiry problem is fixed before the final cutover and live
-verification. Neither the private backup nor its detailed row manifests belong
-in the repository; publish only a sanitised aggregate verification receipt.
+The final cutover and live verification passed. Neither private backups,
+connection secrets nor detailed row manifests belong in the repository or
+research archive; only the sanitised verification receipt is published.

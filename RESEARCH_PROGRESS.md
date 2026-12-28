@@ -357,3 +357,34 @@ Do not present planned or pending experiments as completed results.
 - A complete consistent PostgreSQL 16.16 backup restored into a private Neon rehearsal branch. All 21 application tables, row fingerprints and schema/index/constraint/sequence definitions match. Production Neon remains empty until the final frozen snapshot; private records and credentials are outside Git.
 - Added an opt-in API maintenance guard for coordinated cutover and a health-query aggregation to avoid transferring the whole question bank on every probe. SQLite suite: 1,253 passed, 1 skipped. PostgreSQL CI, staging and live cutover remain pending at this checkpoint. No question, BKT, manuscript or research output changed.
 
+## Free hosting migration verified — 28 December 2026
+
+- Resolved the earlier free-hosting access block and completed production cutover
+  to user-owned Neon Free, Oregon, PostgreSQL 16. No paid plan, billing method,
+  new authentication provider or question/model/research change was introduced.
+- Rehearsed a complete snapshot privately, then deployed the tested maintenance
+  guard and froze production. Waited for the previous instance to drain before
+  taking the final consistent custom-format backup. Transactional restore and
+  complete row/schema/constraint/index/sequence comparisons passed for all 21
+  tables, again after real production startup, before reopening access.
+- Source database is intact; approved temporary /32 export access was removed
+  and the original empty external allowlist verified. Private dumps, credentials
+  and detailed manifests remain outside Git with restricted local ACLs.
+- Corrected Render's TLS trust-path issue using its explicit Linux CA bundle
+  with verify-full; deployed successfully and reopened at 15:42:08 UTC.
+  Internal probes now use /healthz so idle database compute can suspend.
+- Verified source commit 4fe54f8: PostgreSQL 1,255 passed; SQLite 1,254 passed and
+  one PostgreSQL-only skip; 15 frontend connection tests; production frontend
+  and full staging Docker builds passed. CI run 52325240572.
+- Staging: 13 functional, 10 account and five research publication checks passed,
+  plus maintenance-on/off recovery. Production: five public functional, 10 new-QA
+  account/isolation/recovery and five research publication checks passed.
+- Real browser: fresh account, goal-led setup, plan persistence after refresh,
+  bookmark, correct numeric answer/explanation, completed session/history,
+  return sign-in, Desmos iframe load and all-session logout passed. No console
+  errors observed. QA activity was not enrolled as research participation.
+- Updated README/deployment/backend/current-status/runbook documentation and
+  docs/FREE_HOSTING_RELEASE.json. The retained source's expiry no longer governs
+  the live application. Free plan usage caps and cold starts still apply.
+- No manuscript, frozen research input/output, BKT equation/default, original
+  student record or question-content edit was made in this migration.

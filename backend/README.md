@@ -2,8 +2,9 @@
 
 The completed FastAPI backend powers the [live platform](https://mathmind-ai-6xwf.onrender.com),
 with individual student accounts, study plans, adaptive practice, tests, mastery,
-review and research tools. It uses SQLite locally and the existing PostgreSQL
-database in production. See the [project README](../README.md) and
+review and research tools. It uses SQLite locally and Neon Free PostgreSQL
+in production, with the original learner records preserved. See the
+[project README](../README.md) and
 [documentation index](../docs/README.md) for the full release.
 
 ## Setup
@@ -41,6 +42,7 @@ No shared default student's history is assigned to a registration.
 | `MATHMIND_KT_MODEL` | `bkt-default-v1`; unsupported model versions fail closed |
 | `MATHMIND_REQUIRE_AUTH` | Legacy participant setting; false does **not** disable account ownership |
 | `MATHMIND_ALLOW_UNAUTHENTICATED_DEMO` | Disposable local fixtures only; false by default and forbidden on Render |
+| `MATHMIND_MAINTENANCE` | Temporary migration freeze; false normally; all API data routes return 503 when true |
 
 Student requests carry their individual session in `X-Student-Token`. The API
 checks both authenticated student ownership and test/practice session ownership,
@@ -66,6 +68,8 @@ documents the full contract and legacy participant compatibility.
 | Public model validation | `GET /api/model-validation`; aggregate research only |
 
 Use the generated OpenAPI documentation for payloads and endpoint methods.
+Render probes `/healthz` without querying the database so idle Neon compute can
+suspend. The frontend's `/api/health` still checks real database connectivity.
 Obtain item IDs from the active question API rather than copying retired starter
 IDs. The bank has 960 active practice items and 40 held-out research items;
 historical question rows remain available to their recorded attempts.
@@ -93,9 +97,9 @@ python -m pytest -q
 ```
 
 Tests allocate disposable databases; they do not reset or seed the live database.
-GitHub CI runs both SQLite and PostgreSQL 16: **1,251 SQLite passes plus one
-PostgreSQL-only skip**, and **1,252 PostgreSQL passes** at the verified application
-checkpoint. The frontend and complete staging image also build in CI.
+GitHub CI runs both SQLite and PostgreSQL 16: **1,254 SQLite passes plus one
+PostgreSQL-only skip**, and **1,255 PostgreSQL passes** at the free-hosting
+checkpoint (`4fe54f8`). The frontend and complete staging image also build in CI.
 
 Production uses the existing Render service rooted at `backend/`, with
 `pip install -r requirements.txt` and

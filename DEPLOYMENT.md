@@ -1,8 +1,10 @@
 # MathMind AI deployment
 
 The completed project is deployed on the existing Render services in the
-user-confirmed **isam’s workspace**. Update those resources in place; do not
-provision a replacement database or overwrite existing environment values.
+user-confirmed **isam’s workspace**, with persistence on user-owned **Neon Free**
+PostgreSQL in Oregon. Update those resources in place and retain current server
+credentials and learner records. The verified migration replaced the expiring
+Render database connection; its complete runbook and receipt are linked below.
 
 | Service | URL | Source/build |
 |---|---|---|
@@ -12,8 +14,18 @@ provision a replacement database or overwrite existing environment values.
 
 The API start command is
 `python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
-Production keeps its existing PostgreSQL connection. Staging never connects to
-that database; its review data may disappear on redeploy.
+Production uses the pooled Neon PostgreSQL connection with `sslmode=verify-full`
+and the Render Linux CA bundle at `/etc/ssl/certs/ca-certificates.crt`. Staging
+never connects to that database; its review data may disappear on redeploy.
+Render's internal health-check path is `/healthz`; `/api/health` remains the real
+database readiness check used by the frontend. This avoids waking Neon on every
+internal process probe.
+
+The original Render database remains intact with external internet access
+blocked. Its expiry notice applies to that retained source, not to the Neon
+database now serving the application. No paid service or upgrade was enabled.
+See [free-hosting safeguards](docs/FREE_HOSTING.md) and the
+[migration receipt](docs/FREE_HOSTING_RELEASE.json).
 
 ## Repository paths and configuration
 
@@ -95,7 +107,13 @@ against current records. [Student account rollback rules](docs/STUDENT_ACCOUNTS.
 explain the guarded historical fallback. Preserve all PostgreSQL records and
 environment values, including newly created accounts and sessions.
 
-A Render artifact rollback does not restore database state and may disable
-automatic deployments. Check the resulting service settings and live commit;
-re-enable the intended deployment workflow only after resolving the regression.
+A Render artifact rollback restores the target deploy's environment variables
+and health-check path and disables automatic deployments. **Do not roll back to
+an artifact that points at the old Render database:** new Neon writes would be
+missing there. Prefer a normal deployment of verified account-enforcing code
+while retaining the current Neon DSN, server keys and `/healthz` setting. A
+database rollback after reopening writes requires reconciliation under a fresh
+maintenance freeze. The original source is a recovery copy, not a second writer.
+Check current [Render rollback behaviour](https://render.com/docs/rollbacks)
+before any artifact rollback.
 Historical research release notes remain in [PRODUCTION_RELEASE.md](docs/PRODUCTION_RELEASE.md).

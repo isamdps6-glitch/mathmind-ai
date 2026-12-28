@@ -25,6 +25,13 @@ screen and checks automatically for up to 90 seconds, with a manual retry and
 offline recovery. Account creation and answer submissions are never replayed.
 See [connection behaviour](docs/CONNECTION.md).
 
+Production persistence now uses **Neon Free PostgreSQL**, removing the former
+Render database's fixed trial expiry. Existing accounts and learning records
+were copied and verified before reopening the site. Render hosting remains
+free; cold starts and provider usage caps still apply. See the
+[free-hosting runbook](docs/FREE_HOSTING.md) and
+[verified migration receipt](docs/FREE_HOSTING_RELEASE.json).
+
 ## Learning platform
 
 - **Individual accounts:** registration, sign-in, persistent server identity,
@@ -172,9 +179,9 @@ npm run build
 ```
 
 GitHub CI runs the full backend suite on SQLite and PostgreSQL 16, the frontend
-production build and the complete staging Docker build. The completed release
-passes **1,252 PostgreSQL tests** and
-**1,251 SQLite tests** (one PostgreSQL-only migration check skipped on SQLite),
+production build and the complete staging Docker build. The free-hosting
+checkpoint passes **1,255 PostgreSQL tests** and
+**1,254 SQLite tests** (one PostgreSQL-only migration check skipped on SQLite),
 including ownership, precise expiry, recovery and legacy research compatibility.
 Nine research checks and independent numerical/preservation verification passed.
 Staging passed 10 account, 13 functional and five publication checks. Production
@@ -183,11 +190,13 @@ real-browser desktop/mobile checks. [Release status](docs/PROJECT_STATUS.md)
 links the recorded evidence.
 
 [Production and rollback safeguards](docs/PRODUCTION_RELEASE.md) preserve the
-existing Render services, PostgreSQL database, environment and student records.
-The subsequent [individual-account release](docs/STUDENT_ACCOUNTS.md) adds only
+existing Render services, PostgreSQL records and server credentials. The
+[individual-account release](docs/STUDENT_ACCOUNTS.md) adds only
 account/session/rate-limit tables, preserving the existing records, question
 bank, fixed forms and BKT equations. Its privacy-preserving rollback rules
-supersede the older anonymous-demo rollback procedure. See
+supersede the older anonymous-demo rollback procedure. The subsequent
+[verified free-hosting migration](docs/FREE_HOSTING.md) moved persistence to
+Neon Free while retaining the original database for recovery. See
 [DEPLOYMENT.md](DEPLOYMENT.md) for infrastructure details.
 
 Live students must create an individual username/password account or sign in
