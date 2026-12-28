@@ -353,5 +353,7 @@ Do not present planned or pending experiments as completed results.
 - User requires zero recurring charges. Proposed Neon Free PostgreSQL migration; published no fixed trial expiry, subject to usage quotas.
 - Source Render database remains available and unchanged; expires 2027-01-17 22:26:37 UTC. External allowlist remains closed. No records exported or copied.
 - Prepared docs/FREE_HOSTING.md with complete backup/restore verification, final write pause, preserved credentials and rollback safeguards. Runtime code, manuscript and research outputs unchanged.
-- Blocked on Neon account connection and Render dashboard authentication; production is not yet migrated.
+- Access resolved with the user's connected Neon account and explicit approval of temporary single-IP source export access. Production is not yet migrated.
+- A complete consistent PostgreSQL 16.16 backup restored into a private Neon rehearsal branch. All 21 application tables, row fingerprints and schema/index/constraint/sequence definitions match. Production Neon remains empty until the final frozen snapshot; private records and credentials are outside Git.
+- Added an opt-in API maintenance guard for coordinated cutover and a health-query aggregation to avoid transferring the whole question bank on every probe. SQLite suite: 1,253 passed, 1 skipped. PostgreSQL CI, staging and live cutover remain pending at this checkpoint. No question, BKT, manuscript or research output changed.
 

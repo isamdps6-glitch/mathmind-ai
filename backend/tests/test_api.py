@@ -2,6 +2,55 @@ from fastapi.testclient import TestClient
 from app.main import app
 from uuid import uuid4
 
+def test_maintenance_freezes_all_data_routes_but_keeps_real_health_available(monkeypatch):
+    from app.db.database import connect
+    with TestClient(app) as client:
+        baseline = client.get('/api/health').json()['questionCount']
+        student_id = f'stu_migration_{uuid4().hex}'
+        with connect() as db:
+            initial_students = db.execute('SELECT COUNT(*) AS total FROM students').fetchone()['total']
+            initial_attempts = db.execute('SELECT COUNT(*) AS total FROM attempts').fetchone()['total']
+        monkeypatch.setenv('MATHMIND_MAINTENANCE', 'true')
+        from app.core.config import CORS_ORIGINS
+        maintenance = client.get('/api/questions', headers={'Origin': CORS_ORIGINS[0]})
+        assert maintenance.status_code == 503
+        assert maintenance.headers['Access-Control-Allow-Origin'] == CORS_ORIGINS[0]
+        health = client.get('/api/health')
+        assert health.status_code == 200
+        assert health.json()['status'] == 'maintenance'
+        assert health.json()['questionCount'] == baseline
+        for method,path in [('GET', f'/api/dashboard/{student_id}'), ('GET','/api/questions'), ('POST','/api/attempts'), ('POST','/api/auth/register'), ('PUT', f'/api/study/{student_id}'), ('DELETE','/api/auth/logout')]:
+            response = client.request(method,path,json={})
+            assert response.status_code == 503
+            assert response.headers['Retry-After'] == '30'
+            assert response.headers['Cache-Control'] == 'no-store'
+        with connect() as db:
+            assert db.execute('SELECT COUNT(*) AS total FROM students').fetchone()['total'] == initial_students
+            assert db.execute('SELECT COUNT(*) AS total FROM attempts').fetchone()['total'] == initial_attempts
+        monkeypatch.delenv('MATHMIND_MAINTENANCE')
+        assert client.get('/api/health').json()['status'] == 'ok'
+        assert len(client.get('/api/questions').json()) == baseline
+
+def test_health_counts_only_active_public_practice_questions():
+    from app.db.database import connect
+    with TestClient(app) as client:
+        baseline = client.get('/api/health').json()['questionCount']
+        assert baseline == len(client.get('/api/questions').json())
+        with connect() as db:
+            public = db.execute('SELECT question_id FROM question_catalog WHERE active=1 AND research_only=0 LIMIT 1').fetchone()['question_id']
+            research = db.execute('SELECT question_id FROM question_catalog WHERE active=1 AND research_only=1 LIMIT 1').fetchone()['question_id']
+        try:
+            with connect() as db:
+                db.execute('UPDATE question_catalog SET active=0 WHERE question_id=?', (research,))
+            assert client.get('/api/health').json()['questionCount'] == baseline
+            with connect() as db:
+                db.execute('UPDATE question_catalog SET active=0 WHERE question_id=?', (public,))
+            assert client.get('/api/health').json()['questionCount'] == baseline - 1
+        finally:
+            with connect() as db:
+                db.execute('UPDATE question_catalog SET active=1 WHERE question_id=?', (research,))
+                db.execute('UPDATE question_catalog SET active=1 WHERE question_id=?', (public,))
+
 def test_api_flow():
     with TestClient(app) as client:
         assert client.get('/api/health').status_code == 200

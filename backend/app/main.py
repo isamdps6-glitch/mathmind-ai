@@ -14,6 +14,7 @@ from app.routes_tests import router as testing_router
 from app.routes_study import router as study_router
 from app.routes_accounts import router as accounts_router
 from pathlib import Path
+import os
 from fastapi.responses import FileResponse
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
@@ -23,7 +24,6 @@ from app.services.learning import dashboard, ensure_student, insights, record_at
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    import os
     from app.core.config import ALLOW_UNAUTHENTICATED_DEMO
     if os.getenv('RENDER') and ALLOW_UNAUTHENTICATED_DEMO:
         raise RuntimeError('Anonymous fixture access is forbidden on hosted services')
@@ -35,7 +35,6 @@ async def lifespan(app: FastAPI):
     yield
 
 app=FastAPI(title="MathMind AI API",version="2.0.0",description="Research-oriented adaptive mathematics learning backend. Initial BKT parameters are uncalibrated; research analytics use observed consented activity only.",lifespan=lifespan)
-app.add_middleware(CORSMiddleware,allow_origins=CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 app.include_router(testing_router)
 app.include_router(study_router)
 app.include_router(accounts_router)
@@ -49,11 +48,21 @@ async def safe_validation_error(request, exc):
 
 @app.middleware('http')
 async def private_api_responses(request, call_next):
-    response = await call_next(request)
+    # A deployment-safe write freeze for the final consistent database copy.
+    # Block reads too: several learner GETs initialise or update stored state.
+    if (os.getenv('MATHMIND_MAINTENANCE', 'false').strip().lower() == 'true'
+            and request.url.path.startswith('/api/') and request.url.path != '/api/health'):
+        response = JSONResponse(status_code=503, content={'detail': 'MathMind is briefly under maintenance. Keep this page open and retry shortly.'}, headers={'Retry-After': '30'})
+    else:
+        response = await call_next(request)
     if request.url.path.startswith('/api/'):
         response.headers['Cache-Control'] = 'no-store'
         response.headers['X-Content-Type-Options'] = 'nosniff'
     return response
+
+# Keep CORS outside the maintenance guard so the separate frontend can read
+# the temporary 503 response rather than reporting an opaque network failure.
+app.add_middleware(CORSMiddleware,allow_origins=CORS_ORIGINS,allow_credentials=True,allow_methods=["*"],allow_headers=["*"])
 
 class AttemptPayload(BaseModel):
     studentId: str = Field(min_length=1,max_length=100)
@@ -72,9 +81,12 @@ def health():
     from app.core.config import ALLOW_UNAUTHENTICATED_DEMO
     from app.db.database import IS_POSTGRES
     with connect() as db:
-        db.execute('SELECT 1').fetchone()
-        count=len(active_rows(db))
-    return {"status":"ok","version":"2.0.0","questionCount":count,"service":"mathmind-ai-api","database":"postgres" if IS_POSTGRES else "sqlite",
+        # Health polling needs a count, not every prompt/answer/explanation.
+        # Aggregate in PostgreSQL to conserve the external database's free egress.
+        count=db.execute('SELECT COUNT(*) AS total FROM questions q '
+                         'JOIN question_catalog c ON c.question_id=q.id '
+                         'WHERE c.active=1 AND c.research_only=0').fetchone()['total']
+    return {"status":"maintenance" if os.getenv('MATHMIND_MAINTENANCE', 'false').strip().lower() == 'true' else "ok","version":"2.0.0","questionCount":count,"service":"mathmind-ai-api","database":"postgres" if IS_POSTGRES else "sqlite",
             "studentAuth":"disabled_demo_mode" if ALLOW_UNAUTHENTICATED_DEMO else "accounts_required",
             "models":{"bkt":"configured_defaults_unvalidated","error_classifier":"metadata_baseline_only","adaptive_selector":"bkt_mastery_heuristic"}}
 

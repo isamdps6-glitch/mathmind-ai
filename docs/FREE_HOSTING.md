@@ -1,8 +1,10 @@
 # Free hosting continuity: migration checkpoint
 
-**Status: prepared; not yet migrated.** Production still uses the existing
-Render Postgres instance. No student data has been copied, no database has been
-deleted, and no production setting or billing plan has been changed.
+**Status: rehearsal in progress; production not yet migrated.** Production
+still uses the existing Render Postgres instance. A private PostgreSQL backup
+has been restored to an isolated Neon rehearsal branch and all 21 application
+tables match, including complete row fingerprints, schema, constraints,
+indexes and sequences. No database has been deleted or billing plan changed.
 
 ## Confirmed source and intended destination
 
@@ -11,7 +13,8 @@ deleted, and no production setting or billing plan has been changed.
 - Production frontend: `srv-dciqj1ss728c73dv0mm0`, free static site.
 - Source database: `dpg-dcir679ksfps739f127g-a` (`mathmind-db`), PostgreSQL 16.
 - Source expiry reported by Render: **2027-01-17 22:26:37 UTC**.
-- Intended replacement: a user-owned **Neon Free** PostgreSQL 16 project, with
+- Replacement: user-owned **Neon Free** PostgreSQL 16 project
+  `square-forest-72118441`, Oregon (`aws-us-west-2`), with
   no payment method, paid plan, paid add-on or automatic paid upgrade.
 - The existing backend supports a standard PostgreSQL DSN through
   `MATHMIND_DATABASE_URL` (first precedence) or `DATABASE_URL`; psycopg is already
@@ -28,18 +31,19 @@ Sources: [Neon pricing](https://neon.com/pricing),
 [Render free limits](https://render.com/docs/free#30-day-limit),
 [official Render-to-Neon migration guide](https://neon.com/docs/import/migrate-from-render).
 
-## Access needed before execution
+## Verified preparation
 
-1. Connect the user's Neon account, verify Free billing status and select a
-   compatible region close to Oregon. A new project must be empty and dedicated
-   to MathMind; never overwrite a pre-existing database.
-2. Authenticate to the existing Render dashboard to obtain a safe export path.
-   The database currently has an empty external IP allowlist. A read-only MCP
-   query was rejected by that restriction; no networking permission was widened.
-3. Use a supported PostgreSQL 16-or-newer client toolchain (`pg_dump`,
-   `pg_restore`, `psql`). These are not currently on this workspace's PATH.
-   Resolve an official toolchain before exporting; do not substitute a partial
-   application-level research export for a complete database backup.
+1. Connected the user's Neon account and confirmed Free plan, 1 GB storage and
+   a fixed 0.25 CU endpoint using the plan's default idle suspension. The empty
+   production branch is reserved for the final source snapshot.
+2. The user explicitly authorised a temporary source-database allowlist entry
+   limited to the exporting computer's current public IP (/32). Remove it after
+   the final copy; the original source allowlist was empty.
+3. Downloaded the official PostgreSQL 16.16 Windows toolchain and checked its
+   published SHA-256. The read-only source transaction exports one consistent
+   snapshot for the custom-format dump and complete verification manifest.
+4. A transactional restore to the private rehearsal branch passed the complete
+   schema/data comparison. This branch is never served by public staging.
 
 Credentials, source records, dumps and restored copies must stay out of Git,
 chat output, public artifacts and research publication archives. Keep database
@@ -64,12 +68,18 @@ variables. Use verified TLS for the external destination.
    assessment JSON and all historical mastery, not just the active bank.
 5. Rehearse the current application against a disposable private copy. Do not
    connect a public staging website to actual production learner records.
-6. For final cutover, pause API traffic briefly so no learner writes can occur
-   between the final snapshot and switching databases. Take the final export,
-   restore and verify again. Keep the original database intact for recovery.
+6. Deploy the tested opt-in `MATHMIND_MAINTENANCE` guard while disabled first.
+   Then set it to `true`, deploy and wait until the old instance has drained.
+   Health still queries PostgreSQL and returns HTTP 200 with
+   `status: maintenance`; all other API routes return 503 with `Retry-After: 30`,
+   including GET routes that can initialise learner state. Confirm the freeze
+   before taking the final export, restoring and verifying again. Keep the
+   original database intact for recovery.
 7. Update only the effective database environment variable on the production
-   API, retaining all other environment values and mandatory authentication.
-   Resume/deploy and verify API health performs a real PostgreSQL query.
+   API to the pooled Neon DSN with verified TLS, retaining all other environment
+   values and mandatory authentication. Set maintenance back to `false` in the
+   same deployment. The previous instance remains frozen until its replacement
+   is ready. Verify API health performs a real PostgreSQL query.
 8. Verify existing accounts and persisted work without changing student records;
    use labelled synthetic QA accounts for write checks. Verify isolation,
    onboarding, adaptive tests, BKT, practice and research export compatibility.
@@ -94,6 +104,6 @@ reverse-migrate them under another write pause before such a rollback.
 - Store periodic private backups outside ephemeral service disks. Rehearse a
   restore before relying on a backup. Do not publish student data to GitHub.
 
-The migration remains blocked on user-owned account access, not on purchasing
-a plan. Continue from this checkpoint once Neon is connected and Render sign-in
-is available; do not claim the expiry problem is fixed before cutover verifies.
+Do not claim the expiry problem is fixed before the final cutover and live
+verification. Neither the private backup nor its detailed row manifests belong
+in the repository; publish only a sanitised aggregate verification receipt.
