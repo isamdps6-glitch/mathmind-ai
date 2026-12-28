@@ -97,6 +97,10 @@ reverse-migrate them under another write pause before such a rollback.
 
 - Render API cold starts still exist; the deployed wake-up/retry UI handles
   the waiting experience without continuous artificial keep-alive traffic.
+- Configure Render's internal process probe as `/healthz`. Startup still checks
+  the database; the frontend's `/api/health` still executes a real database
+  query. Frequent internal probes should not prevent Neon's five-minute idle
+  suspension and consume the free compute allowance between learner visits.
 - Render's free instance-hour allowance is shared by production and staging.
   Monitor actual usage; keeping multiple services busy can exhaust it.
 - Neon usage limits can suspend compute until reset. Do not silently enable

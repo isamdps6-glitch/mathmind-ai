@@ -90,6 +90,13 @@ def health():
             "studentAuth":"disabled_demo_mode" if ALLOW_UNAUTHENTICATED_DEMO else "accounts_required",
             "models":{"bkt":"configured_defaults_unvalidated","error_classifier":"metadata_baseline_only","adaptive_selector":"bkt_mastery_heuristic"}}
 
+@app.get('/healthz', include_in_schema=False)
+def process_health():
+    # Startup already verifies the DB and seeds the bank. Render's frequent
+    # process probes must not keep a scale-to-zero database awake between visits.
+    # /api/health remains the real DB readiness check used by the frontend.
+    return {'status': 'ok'}
+
 @app.get("/api/dashboard/{student_id}")
 def get_dashboard(student_id: str = Depends(require_student)):
     return dashboard(student_id)

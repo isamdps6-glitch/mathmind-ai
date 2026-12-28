@@ -2,6 +2,18 @@ from fastapi.testclient import TestClient
 from app.main import app
 from uuid import uuid4
 
+def test_process_probe_does_not_wake_database_but_api_health_still_checks_it(monkeypatch):
+    import app.main as main_module
+    with TestClient(app, raise_server_exceptions=False) as client:
+        def unavailable_database():
+            raise RuntimeError('Database deliberately unavailable for probe test')
+        monkeypatch.setattr(main_module, 'connect', unavailable_database)
+        assert client.get('/healthz').status_code == 200
+        assert client.get('/api/health').status_code == 500
+        monkeypatch.setenv('MATHMIND_MAINTENANCE', 'true')
+        assert client.get('/healthz').status_code == 200
+
+
 def test_maintenance_freezes_all_data_routes_but_keeps_real_health_available(monkeypatch):
     from app.db.database import connect
     with TestClient(app) as client:
